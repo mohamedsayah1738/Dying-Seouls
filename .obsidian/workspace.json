@@ -11,14 +11,17 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Dying Seouls/Overview.md",
-                "mode": "source",
-                "source": false
+                "file": "Dying Seouls.canvas",
+                "viewState": {
+                  "x": 115,
+                  "y": 0,
+                  "zoom": -1.9356177734411217
+                }
               },
-              "icon": "lucide-file",
-              "title": "Overview"
+              "icon": "lucide-layout-dashboard",
+              "title": "Dying Seouls"
             }
           }
         ]
@@ -168,13 +171,14 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
-    "MapReferences.md",
     "Dying Seouls/Overview.md",
+    "MapReferences.md",
     "Dying Seouls/References/References.md",
     "Pasted image 20261128022238.png",
     "Pasted image 20261128022138.png",
