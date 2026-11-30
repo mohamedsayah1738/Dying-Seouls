@@ -9,3 +9,10 @@ What the co-developer has added, as found in Studio. Roblox doesn't record who c
 
 ## Already in the game (date unknown)
 - Doors and windows: E to use, sprint into a door to shoulder it open, doors can be locked, jammed, or need a keycard. Sliding windows too.
+
+## Parkour rewrite (Nov 30)
+- Mohamed is redoing the parkour himself; the old version isn't good enough.
+- Problems in the old version to avoid:
+  - Ledge hanging glitches when looking around.
+  - A weird flicking noise at the end of a roll.
+  - Vaults automatically over anything. Vaulting should only happen when the player wants it.
