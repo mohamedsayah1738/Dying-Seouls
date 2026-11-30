@@ -3,7 +3,7 @@
 Read this before doing any work on the game.
 
 ## This vault
-- Vault: C:\Users\digit\Documents\CPSC-1517. Game notes live in the Dying Seouls folder and on Dying Seouls.canvas. Don't touch anything else in the vault.
+- Vault: C:\Users\digit\Documents\DyingSeouls (synced to GitHub mohamedsayah1738/Dying-Seouls). Game notes live in the Dying Seouls folder and on Dying Seouls.canvas. Don't touch anything else in the vault.
 - Keep adding to these notes whenever something is worth remembering: decisions, rules, references, what got built or changed.
 - Save references (screenshots, videos) into References with a line on what to copy.
 
@@ -46,3 +46,6 @@ Read this before doing any work on the game.
 - Realistic human scale: 1 m = about 3.1 studs. Ask if a person could actually live in, fit in or move through a space.
 - Interiors only where access isn't blocked. Garage shutters and boarded doors stay shut. Some places ransacked, some untouched.
 - Nothing gets exported to Roblox until he says he's satisfied.
+
+## Source game (Nov 30)
+- The game is based only on the first, base Dying Light. Not Dying Light 2 (Aiden), not The Beast. Research and design follow DL1.
