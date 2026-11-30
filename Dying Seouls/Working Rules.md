@@ -49,3 +49,14 @@ Read this before doing any work on the game.
 
 ## Source game (Nov 30)
 - The game is based only on the first, base Dying Light. Not Dying Light 2 (Aiden), not The Beast. Research and design follow DL1.
+
+## Saving usage (Nov 30) - follow every session
+- Look with text first: get_objects_summary, the window-as-JSON tool, and returned counts. Images only at milestones.
+- Use render_thumbnail_to_path (small) instead of full renders. One image per check, never one per step.
+- Keep code in the Blender file and the scripts folder. Call functions by name instead of resending long code.
+- One execute_blender_code call per logical step, and return short results (counts, names), not big lists.
+- Heavy batch builds go through background Blender (execute_blender_code_for_cli) when possible.
+- Don't re-read files I already have. Check a device commit once with a directory listing.
+- Research: plan the searches, run them together, then open only the best 2-3 sources per topic.
+- Save the .blend at each milestone. On long jobs, write a short status note in the vault so a fresh session can pick up without re-explaining.
+- Before anything big (whole districts, bakes, deep research), say roughly how heavy it is and ask first.
