@@ -1,0 +1,176 @@
+{
+	"nodes": [
+		{
+			"id": "title",
+			"type": "text",
+			"x": -200,
+			"y": -90,
+			"width": 400,
+			"height": 180,
+			"color": "1",
+			"text": "# Dying Seouls\nDying Light style zombie parkour game in Seoul.\n\nStart with [[Overview]] and [[Working Rules]]."
+		},
+		{
+			"id": "overview",
+			"type": "file",
+			"file": "Dying Seouls/Overview.md",
+			"x": -1130,
+			"y": -700,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "working-rules",
+			"type": "file",
+			"file": "Dying Seouls/Working Rules.md",
+			"x": -670,
+			"y": -700,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "ui-and-hud",
+			"type": "file",
+			"file": "Dying Seouls/UI and HUD.md",
+			"x": -210,
+			"y": -700,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "weapons-and-combat",
+			"type": "file",
+			"file": "Dying Seouls/Weapons and Combat.md",
+			"x": 250,
+			"y": -700,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "menus-and-settings",
+			"type": "file",
+			"file": "Dying Seouls/Menus and Settings.md",
+			"x": 710,
+			"y": -700,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "character-customization",
+			"type": "file",
+			"file": "Dying Seouls/Character Customization.md",
+			"x": -900,
+			"y": 240,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "map",
+			"type": "file",
+			"file": "Dying Seouls/Map.md",
+			"x": -440,
+			"y": 240,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "systems-to-build",
+			"type": "file",
+			"file": "Dying Seouls/Systems To Build.md",
+			"x": 20,
+			"y": 240,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "references-references",
+			"type": "file",
+			"file": "Dying Seouls/References/References.md",
+			"x": 480,
+			"y": 240,
+			"width": 420,
+			"height": 460
+		},
+		{
+			"id": "early-ideas",
+			"type": "file",
+			"file": "Dying Seouls/Early Ideas.md",
+			"x": 940,
+			"y": 240,
+			"width": 420,
+			"height": 460
+		}
+	],
+	"edges": [
+		{
+			"id": "e-overview",
+			"fromNode": "title",
+			"fromSide": "top",
+			"toNode": "overview",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e-working-rules",
+			"fromNode": "title",
+			"fromSide": "top",
+			"toNode": "working-rules",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e-ui-and-hud",
+			"fromNode": "title",
+			"fromSide": "top",
+			"toNode": "ui-and-hud",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e-weapons-and-combat",
+			"fromNode": "title",
+			"fromSide": "top",
+			"toNode": "weapons-and-combat",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e-menus-and-settings",
+			"fromNode": "title",
+			"fromSide": "top",
+			"toNode": "menus-and-settings",
+			"toSide": "bottom"
+		},
+		{
+			"id": "e-character-customization",
+			"fromNode": "title",
+			"fromSide": "bottom",
+			"toNode": "character-customization",
+			"toSide": "top"
+		},
+		{
+			"id": "e-map",
+			"fromNode": "title",
+			"fromSide": "bottom",
+			"toNode": "map",
+			"toSide": "top"
+		},
+		{
+			"id": "e-systems-to-build",
+			"fromNode": "title",
+			"fromSide": "bottom",
+			"toNode": "systems-to-build",
+			"toSide": "top"
+		},
+		{
+			"id": "e-references-references",
+			"fromNode": "title",
+			"fromSide": "bottom",
+			"toNode": "references-references",
+			"toSide": "top"
+		},
+		{
+			"id": "e-early-ideas",
+			"fromNode": "title",
+			"fromSide": "bottom",
+			"toNode": "early-ideas",
+			"toSide": "top"
+		}
+	]
+}

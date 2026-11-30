@@ -7,9 +7,9 @@ For each one, add a short note (or a line below) saying what to copy from it, fo
 
 ## Saved references
 - ![[Forehand reference key poses.jpg]]
-  One-handed forehand from his Dying Light swing video (2026-11-27_12-48-18.mp4, 6.6s to 7.15s). Copy: the swing is fast (about 0.1s from the hand appearing at the right edge to contact), the blade sweeps right to left at mid-screen height, then the arms stay low across the bottom of the screen and recover from there.
+  Pose 0 (at rest, weapon only) is from his running video (2026-11-27_13-11-31.mp4, 7.0s). Poses 1 to 7 are the one-handed forehand from his Dying Light swing video (2026-11-27_12-48-18.mp4, 6.57s to 7.15s). Copy: at rest only the weapon shows; the swing starts with the arm coming up from the bottom (no skipped frames), it's fast (about 0.1s from the hand reaching the right edge to contact), the blade sweeps right to left at mid-screen height, then the arms stay low across the bottom of the screen and recover from there.
 
 ## Still to add
 - Dying Light one-handed swing video (file is 2026-11-27_12-48-18.mp4 from his recordings; key poses saved above)
-- Dying Light running-with-a-weapon video
+- Dying Light running-with-a-weapon video (file is 2026-11-27_13-11-31.mp4 from his recordings)
 - Stamina bar screenshot

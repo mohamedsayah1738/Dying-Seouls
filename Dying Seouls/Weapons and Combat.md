@@ -46,7 +46,8 @@
 - Checkpoint 2b: all 8 key poses rendered next to the reference ("Forehand test - all 8 poses"). Close: 0 rest, 3 sweeping, 4 contact. To fix: 2 (fist too low, should be about 60% down the screen), 5 and 6 (blade should be off-screen to the left), 1 and 7 roughly right.
 - He rejected checkpoint 2b (2026-11-27): the hands overlapped each other, the blade went through the fist, the right arm was in front of the left at contact when it should be under it, and the left arm didn't show in the follow-through.
 - Wrong call: Claude built custom arms in Blender without being asked.
-- Update (2026-11-27, later): he does want custom first-person arms, but realistic like Dying Light (gloves with real fingers, jacket sleeves). Not blocky like krunker.io or other block shooter games. Route still to decide.
+- Update (2026-11-27, later): he does want custom first-person arms, but realistic like Dying Light (gloves with real fingers, jacket sleeves). Not blocky like krunker.io or other block shooter games. Route still to decide: a Mixamo character's arms, a first-person arms pack from Fab, or an avatar from Roblox's generator (R15 with finger joints). He sends the pick first so it can be checked before downloading.
+- Plan once picked: rig the arms onto Roblox's arm joints so the collaborator's parkour moves drive them, test every parkour move with screenshots, then redo the swings.
 
 ## Models
 - He wants to make weapon models in Blender, both on his own and by Claude through the Blender MCP connection.
