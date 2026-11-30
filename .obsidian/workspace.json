@@ -1,0 +1,222 @@
+{
+  "main": {
+    "id": "05fe74bdfb5812b2",
+    "type": "split",
+    "children": [
+      {
+        "id": "dc8033acdb0864e0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c3034cf0d6af6c2e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Dying Seouls/Overview.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Overview"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "7d109f99323c773d",
+    "type": "split",
+    "children": [
+      {
+        "id": "b6a5642149e5f48a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "87cb776518036b14",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c73f873348ec4fdd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "05442fc95bd5679f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "d59916c222327c83",
+    "type": "split",
+    "children": [
+      {
+        "id": "09396f9f9ffcad73",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0a90445442abe259",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "DMIT2008-JAVA INTRO.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for DMIT2008-JAVA INTRO"
+            }
+          },
+          {
+            "id": "d71521e4abf1cebd",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "DMIT2008-JAVA INTRO.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from DMIT2008-JAVA INTRO"
+            }
+          },
+          {
+            "id": "1d6560fec216c692",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "bf3439ee10eb3b93",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "DMIT2008-JAVA INTRO.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of DMIT2008-JAVA INTRO"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "c3034cf0d6af6c2e",
+  "lastOpenFiles": [
+    "MapReferences.md",
+    "Dying Seouls/Overview.md",
+    "Dying Seouls/References/References.md",
+    "Pasted image 20261128022238.png",
+    "Pasted image 20261128022138.png",
+    "Pasted image 20261128022109.png",
+    "Dying Seouls/Map.md",
+    "Repos.md",
+    "Parkour/Mechanics.md",
+    "Dying Seouls/Systems To Build.md",
+    "Dying Seouls/Working Rules.md",
+    "Parkour",
+    "LevelingUp/LevelingUp.md",
+    "LevelingUp",
+    "Dying Seouls/References/Forehand reference key poses.jpg",
+    "Dying Seouls/Early Ideas.md",
+    "Dying Seouls/UI and HUD.md",
+    "Dying Seouls/References",
+    "Dying Seouls/Character Customization.md",
+    "Dying Seouls/Menus and Settings.md",
+    "Dying Seouls/Weapons and Combat.md",
+    "Dying Seouls",
+    "Dying Seouls.canvas",
+    "Untitled 1.canvas",
+    "Dying Seouls.md",
+    "Untitled 2.base",
+    "my homeboy wanted to eat my ass.md",
+    "My uncle set the town on fire and went to jail.md",
+    "I got swatted at 10 years old.md",
+    "uber wanted to grape me.md",
+    "homeless man wanted to give me head.md",
+    "I send my barber videos of homeless people.md",
+    "Untitled.canvas",
+    "2026-04-15.md",
+    "Untitled 1.base",
+    "Untitled.base",
+    "I got fired and fought a homeless dude.md",
+    "I set my workplace on fire.md",
+    "I caused a car crash inbetween another car crash.md",
+    "Pasted image 20250914195118.png",
+    "Pasted image 20250914195103.png",
+    "Pasted image 20250914195050.png",
+    "Pasted image 20250914190538.png",
+    "Pasted image 20250914190531.png",
+    "Pasted image 20250914190429.png"
+  ]
+}
