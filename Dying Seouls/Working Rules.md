@@ -51,8 +51,8 @@ Read this before doing any work on the game.
 - The game is based only on the first, base Dying Light. Not Dying Light 2 (Aiden), not The Beast. Research and design follow DL1.
 
 ## Saving usage (Nov 30) - follow every session
-- Look with text first: get_objects_summary, the window-as-JSON tool, and returned counts. Images only at milestones.
-- Use render_thumbnail_to_path (small) instead of full renders. One image per check, never one per step.
+- Look with text first (get_objects_summary, the window-as-JSON tool, returned counts), then always check visually (Dec 6, Mohamed's call): after each build or fix step, take a small screenshot or thumbnail in Blender, or a screen capture in Roblox Studio, to see the real result instead of guessing. Show him what changed.
+- Keep images small (render_thumbnail_to_path, close-up framing). One image per step is fine; avoid full-size renders.
 - Keep code in the Blender file and the scripts folder. Call functions by name instead of resending long code.
 - One execute_blender_code call per logical step, and return short results (counts, names), not big lists.
 - Heavy batch builds go through background Blender (execute_blender_code_for_cli) when possible.

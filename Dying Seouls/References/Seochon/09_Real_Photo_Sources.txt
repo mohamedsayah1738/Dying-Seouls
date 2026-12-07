@@ -1,0 +1,11 @@
+Real-world reference galleries (online links, not downloaded photographs)
+
+Seochon photographs: https://commons.wikimedia.org/wiki/Category:Seochon
+Neighborhood and market photographs: https://seeanyplaces.com/neighborhood/seochon-and-tongin-market/
+Market: https://english.seoul.go.kr/tongin-market/
+Market photo gallery: https://commons.wikimedia.org/wiki/Category:Markets_in_Jongno-gu,_Seoul
+Street and satellite views: https://www.google.com/maps/search/Seochon+Seoul/
+Hanok alley photo: https://contents-cdn.viewus.co.kr/image/2025/06/CP-2023-0442/image-f6676d9c-565b-4253-86bf-9787dcea7526.jpeg
+Market interior photo: https://visit.seoul.kr/images/places/tongin-market/tongin-market-3.jpg
+
+The concept boards are AI-generated; the original Blender screenshot is user-provided. The city map is a fictional gameplay layout, not a surveyed map.

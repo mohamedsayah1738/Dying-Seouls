@@ -82,3 +82,6 @@
 - Buildings optimized: single-surface walls with real openings, 12 shared window models reused everywhere; ~1,300 tris per building.
 - Street dressing done (poles, tangled wires, mirrors, gutters, trash). Cars postponed: code-built cars looked too boxy; revisit later (Fab models, AI 3D, or hand-modelled).
 - Soccer field added at the real 22nd Police Guard Unit field (turf, lines, goals, fence, benches, floodlights).
+
+## District count (Dec 6)
+- Decided: 11 districts in total. Which ones is not decided yet.
