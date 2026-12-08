@@ -78,5 +78,5 @@ Reference only, for tuning our own parkour. Don't copy the files into the game.
 
 ## Roblox decisions
 - Gravity (decided Nov 30): Option A. Set Workspace gravity near 30.4 studs/s² (real gravity, 9.81 x 3.1), with a jump height of about 3.1 studs. This gives DL1's longer air time.
-  - Not done yet. It changes how everything falls (props, ragdolls, the collaborator's scripts), so test it in the test place first.
-- To do: compare these values with ParkourServer in the Studio place.
+  - Done Dec 8 in the Testing place (ParkourServer sets it). See [[Parkour System]].
+- The new parkour code (Dec 8) uses these values. See [[Parkour System]].

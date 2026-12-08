@@ -24,5 +24,32 @@ Found while walking the Seochon pilot block in Blender. Not fixed yet; do these 
 ## Still open
 - Pole.026: its trunk is inside building B307148967. Not moved, because the overhead wires are one mesh and would no longer line up.
 - 15 street tree canopies and 22 pole crossarms touch building walls (trunks are fine).
-- The dark panels on the sidewalk (screenshot) were not found by the check. Mohamed to point out where they are.
-- West and Nuha blocks (hidden) not swept yet.
+
+## Done (Dec 7)
+- Backup: G:\SeoulTextures\Blender\DyingSeouls_Models_backup_before_panels.blend
+- Dark sidewalk panels found: they were the dark fake-interior walls (D_RoomDark) of shopfronts, poking out of buildings onto the ground. Removed 81 stray panels across 31 pilot buildings and 9 across 5 west/Nuha buildings. Checked visually.
+- West block: 3 trash props moved out of buildings, 2 street trees (064, 068) moved out, 39 props grounded.
+- Nuha block: 2 trash props moved out, 32 props grounded. No mirrors or trees stuck.
+- West and Nuha blocks hidden again afterwards (for speed).
+
+## Still open
+- Pole.026 trunk inside a building (wires would break if moved).
+- Some tree canopies and pole arms touch walls (minor).
+
+## Wires (Dec 7)
+- Backup: G:\SeoulTextures\Blender\DyingSeouls_Models_backup_before_wires.blend
+- Mohamed's rule: no telephone or power wires may pass through walls.
+- Checked every wire span in all three blocks against buildings, the market roof and the new water tanks.
+- Removed the 82 spans that passed through something: 51 pilot, 16 Nuha, 15 west. Re-check found 0 left.
+- Wires that end on a wall (house connections) were kept.
+
+## Roblox fixes (Dec 8, Testing place)
+- **Walking into buildings.** Most windows were real holes in the building walls.
+  - Added 14,453 dark window blockers (workspace.Seochon_WindowBlockers). They block you and look like dark rooms.
+  - Vaults and thin-ledge climbs now check your whole body fits on the way over.
+- **Floating dark window panels.** The merged RoomDark meshes stuck out of some walls. Moved to ServerStorage.Backup_MergedRoomDark.
+- **Floating black grid by the spawn.** This was TestArea.Grid, left floating once the Baseplate was gone. The whole TestArea folder is now in ServerStorage.
+
+## Still open (Dec 8)
+- Doors and open shopfronts may still let you walk into buildings. Only windows are blocked.
+- Mohamed saw something sticking out of a building corner (a slanted box at ground level). Not found yet; show it in Play mode.
