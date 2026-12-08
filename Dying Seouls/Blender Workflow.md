@@ -1,7 +1,7 @@
 ---
 tags: [blender, workflow]
 ---
-# Blender workflow for Dying Seouls (Nov 30 2026)
+- [ ] # Blender workflow for Dying Seouls (Nov 30 2026)
 
 How to use Blender properly for this game, and how I (Claude) use it without burning your usage. Linked from [[Working Rules]].
 
