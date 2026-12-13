@@ -53,3 +53,88 @@ Found while walking the Seochon pilot block in Blender. Not fixed yet; do these 
 ## Still open (Dec 8)
 - Doors and open shopfronts may still let you walk into buildings. Only windows are blocked.
 - Mohamed saw something sticking out of a building corner (a slanted box at ground level). Not found yet; show it in Play mode.
+
+## Map clearance scan (Dec 10, Roblox Testing place)
+Scanned all 858 props, parkour pieces and kits, and all 628 buildings, for things inside each other, floating or sunk.
+
+### Done
+- Trash piles and street mirrors pushed out of poles, trees, other mirrors and walls. 28 of the 31 worst ones are clear. A fix script was still running when we stopped.
+- Saved as place version 55.
+
+### Still to fix (next session)
+- **West and Nuha blocks overlap.** Where they meet (around x -1050 to -1180), about 40 building pairs sit deep inside each other: a West building and a Nuha building on the same land.
+  - Needs a decision on which one to keep in each pair (big change, do it in Blender too).
+  - A few West pairs also overlap: B-62/B-63/B-64, B-17/B-56, B-35/B-4.
+  - Two West/Pilot border pairs overlap too: B-3/B307149028 and B-10/B307148985.
+- **Market canopy:** cuts about 5 studs into 11 pilot buildings.
+  - Poles 048 to 052 go up through the canopy.
+  - The shop kit (D_Shop_Body, D_Shop_Facade, signs, D_Tree_Ginkgo) overlaps building B306346771 and the canopy.
+  - Check by eye.
+- **Pole trunks inside buildings:** Pole.026 (pilot), Pole.116 and Pole.141 (Nuha). Moving them breaks the wires.
+- **Pole crossarms into walls:** about 45 poles, 0.4 to 3.5 studs.
+- **Tree canopies into walls:** about 40 trees, up to 4 studs.
+- **Rooftop planks:** pilot planks 1, 5, 8, 11 sink about 3 studs into roof edges or parapets. Check by eye.
+- **Water tank stands:**
+  - 5 in West/Nuha float 0.5 to 3 studs above the roof.
+  - 4 in pilot (1, 7, 9, 10) cut into parapets.
+- **Into walls:**
+  - Scaffolds (6) go 1.2 to 1.6 studs in.
+  - Outside stairs (12) go 0.9 to 1.6 studs in.
+- **Rooftop red X flags:** concrete bases sink into roofs (4 flags).
+- **Checkpoint cones:** overlap the oil drums slightly (3 checkpoints).
+- Poles and trees are set about 1 stud into the ground. That's normal, so left as is.
+- **Studio's viewport came back plain white in screenshots this session**, so nothing was checked by eye yet. Do a visual pass first next time.
+
+## Map fixes done (Dec 12)
+Backups:
+- Blender: DyingSeouls_Models_backup_before_overlap.blend
+- Studio: everything removed is in ServerStorage.Backup_RemovedBuildings and Backup_MergedPreOverlap
+
+### West/Nuha overlap
+- Rule (Mohamed): keep the bigger building in each clashing pair.
+- **Buildings removed:** 35, every pair that sat 6+ studs inside another. Mostly at the West/Nuha border, plus a few inside West and at the West/Pilot border.
+  - Blender: moved to REMOVED_Duplicates.
+  - Studio: moved to the backup folder.
+- **Their windows and AC units removed:** 765.
+  - The merged window/AC meshes were cut in Blender, re-uploaded (Merged_Overlap_1 to 13) and swapped in Studio.
+  - 154 merged pieces were updated; 13 merged pieces were left empty and removed.
+- **Also removed with those buildings:**
+  - 646 window blockers and 882 ledges.
+  - 2 parkour entries (a stair plus its AC climb), 2 planks, 4 red markers.
+  - 2 water tanks floating with nothing under them.
+- **Re-scan:** no building now sits 6+ studs inside another.
+
+### Other fixes
+- **Pilot shop kit removed:** the big blank D_Shop_Body box plus its facade, signs and kit tree (D_*) were sitting on top of the real market buildings. Now in the backup folder.
+- **Water tanks:** 5 floating ones dropped onto their roofs (0.5 to 3 studs).
+- **Scaffolds:** 6 pulled 1.5 studs out of walls.
+- **Checkpoints:** cones and oil drums no longer overlap.
+- **Poles:** 026, 116 and 141 moved out of buildings. 116 moved 5 studs, so its wires may not meet it exactly.
+- **Trash and mirrors:** pushed out of poles, trees and walls.
+- **Window blockers re-seated:** 13,449 now sit flat on the wall. 1,994 that were on solid wall or had no wall were moved to the backup folder (Backup_OrphanBlockers2).
+- **Shop interiors sticking out:** on 44 buildings the dark shop room, floor and ceiling went past the front wall, so street corners showed open, slanted boxes. Trimmed in Blender to fit inside the walls (backup: DyingSeouls_Models_backup_before_interiors.blend), re-uploaded (Interior_Fix) and swapped in Studio. Old pieces are in ServerStorage.Backup_InteriorsPreFix. Saved as version 71.
+- **Shop interiors, second pass:** buildings with notched or cut corners still had the interior poking into the notch. Cut the interiors along the real wall lines on 100 buildings (backup: DyingSeouls_Models_backup_before_interiors2.blend), uploaded as Interior_Fix2, swapped 300 pieces. Old pieces: ServerStorage.Backup_InteriorsPreFix2.
+- **Interior pieces render fidelity:** set to Precise. On Automatic, Roblox's lower-detail versions filled the cut-out holes back in, which also made the floating sheets. Saved as version 72.
+
+### Map fixes (Dec 12, evening)
+- **Shop interiors, third pass:** 37 more buildings had bits of the dark shop room outside the walls (one was a loose dark box in an alley). Trimmed and swapped (Interior_Fix3). Old pieces: ServerStorage.Backup_InteriorsPreFix3. Blender backup: DyingSeouls_Models_backup_before_interiors3.blend.
+- **West / Nuha border strip (x about -1186 to -1060):** both districts had been built over the same strip. West sits on the terrain; Nuha's ground sat about 20 studs higher and cut through the West buildings. Mohamed chose to keep West.
+  - 10 Nuha buildings moved to ServerStorage.Backup_StripFix: V3_B1569925263, V3_B-19.001, V3_B-72.001, V3_B-5.001, V3_B1569925262, V3_B-4.001, V3_B-6.001, V3_B-189, V3_B-87.001, V3_B-93.001.
+  - Also moved there: 25 Nuha poles, trash and mirrors in the strip; 478 window blockers and ledges left with nothing to sit on; the empty V3_Ground_yard.002; the old Nuha wires (two parts, now one).
+  - Nuha ground, gutters and wires cut at x = -1186 (Strip_Fix_2). Nuha windows and AC units in the strip cut out of the merged meshes (Strip_Fix_1 and Strip_Fix_3).
+  - New concrete retaining wall along the cut (Workspace.Seochon_RetainingWall, 280 sections plus 4 caps over the holes left by removed buildings). Up to about 27 studs tall where the hill is steepest.
+  - Blender backups: DyingSeouls_Models_backup_before_trim.blend, DyingSeouls_Models_backup_before_strip.blend.
+- **V3_B-16 trimmed** where it sat 1 stud inside V3_B-17.
+- Saved as version 77.
+
+### Checked, left as is
+- **Outside stairs touch the wall:** that's intended. Moving them broke the climb to the AC units.
+- **Rooftop red X flags and checkpoint flags:** look fine. Only the ropes touch walls.
+- **Planks between roofs:** rest on the parapets correctly.
+- **Market canopy:** joins into the buildings about 5 studs, by design.
+
+### Still open
+- **Buildings cutting into neighbours:** re-checked Dec 12. Only touches of half a stud or less are left (shared walls), plus the market canopy joins, which are on purpose.
+- **Tree canopies into walls:** about 40.
+- **Pole crossarms into walls:** about 45. Moving them breaks the wires.
+- **Trash.090 (Nuha):** couldn't find a clear spot.
