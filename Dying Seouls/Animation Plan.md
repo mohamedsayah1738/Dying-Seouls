@@ -24,7 +24,7 @@ In C:\Users\digit\Documents\ChatGPT\DyingSeouls
 - [Saved crouch](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Approved_Crouch/Underpass_Crouch.blend) and [R15 Fit sprint](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/R15%20Movement%20RBXMX/Mixamo%20Two%20Cycle%20Sprint%20R15%20Fitted.rbxmx).
 
 ### Studio status
-The last Testing session used local animation clips for the walk, R15 Fit sprint, crouch, slide, jump and ledge movements. Later Blender revisions are separate. The review camera and its floor correction were temporary. No published animation IDs or main-place deployment were confirmed. See [[Parkour System]].
+Saved in DYINGSEOULS, place 135913109393772, Team Create version 81. All 11 states triggered in a single-client playtest on temporary geometry. Footing.blend supplied the updated jump, slide, vault and crouch clips. Walk, R15 Fit and ledge sequences were retained. Playback uses embedded poses because Open Cloud refused the animation directory. Multiplayer observer playback and production publishing remain unverified. See [[Parkour System]].
 
 ## Goal
 Recreate Dying Light 1's first-person movement feel on our Roblox 2.0 body with original animations.

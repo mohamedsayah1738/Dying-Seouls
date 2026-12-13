@@ -2,7 +2,13 @@
 
 Built Dec 8 in the Roblox Testing place. First person, based on [[DL1 Movement Numbers]].
 
-## Testing update · 13 December 2026
+## Studio integration · 13 December 2026
+
+DYINGSEOULS place 135913109393772, Team Create version 81, saved without publishing. MovementAnimations selects 11 embedded sequences in ReplicatedStorage.Parkour.MovementClips. PosePlayer samples the joints on PreSimulation. ParkourMotionRelay and ParkourObservers carry cosmetic state to other clients. Four superseded clips are in ServerStorage.PreFootingClips. [Script snapshot](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Studio_v81).
+
+Crouch speed is 5.405 studs/s. V toggles third person. The vault follows a continuous arc with a left hand target. The jump uses vertical velocity and a two-foot landing. All 11 states triggered on a test floor, low barrier and tagged ledge in Play. Test other players, real map surfaces and avatar proportions before release. No persistent animation IDs were needed or created.
+
+## Earlier testing update · 13 December 2026
 - The Dec 8 sections below are a development log. Later entries supersede the early values. The last test used gravity 76 studs/s², jump height 3.1 studs, crouch speed 4.7 studs/s and slide time 0.9 seconds. The fitted sprint was staged at 13.5 studs/s. Check ReplicatedStorage.Parkour.Config before tuning.
 - While hanging, A/D moves sideways, Space pulls up or reaches higher, and S or C drops. W was removed from pull-up to avoid automatic climbing.
 - ReplicatedStorage.Parkour.MovementClips holds the local sequences. StarterPlayer.StarterCharacterScripts.MovementAnimations selects them for ParkourClient. The last test used Studio-local clip registration. See [[Animation Plan]] before replacing clips.
