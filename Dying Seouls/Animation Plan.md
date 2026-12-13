@@ -11,7 +11,8 @@ Use the original Dying Light for timing and weight. The current review is on the
 
 ### Review before integration
 - The connected course includes the slide and the revised gap jump with a two-foot landing. Keep the slide recovery connected to the crouch.
-- **Vault awaiting review.** [Board Plant](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Plant.blend) revises Flow Vault with left hand contact at 303–308. [Close-up](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Close_0299-0314.mp4) and [full-body preview](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Plant_0269-0360.mp4). The barrier remains 0.36 units farther along the course. Palm compression uses Blender Geometry Nodes. Verify hand shape separately before Studio integration.
+- **Vault approach awaiting review.** [Stride Vault](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Stride_Vault.blend) removes the pause at 286. [Tracking camera](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Stride_Vault_0257-0344.mp4) and [fixed camera](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Stride_Fixed_0269-0335.mp4). Preserves Board Plant contact and landing. Blender only.
+- [Board Plant](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Plant.blend) revises Flow Vault with left hand contact at 303–308. [Close-up](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Close_0299-0314.mp4) and [full-body preview](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Board_Plant_0269-0360.mp4). The barrier remains 0.36 units farther along the course. Palm compression uses Blender Geometry Nodes. Verify hand shape separately before Studio integration.
 - Review at normal speed, then scrub takeoff, hand contact, clearance, landing and the next stride. Check the visible mesh for joint folds, crossing legs and floor clipping. Confirm contact from the reverse angle too.
 
 ### Files
