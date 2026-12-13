@@ -4,12 +4,14 @@
 
 Use the original Dying Light for timing and weight. The current review is on the Robloxian 2.0 R15 body. Keep first-person play as the goal and use third person to judge the whole body.
 
-### Keep
-- The selected walk and Mixamo Two Cycle Sprint R15 Fit at the selected cadence. Use these for approaches and exits.
-- The ledge catch, hang and shuffle. In Blender the palms settle on the top, fingers wrap and feet brace. Shuffle right for one second, then left for one second.
-- The revised crouch and crouch walk with quiet arms. The saved copy is in Approved_Crouch.
+### Current in-game decision
 
-### Review before integration
+> [!important] Studio version 81 review supersedes the earlier Blender selections
+> Preserve hanging and the left and right shuffles. The user rejected the rest in-game, including the catch, walk, R15 Fit sprint, jump and landing, vault, slide and both crouch states. No replacement has been approved. Keep the current mechanics in [[Parkour System]].
+
+Compare one licensed R15 or motion capture candidate at a time in a separate Studio copy. Start with free previews. Show the baseline and replacement in normal-speed gameplay on the same avatar and course. Record technical results separately from the user's decision. Check the exact clip and evidence before integrating. See the [movement review log](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/MOVEMENT_REVIEW.md).
+
+### Historical Blender reviews
 - **Current crouch review** [Footing.blend](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Footing.blend) and [crouch preview](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Footing_0432-0615.mp4). Heel roll and knees revised. Frames 449–589 cover the previous 161-frame distance in 140 frames. Later movements start 21 frames earlier. Blender only, pending review.
 - **Earlier course** [Moving.blend](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Moving.blend) and [connected preview](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Moving_0150-0516.mp4). Both knees lift across the gap and both feet land at 225. Keep moving through jump, vault, slide and crouch recovery with no idle holds. Preserve earlier versions for comparison. Blender only, awaiting feedback.
 - The connected course includes the slide and the revised gap jump with a two-foot landing. Keep the slide recovery connected to the crouch.
