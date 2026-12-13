@@ -2,17 +2,23 @@
 
 Built Dec 8 in the Roblox Testing place. First person, based on [[DL1 Movement Numbers]].
 
+## Testing update · 13 December 2026
+- The Dec 8 sections below are a development log. Later entries supersede the early values. The last test used gravity 76 studs/s², jump height 3.1 studs, crouch speed 4.7 studs/s and slide time 0.9 seconds. The fitted sprint was staged at 13.5 studs/s. Check ReplicatedStorage.Parkour.Config before tuning.
+- While hanging, A/D moves sideways, Space pulls up or reaches higher, and S or C drops. W was removed from pull-up to avoid automatic climbing.
+- ReplicatedStorage.Parkour.MovementClips holds the local sequences. StarterPlayer.StarterCharacterScripts.MovementAnimations selects them for ParkourClient. The last test used Studio-local clip registration. See [[Animation Plan]] before replacing clips.
+- Dec 8 ledge and window counts predate the Dec 12 removals in [[Fix List]]. Recount in Testing when exact totals matter.
+
 ## Scripts
 - ReplicatedStorage.Parkour.Config: all the numbers in one place.
 - StarterPlayer.StarterCharacterScripts.ParkourClient: movement, parkour, camera, stamina bar.
-- ServerScriptService.ParkourServer: sets gravity to 30.4, fall damage, the ParkourMove collision group.
+- ServerScriptService.ParkourServer: applies gravity from Config, fall damage, the ParkourMove collision group.
 
 ## Controls
 - Move: WASD. Walk 10.9, back and strafe 7.8 studs/s.
 - Sprint: hold Shift. 18.6 studs/s, builds up over about half a second, uses stamina.
 - Space near an obstacle: vault, climb, or jump and grab. Only when Space is pressed, never automatic.
 - Crouch: C or Ctrl. While sprinting it slides.
-- Hanging: A/D to shimmy, Space or W to pull up, S or C to drop.
+- Hanging: A/D to shimmy, Space to pull up, S or C to drop.
 - Landing roll: press C up to 1 second before landing from 8 studs or more.
 - Phone and controller buttons for Sprint and Crouch are added.
 
@@ -73,7 +79,7 @@ Built Dec 8 in the Roblox Testing place. First person, based on [[DL1 Movement N
 ## Map fix (Dec 8)
 - The floating black grid by the spawn was TestArea.Grid. TestArea is now in ServerStorage.
 
-## Not done yet
+## Open on Dec 8
 - Jumping from one ledge to another (sideways, backwards, up to a sign). Planned next.
 - No climb or vault animations yet, only walk and run (see [[Animation Plan]]).
 - No sounds.

@@ -1,9 +1,9 @@
 # Plan and Risks
 
 ## 1. Test in Roblox early
-- About 630 buildings exist in Blender, and none have been in Roblox yet.
+- Seochon is already in the Testing place. See [[Parkour Obstacle Plan]] and [[Fix List]] for imports and map repairs through Dec 12.
 - Unknowns: how baked textures look, single-sided walls, collision, phone performance.
-- Next: export one small block (one street) to the empty test place and test it on PC and phone.
+- Check a representative street in Testing on PC and phone before expanding the rollout.
 
 ## 2. Small playable slice
 - One street with parkour, one zombie type, one weapon, one night.

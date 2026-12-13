@@ -1,6 +1,27 @@
 # Animation Plan
 
-Paused Dec 8. Nothing built yet. Pick up here.
+## Movement review · 13 December 2026
+
+Use the original Dying Light for timing and weight. The current review is on the Robloxian 2.0 R15 body. Keep first-person play as the goal and use third person to judge the whole body.
+
+### Keep
+- The selected walk and Mixamo Two Cycle Sprint R15 Fit at the selected cadence. Use these for approaches and exits.
+- The ledge catch, hang and shuffle. In Blender the palms settle on the top, fingers wrap and feet brace. Shuffle right for one second, then left for one second.
+- The revised crouch and crouch walk with quiet arms. The saved copy is in Approved_Crouch.
+
+### Review before integration
+- The connected course includes the slide and the revised gap jump with a two-foot landing. Keep the slide recovery connected to the crouch.
+- **Vault needs a rebuild.** Mohamed rejected the latest preview. The lead sole turns toward the camera at hip height while the other leg trails behind. The previous collision check missed this pose problem. Keep the hand plant, bring the knees through together and check the feet from both sides. The compact tuck is a proposed fix.
+- Review at normal speed, then scrub takeoff, hand contact, clearance, landing and the next stride. Check the visible mesh for joint folds, crossing legs and floor clipping. Confirm contact from the reverse angle too.
+
+### Files
+In C:\Users\digit\Documents\ChatGPT\DyingSeouls
+- [Course before the rejected vault](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Roof_Landing.blend) includes the two-foot gap landing.
+- [Rejected vault for comparison](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Connected_Vault.blend) has the problem around frames 300–315. Preserve both files.
+- [Saved crouch](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Approved_Crouch/Underpass_Crouch.blend) and [R15 Fit sprint](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/R15%20Movement%20RBXMX/Mixamo%20Two%20Cycle%20Sprint%20R15%20Fitted.rbxmx).
+
+### Studio status
+The last Testing session used local animation clips for the walk, R15 Fit sprint, crouch, slide, jump and ledge movements. Later Blender revisions are separate. The review camera and its floor correction were temporary. No published animation IDs or main-place deployment were confirmed. See [[Parkour System]].
 
 ## Goal
 Recreate Dying Light 1's first-person movement feel on our Roblox 2.0 body with original animations.
@@ -25,13 +46,13 @@ Avoid:
 - Robotic loops.
 - Sudden transitions.
 
-## Decisions so far (Dec 8)
+## Earlier plan (Dec 8, superseded by the movement review above)
 - Hand-keyed animations, not mocap. Mohamed won't record himself.
 - First-person arms first.
 - Start with movement feel: walk, sprint, stop and turn inertia, crouch, slide, jump, landing and roll, with the camera synced.
 - Ticked items in the checklist below are the ones to build.
 
-## Still to decide
+## Workflow options considered on Dec 8
 How to build them:
 - **Keyframed in code (Claude's recommendation).** Poses keyframed inside Studio and played on the 2.0 body by a script.
   - No Blender or publish step.
@@ -109,7 +130,7 @@ How to build them:
 - [x] Visible feet and torso
 - [x] Weapon movement synchronization
 
-## Already in the game (Dec 8)
+## Dec 8 baseline before custom clips
 - Roblox 2.0 body (R15) for every player.
 - Body, arms and legs visible in first person. Default Roblox walk and run only.
 - Code camera: head bob, landing dip, sprint FOV, roll spin. See [[Parkour System]].

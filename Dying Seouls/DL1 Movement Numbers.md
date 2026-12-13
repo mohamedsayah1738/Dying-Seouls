@@ -76,7 +76,10 @@ Reference only, for tuning our own parkour. Don't copy the files into the game.
 - The max climb height and vault height are not stored as numbers. DL1's "natural movement" engine code finds ledges at runtime.
 - Common estimate from play: you can grab ledges around 2.5 to 3 m above your feet. That's an estimate, not from the files.
 
-## Roblox decisions
+## Roblox tuning update
+The tables above are reference values. Testing moved from 30.4 to 76 studs/s² on Dec 8 because the original jump felt floaty. See [[Parkour System]] for the later settings.
+
+## Original Roblox decisions
 - Gravity (decided Nov 30): Option A. Set Workspace gravity near 30.4 studs/s² (real gravity, 9.81 x 3.1), with a jump height of about 3.1 studs. This gives DL1's longer air time.
   - Done Dec 8 in the Testing place (ParkourServer sets it). See [[Parkour System]].
 - The new parkour code (Dec 8) uses these values. See [[Parkour System]].
