@@ -127,6 +127,27 @@ Backups:
 - **V3_B-16 trimmed** where it sat 1 stud inside V3_B-17.
 - Saved as version 77.
 
+### Terrace rebuild, session 1: West test block (Dec 13)
+- **Cause found:** West buildings sit on the real terrain, but West's ground mesh sat 8 to 16 studs above it, so on the hill the ground ran through the ground floors (up to 24 studs on the uphill side).
+- **Test block:** Blender x -1010 to -790, y 430 to 610 (Roblox z -430 to -610). 12 buildings, including V3_B-83, V3_B-84, V3_B1148251602 and V3_B1148251607.
+  - Ground set onto the real terrain (+0.3). Long edges subdivided so it follows the slope. Blends back to the old height over 40 studs around the block.
+  - Ground removed inside building footprints where it was more than 1 stud above the floor.
+  - Gutters, wires, 6 poles/trash and 1 parkour vault lowered with the ground.
+  - V3_B-114 raised 5.1 and V3_B-123 raised 5.8 so their ground floors meet the street. Their windows, AC units, blockers and ledges moved with them.
+  - Result: no building floats; uphill sides are buried 5 to 13 studs as half-basements (was up to 24).
+- Old pieces: ServerStorage.Backup_TB1. Blender backup: DyingSeouls_Models_backup_before_terrace.blend. Saved as version 83.
+- **Not covered yet:** the rest of West (including the area by the border wall), Nuha (about 19 studs too high everywhere), Pilot.
+
+- **Update Dec 13:** the "not covered yet" areas are now done (see below).
+
+## Terrain fix, whole city (Dec 13)
+- **West (version 86):** all West ground set onto the real terrain (+0.3). Ground removed inside buildings. 10 buildings nudged so floors meet the street (V3_B-114 back down 5.1). 76 Roblox items and 68 poles/trash/trees lowered with the ground. Old pieces: ServerStorage.Backup_CityA.
+- **Nuha (version 87):** Nuha was 10 to 70 studs too high. All 223 Nuha buildings lowered onto the terrain (median 25 studs), with their windows, AC units, blockers (12,176 parts) and ledges. Nuha ground, gutters, wires and stairs rebuilt on the terrain. 60 poles/trash/mirrors and 50 parkour, encounter and route items lowered with them.
+  - Seochon_RetainingWall and V3_Stairs_Nuha2 are no longer needed: moved to ServerStorage.Backup_NuhaB with the old pieces.
+  - Uphill sides of buildings are buried as half-basements (up to 13 studs). No building floats.
+- Blender backups: _before_cityterrain.blend (West), _before_nuhalower.blend (Nuha).
+- **Still to check:** the Pilot/West and West/Nuha borders by eye.
+
 ### Checked, left as is
 - **Outside stairs touch the wall:** that's intended. Moving them broke the climb to the AC units.
 - **Rooftop red X flags and checkpoint flags:** look fine. Only the ropes touch walls.
