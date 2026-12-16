@@ -80,3 +80,4 @@ Mohamed wants street and rooftop parkour in the current section before expanding
 Proposed first section — Pilot around Tongin Market. Map one continuous loop through the market, up an existing climb, across roofs and back to street level. Check existing planks and drops before adding crossings. Provide a street bypass and test both routes in Play with the existing controller. Review the section before moving to West, then Nuha. See [[Map Fill Plan]] and [[Parkour Obstacle Plan]].
 
 Planning update only. No Studio changes.
+- 2026-12-16 · [[Pilot - Tongin Market loop]] built in Studio for review. Keep work in Pilot pending a full lap and feedback.
