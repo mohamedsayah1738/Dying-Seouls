@@ -159,3 +159,5 @@ Backups:
 - **Tree canopies into walls:** about 40.
 - **Pole crossarms into walls:** about 45. Moving them breaks the wires.
 - **Trash.090 (Nuha):** couldn't find a clear spot.
+
+- [ ] [[Parkour support audit - 2026-12-16]] · Start with Pilot 060 and 081. Inspect other flagged wall attachments and plank ends before expansion.
