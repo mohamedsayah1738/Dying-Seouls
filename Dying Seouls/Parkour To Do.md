@@ -71,3 +71,12 @@ Saved Dec 14 so we can pick it back up later. The goal is DL1-style parkour acro
 
 ## West review · Studio 160
 - [[West climb review - Studio 160]] — 128 staged columns, five street-to-roof Play tests. Review 015 and 002 before Nuha.
+
+
+## Priority change · 2026-12-16
+
+Mohamed wants street and rooftop parkour in the current section before expanding. Work section by section. Defer Nuha climbing.
+
+Proposed first section — Pilot around Tongin Market. Map one continuous loop through the market, up an existing climb, across roofs and back to street level. Check existing planks and drops before adding crossings. Provide a street bypass and test both routes in Play with the existing controller. Review the section before moving to West, then Nuha. See [[Map Fill Plan]] and [[Parkour Obstacle Plan]].
+
+Planning update only. No Studio changes.
