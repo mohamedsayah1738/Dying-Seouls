@@ -81,3 +81,5 @@ Proposed first section — Pilot around Tongin Market. Map one continuous loop t
 
 Planning update only. No Studio changes.
 - 2026-12-16 · [[Pilot - Tongin Market loop]] built in Studio for review. Keep work in Pilot pending a full lap and feedback.
+
+- [[Pilot support repairs - 2026-12-16]] · Pilot refit, six crossings and three full climbs tested. Partial wall readings and doorway access remain for review.

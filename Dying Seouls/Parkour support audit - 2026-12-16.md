@@ -39,3 +39,4 @@ Of 65 Seochon_Fill planks, 44 showed nearby roof contact at both ends within 0.5
 Screened 160 other Fill models (cars, buses, trash, scaffolds and barricades). Review bus 197 near the fence separately. Ground sampling was inconclusive there. Edge bars were outside this scan.
 
 [Read-only check scripts](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Pilot-Tongin/SupportChecks)
+- [[Pilot support repairs - 2026-12-16]] · Pilot refit, six crossings and three full climbs tested. Partial wall readings and doorway access remain for review.

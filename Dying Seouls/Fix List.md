@@ -161,3 +161,5 @@ Backups:
 - **Trash.090 (Nuha):** couldn't find a clear spot.
 
 - [ ] [[Parkour support audit - 2026-12-16]] · Start with Pilot 060 and 081. Inspect other flagged wall attachments and plank ends before expansion.
+
+- [[Pilot support repairs - 2026-12-16]] · Pilot refit, six crossings and three full climbs tested. Partial wall readings and doorway access remain for review.
