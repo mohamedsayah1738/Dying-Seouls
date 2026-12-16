@@ -49,3 +49,22 @@ Saved Dec 14 so we can pick it back up later. The goal is DL1-style parkour acro
 - Jump height 3.1 studs. Grab height about 8 to 9 studs.
 - Fall hurts from 20.2 studs. Fall kills at 37.2 studs.
 - Sprint 18.6 studs/s. Scale: 3.1 studs = 1 m.
+
+## Step 2 plan (Dec 15), waiting for Mohamed's OK
+- Goal set by Mohamed: get the city's parkour from 3/10 to at least 8/10.
+- Plan PDF: "Map Parkour Plan.pdf" (route maps per district).
+- Measured today: only 14% of street spots are within 35 studs of a way up; 291 of 581 roofs can be reached from the street.
+- Proposal: 334 climb columns (Pilot 95, West 128, Nuha 111). After: 93% of street spots within 35 studs, 578 of 581 roofs reachable.
+- Climb column: kiosk or shack, awning, AC units, balcony, roof edge. Every step 8 studs or less. Nothing over windows or doors. Kit made in Blender (about 8 pieces), placed by script.
+- Questions asked: is 35 studs the right density, start with Pilot, kit in Blender and placed by script.
+
+## Step 2 built in Pilot (Dec 15, version 155)
+- Mohamed approved: 35 studs spacing, Pilot first, kit made in Blender and placed by script.
+- Blender: collection KIT_Climb (kiosk, dumpster, awning, AC unit in a steel wall cage, gas box, balcony, shop sign, crate stack, pipe). Backup: DyingSeouls_Models_backup_before_climbkit.blend. Export: RobloxExport\Seochon_ClimbKit.glb.
+- Roblox: templates in ServerStorage.Seochon_ClimbKit, columns in Workspace.Seochon_Climb.Pilot.
+- 89 of 95 columns placed (6 skipped: no flat wall at that spot). 332 pieces. Bottoms: kiosk 29, awning 24, crates 14, dumpster 2, AC unit up high in narrow alleys 20.
+- Rules used: steps 6.4 to 7.5 studs, AC units zigzag 3 studs sideways so the next one isn't over your head, wall pieces checked against the window blockers (2 small overlaps left), 4 studs kept clear at street level.
+- Found while testing: anything under about 1 stud deep counts as a thin rail, so AC units are now in a 2.4 stud deep steel cage. Gas box and shop sign are not used as holds.
+- Parkour fix: the side ledge check now also starts further back, so you can grab the next AC unit while standing tight against the wall (ParkourClient findLedge).
+- Tested in Play from the street to the roof: AC column (6 holds), kiosk (6), crates (6), dumpster (5), awning (2). All reached the roof. Some grabs needed a second Space press.
+- Rating: street to roof in Pilot 7/10 (was 2). Whole-city parkour still about 3.5/10 until West, Nuha and the later steps are done.
