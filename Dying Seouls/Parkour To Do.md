@@ -68,3 +68,6 @@ Saved Dec 14 so we can pick it back up later. The goal is DL1-style parkour acro
 - Parkour fix: the side ledge check now also starts further back, so you can grab the next AC unit while standing tight against the wall (ParkourClient findLedge).
 - Tested in Play from the street to the roof: AC column (6 holds), kiosk (6), crates (6), dumpster (5), awning (2). All reached the roof. Some grabs needed a second Space press.
 - Rating: street to roof in Pilot 7/10 (was 2). Whole-city parkour still about 3.5/10 until West, Nuha and the later steps are done.
+
+## West review · Studio 160
+- [[West climb review - Studio 160]] — 128 staged columns, five street-to-roof Play tests. Review 015 and 002 before Nuha.
