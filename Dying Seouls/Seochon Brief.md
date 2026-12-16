@@ -41,3 +41,12 @@ The look must be authentically Seochon, Seoul, not a generic abandoned city.
   2. Parkour obstacles (DL1 numbers).
   3. Export a test block for the parkour rewrite.
   4. Then the reference rebuild.
+
+
+## Neighborhood identity · 2026-12-16
+
+Mohamed wants realistic Korean storefronts and recognizable logos on delivery trucks and vans. Give commercial buildings distinct tenants, Hangul signs and visible clues to what they sell. Keep residential frontages distinct. Vary landmarks across districts.
+
+Suggested locations include groceries, cafés, jewelry shops, a school, a playground and an abandoned military post. A hospital and a gun shop are possibilities if they fit the setting. Locations and final business names are open.
+
+Proposed Pilot example near Tongin Market — use the existing 서촌마트, 서촌커피 and 서촌약국 concept. Carry the grocery logo onto a delivery vehicle, cartons and the loading entrance. Give each shop its own materials, lettering and wear. Preserve the alley bypass, entrances, sightlines and climb access. Review at player height before repeating elsewhere. See [[Parkour To Do]].

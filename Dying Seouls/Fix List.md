@@ -163,3 +163,8 @@ Backups:
 - [ ] [[Parkour support audit - 2026-12-16]] · Start with Pilot 060 and 081. Inspect other flagged wall attachments and plank ends before expansion.
 
 - [[Pilot support repairs - 2026-12-16]] · Pilot refit, six crossings and three full climbs tested. Partial wall readings and doorway access remain for review.
+
+
+## Deferred map polish · 2026-12-16
+- [ ] Seat plank ends flush on visible rooftops. Check from below and sideways for floating edges even where crossing tests pass.
+- [ ] Simplify telephone wire routes. Remove unnecessary spans, sharp bends and window or building intersections. Add poles only where needed to support natural spans. Keep poles and crossarms clear of buildings, windows and traversal paths. Check from street and rooftop views.

@@ -83,3 +83,10 @@ Planning update only. No Studio changes.
 - 2026-12-16 · [[Pilot - Tongin Market loop]] built in Studio for review. Keep work in Pilot pending a full lap and feedback.
 
 - [[Pilot support repairs - 2026-12-16]] · Pilot refit, six crossings and three full climbs tested. Partial wall readings and doorway access remain for review.
+
+
+## Pilot feedback · 2026-12-16
+Current repair pass acceptable for now. Plank seating and telephone wires deferred to [[Fix List]]. Next proposed work is a continuous lap of [[Pilot - Tongin Market loop]] and its street bypass, then a second street route in Pilot that connects back to the existing rooftop network.
+
+### Pilot street design · 2026-12-16
+Pair the next street route with the Korean storefront and delivery vehicle direction in [[Seochon Brief]]. Proposed first review block near Tongin Market includes a grocery delivery stop, café and pharmacy. Check logo readability from the street and verify the parked vehicle, signs and awnings leave the existing route and bypass playable. Other landmarks are ideas for district planning.
