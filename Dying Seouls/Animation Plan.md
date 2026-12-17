@@ -169,3 +169,7 @@ C:\Users\digit\Documents\ChatGPT\DyingSeouls\DyingLight1_Movement_References
 ## Rules
 - No recording himself.
 - Don't capture animations from Dying Light footage. Use it as reference only.
+
+
+## Next movement review · 2026-12-16
+See [[Last Sunrise parkour reference]] for Mohamed's clip. Start with uninterrupted vaults and fast ledge catches, then review swings, cushioned landings, ziplines and peripheral airflow. Deferred while map work continues.

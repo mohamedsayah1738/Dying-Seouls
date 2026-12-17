@@ -168,3 +168,9 @@ Backups:
 ## Deferred map polish · 2026-12-16
 - [ ] Seat plank ends flush on visible rooftops. Check from below and sideways for floating edges even where crossing tests pass.
 - [ ] Simplify telephone wire routes. Remove unnecessary spans, sharp bends and window or building intersections. Add poles only where needed to support natural spans. Keep poles and crossarms clear of buildings, windows and traversal paths. Check from street and rooftop views.
+## Visual fit follow-up · 2026-12-16
+Deferred by user. Preserve manual placements. The four screenshots identify symptoms, with exact locations still unconfirmed. See [[Pilot fit and street test 175]].
+- [ ] Images 1, 2 and 4. Check the whole ramp, including underside, beams and posts, for clipping through roof edges and parapets. Seat both ends flush and keep the span clear of walls.
+- [ ] Image 3. Check AC cages, cases, top boards and supports against projecting walls, trim and window openings. Attach to solid surfaces without embedding or floating.
+- [ ] User reports windows protruding, missing or misaligned. Match each pane and frame to its intended opening before positioning nearby obstacles.
+- [ ] Apply to all new props. Review from both sides, below and above. Record visible fit separately from collision checks and route playtests.

@@ -50,3 +50,16 @@ Mohamed wants realistic Korean storefronts and recognizable logos on delivery tr
 Suggested locations include groceries, cafés, jewelry shops, a school, a playground and an abandoned military post. A hospital and a gun shop are possibilities if they fit the setting. Locations and final business names are open.
 
 Proposed Pilot example near Tongin Market — use the existing 서촌마트, 서촌커피 and 서촌약국 concept. Carry the grocery logo onto a delivery vehicle, cartons and the loading entrance. Give each shop its own materials, lettering and wear. Preserve the alley bypass, entrances, sightlines and climb access. Review at player height before repeating elsewhere. See [[Parkour To Do]].
+## Pilot neighborhood proposal · 2026-12-16
+
+[[Seochon Pilot plan 2026-12-16.pdf|Four-page map and site list]] · [Open the interactive plan](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Pilot-Tongin/Seochon.html)
+
+The map uses Studio v160 geometry sampled every three studs. Candidate storefronts on the south side of the canopy are café B306346771, grocery B306346782 and pharmacy B306346783. Test the delivery van on the east road with a handcart route through the market. Keep climbs 091 and 037 clear. Later studies include jewelry, school and pitch, playground, clinic and a checkpoint. A full hospital needs a separate site review.
+
+Proposal only. Verify access, frontages and the continuous west loop before building. No changes made to Studio. See [[Pilot - Tongin Market loop]].
+- [[Seochon Mart - exterior review]] · First storefront built in Studio. Review before expanding.
+
+- [[Seochon Mart - interior review#Store interactions and food models|Mart follow-up]] · Keep the pilot interior for now. Manual doors and modeled food are pending.
+Vehicle design review · [[Seochon Mart - delivery truck 01]]
+[[Seochon asset design review]] · Truck design retained. Collect concepts before implementing entities.
+[[Seochon lighting comparison 01]] · Keep the Studio sunset for now. Revisit sunrise and sunset after the Pilot material and prop pass.

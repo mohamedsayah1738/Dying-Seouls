@@ -90,3 +90,5 @@ Crouch speed is 5.405 studs/s. V toggles third person. The vault follows a conti
 - No climb or vault animations yet, only walk and run (see [[Animation Plan]]).
 - No sounds.
 - Not tested with other players watching.
+
+- [[Last Sunrise - movement reference]] · First-person gameplay study, 2026-12-17
