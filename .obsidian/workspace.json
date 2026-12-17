@@ -11,14 +11,12 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Dying Seouls/Blender Workflow.md",
-                "mode": "source",
-                "source": false
+                "file": "Dying Seouls/ArcadeTop.jpg"
               },
-              "icon": "lucide-file",
-              "title": "Blender Workflow"
+              "icon": "lucide-image",
+              "title": "ArcadeTop"
             }
           }
         ]
@@ -174,6 +172,8 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/ArcadeStreet.jpg",
+    "Dying Seouls/Blender Workflow.md",
     "Dying Seouls/References/Last Sunrise parkour reference.md",
     "Dying Seouls/References/Last Sunrise - Dev Blog 2 - parkour.mp4",
     "Dying Seouls/Seochon Pilot plan 2026-12-16.pdf",
@@ -200,7 +200,6 @@
     "Untitled 2.base",
     "Dying Seouls/Systems To Build.md",
     "Dying Seouls.canvas",
-    "Dying Seouls/Blender Workflow.md",
     "Dying Seouls/Research 2.md",
     "Dying Seouls/Overview.md",
     "MapReferences.md",
@@ -211,7 +210,6 @@
     "Dying Seouls/Map.md",
     "Dying Seouls/Working Rules.md",
     "Parkour",
-    "LevelingUp/LevelingUp.md",
     "LevelingUp",
     "Dying Seouls/References/Forehand reference key poses.jpg",
     "Dying Seouls/References",
