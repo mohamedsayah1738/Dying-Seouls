@@ -102,3 +102,13 @@ Claude took over the movement animations on Dec 14 (ChatGPT out of usage). Goal:
   - Tried checking the foot corners too: made toes catch the step and the heel float. Removed.
 - Final test, 75 standing spots on the stairs (facing up, down, sideways): float/sink at most 0.10, toes in a step 1 time (sideways on an edge, small), straight leg always fully straight, no lean, no errors.
 - Still open: feet don't tilt on slopes, so on the 20 degree ramp the toe or heel goes a bit into the ramp.
+
+## Claude handoff for movement and animation
+
+[Read first](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Claude-Movement-Full/START-HERE.md) · [Video index](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Claude-Movement-Full/WATCH.html) · [ZIP](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Claude-Movement-Full.zip)
+
+Six Last Sunrise recordings and the earlier short reference verified against originals by SHA-256. 159 MP4 files including historical and duplicate exports. The code export is historical v95 plus separate later reviews and notes. Studio was disconnected. Compare the current scripts before making changes. No shared edits, approvals or external transfer.
+
+## Last Sunrise parkour code archive
+[ZIP](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/LastSunrise-Parkour-Code.zip) · [All source](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/LastSunrise-Parkour-Code/All-Code.txt) · [Differences](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/LastSunrise-Parkour-Code/Changes.txt)
+Five historical review places, 65 extracted scripts and six standalone files. Rejected trials only. Verified source content against saved files. No gameplay changes.

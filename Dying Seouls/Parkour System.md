@@ -43,6 +43,7 @@ Crouch speed is 5.405 studs/s. V toggles third person. The vault follows a conti
 
 ## Camera
 - Locked first person, head bob, landing dip, sprint FOV +4.5, roll spin.
+- 21 Dec 2026: first person sprint camera and arms replaced by V5 (FOV 80, no sprint FOV kick). See [[First person camera V5 - integration]].
 
 ## Obstacle changes for it
 - AC units: the pipes and wall streaks no longer collide, so the AC columns can be climbed.

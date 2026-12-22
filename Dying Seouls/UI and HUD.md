@@ -10,3 +10,8 @@
 ## Status
 - HUD and inventory: built.
 - XP display at the top of the screen: not built yet, see [[Systems To Build]].
+
+## Parkour skill tree concept
+Visual reference for future [[Parkour System]] progression. Keep the horizontal path with short branches above and below, thin connectors, a larger player portrait, and rough-edged dark tiles with bright movement silhouettes. Question marks suggest undiscovered moves. The unlock rules and final colours are still open.
+
+![[References/Parkour skill tree concept.png]]

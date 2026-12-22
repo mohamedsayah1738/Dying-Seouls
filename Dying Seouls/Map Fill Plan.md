@@ -97,3 +97,19 @@ Each theme is a spot in the map built around one idea, like DL1's set pieces.
 - https://www.asiae.co.kr/en/article/2023082415412143035
 - https://www.caradvice.com.au/news/kinder-surprise-hyundai-launches-staria-kinder-school-bus/
 - https://prod.lsa.umich.edu/lsa/news-events/all-news/search-news/seoul--the-big-picture.html
+
+## Priority change — Seochon Market Street first
+User moved Phase 2 ahead of Phase 1. Complete market street, district landmarks and environmental polish before the general repair pass. Keep new placements grounded and keep active routes accessible. Claude owns movement and animation. Map work only here.
+
+### Buildings first
+The user moved buildings and interiors ahead of vehicles and outdoor dressing. Complete the pilot commercial row first. Reserve street access, sightlines, the trolley route, pedestrian bypass and climbs 091 and 037. General repairs remain last.
+
+Use [[Seochon Brief]] for the two-storey row and at least two furnished, enterable rooms per accessible building. Review the existing 서촌마트, then fit 서촌약국 and 서촌커피. Check structural walls, openings, stairs, back exits and rooftop connections before detailing. The Studio frontage survey found V3_B306346783_Node and V3_B306346771_Node flanking the mart. The latter angles toward the street. These are candidate sites only. Verify footprints and interior clearance before assigning tenants.
+
+Defer [[Seochon Mart - delivery truck 01]], other vehicles, vendors, street furniture, vegetation and outdoor clutter until the buildings and their access routes are established. Recheck the earlier truck study against the finished frontage.
+
+[Street placement study](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Pilot-Tongin/Phase02-Street.svg) uses an edit-mode ray survey. Suggested footprint 16 × 6.4 at local X -28, Z 11 in the SeochonMartJade storefront frame. Shifted away from arcade footing at X -19 Z 13. Four wheel samples hit V3_Ground_alley at world Y -6.491 to -6.399. Check full swept volume, open doors, canopy supports and route before detailed modeling. No Studio edits or route test in this survey.
+
+### 서촌약국 · Concept 01
+Exterior and interior concept only, pending review. No Studio changes. Proposed brick upper floor, ivory fascia, separate red 약 badge, teal entrance, clear central aisle and rear dispensing room. Lighting and weathering are illustrative.
+![[SeochonPharmacy01.png]]

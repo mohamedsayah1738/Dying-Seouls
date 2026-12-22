@@ -1,0 +1,8 @@
+ParkourClient (StarterCharacterScripts) - test copy only. One line in the camera RenderStep, just after v5Weight is updated.
+
+Before (V5 / version 227):
+	fpv5:step(dt, v5Weight)
+
+After (test copy):
+	-- a knee-high step-up runs as a "Move" but has no hands, so the arms treat it as normal running
+	fpv5:step(dt, v5Weight, (mode == "Move" and stepping) and "Normal" or mode)
