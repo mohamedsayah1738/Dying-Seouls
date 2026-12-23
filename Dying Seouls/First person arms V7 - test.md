@@ -200,3 +200,26 @@ Owner rejected previous flat left arm. ArmReview/SprintTest.rbxl now uses the ri
 
 ### Horizontal position and forearm angle review
 ArmReview/SprintTest.rbxl is the isolated position trial. BeforePosition.rbxl preserves the earlier forward rotation. Source FirstPersonV5.position.test.lua. ArmPaths.mp4 compares Last Sunrise, before and revised at normal speed. ArcTurn.mp4 contains turn and restart test. Phase-based lateral offset and arm rotation around hand, left pivot depth reduced 9% to keep elbow out of view. Camera, timing and vertical animation curves unchanged. Estimated peak horizontal positions from top visible hand band on 320x180 grid, left 24.2% vs LS 23.9%, right 75.0% vs LS 75.0%. Reviewed sampled frames including scripted 180. Bare forearm is fuller, reference sleeve obscures exact angle. Nearby scenery can occlude hand. No approval or main game changes.
+
+## ChatGPT baseline — final distance adjustments (23 Dec)
+Status: candidate, waiting for approval. Main game, map and ledge data not touched. Nothing published.
+- New baseline: ChatGPT's SprintTest.rbxl / FirstPersonV5.position.test.lua (ChatGPT\DyingSeouls\ArmReview). His files were only read, not changed.
+- Isolated copy: ArmsV7/cgpt_adjust/SprintTest_ClaudeAdjust.rbxl (untouched copy: SprintTest_ChatGPT_baseline_BACKUP.rbxl).
+- Module 36637:129829595 -> 36775:623085734. ParkourClient 45963:257814752 and Config 1058:529061715 unchanged. Camera, FOV, shake, speed, stamina, cadence, traversal unchanged.
+
+### Changes (2 lines)
+- Hand depth: right 1 -> 0.91 (about 9% closer), left 0.91 -> 0.855 (about 6% closer). The arm moves along the line from the camera through the hand, so each hand's screen path stays the same and only its size grows.
+- Left forearm direction: up component .44 -> .30. Forearm about 3.5 deg flatter on screen (median -137.9 -> -141.4 deg); the hand position does not move.
+
+### Tested before committing
+- Tried: (0.91 / 0.855, .44), (0.91 / 0.855, .38), (0.91 / 0.855, .30). .38 changed the forearm only 1.5 deg, so .30 was kept.
+- Upper arms: coloured test runs (upper arm magenta, forearm green, hand blue) show 0 upper-arm pixels for both arms in baseline and adjusted.
+- Hand paths (straight, 10-13 strides, in / peak / out x): right 0.856/0.767/0.716 -> 0.863/0.768/0.713; left 0.135/0.184/0.279 -> 0.132/0.179/0.297. Top of hand: right 0.688 -> 0.682, left 0.690 -> 0.695.
+- Size on screen: right 4.36% -> 4.95%, left 4.61% -> 5.12%.
+- Timing unchanged: stride 0.679 -> 0.683 s, left peak after right 0.344 -> 0.338 s.
+- Nearest visible arm part to the camera 0.16 studs (no near-plane clipping seen). No wrist seams or new hook shapes seen in the frame sheets.
+- Bigger hands show a few frames earlier/later at the screen edge at entry and exit (expected from size).
+- In both versions the arms switch off during the 35 deg corner turns and come back after (existing behaviour, not changed). One baseline run came back on the opposite arm; a second baseline run matched the adjusted run, so that was run-to-run variation.
+
+### Files (ArmsV7/cgpt_adjust)
+adjust_compare_normal.mp4 (Last Sunrise | ChatGPT baseline | Adjusted, normal speed: straight sprint, then 35 deg corners and a 180 turn; Last Sunrise is its straight-run footage), FirstPersonV5.adjusted.lua, stride_sheet_chatgpt_vs_adjusted.jpg, raw/.
