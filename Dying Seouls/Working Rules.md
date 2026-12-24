@@ -2,6 +2,8 @@
 
 Read this before doing any work on the game.
 
+For any parkour or movement animation, read [[Parkour Animation Development Standard]] first and follow it (23 Dec 2026).
+
 ## This vault
 - Vault: C:\Users\digit\Documents\DyingSeouls (synced to GitHub mohamedsayah1738/Dying-Seouls). Game notes live in the Dying Seouls folder and on Dying Seouls.canvas. Don't touch anything else in the vault.
 - Keep adding to these notes whenever something is worth remembering: decisions, rules, references, what got built or changed.

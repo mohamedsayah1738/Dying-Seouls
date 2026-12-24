@@ -1,0 +1,25 @@
+-- Jump and landing poses, revision 2 (approved 23 Dec 2026). Studs and degrees, read by Jump03.
+-- A standing jump, B running jump (R or L is the takeoff foot), C drops
+return {
+A2={hip=2.66,z=.10,hips={lean=6},chest={lean=13},head={pitch=6},ra={fwd=60,out=20,elbow=48},la={fwd=54,out=22,elbow=52},ll={x=.52,f=.02,pitch=46},rl={x=.52,f=-.04,pitch=48}},
+A3={hip=5.35,hips={lean=8,yaw=3},chest={lean=11,yaw=-4,roll=3},head={pitch=-4,roll=-2},ra={fwd=14,out=48,elbow=48,twist=18,wrist=-12},la={fwd=-14,out=28,elbow=50,wrist=16},ll={thigh=22,knee=36,pitch=28,spread=4},rl={thigh=8,knee=28,pitch=34,spread=4}},
+A4={hip=3.05,hips={lean=8,yaw=1},chest={lean=10,yaw=-2,roll=1},head={pitch=-14},ra={fwd=12,out=40,elbow=42,wrist=-6},la={fwd=0,out=34,elbow=40,wrist=8},ll={thigh=22,knee=26,pitch=18,spread=4},rl={thigh=16,knee=24,pitch=20,spread=4}},
+A5={hip=2.24,z=-.06,hips={lean=10},chest={lean=14},head={pitch=-10},ra={fwd=8,out=34,elbow=30},la={fwd=4,out=37,elbow=27},ll={x=.56,f=.16,pitch=11},rl={x=.56,f=.06,pitch=13}},
+A6={hip=1.45,z=-.36,hips={lean=32},chest={lean=36},head={pitch=-6},ra={fwd=24,out=25,elbow=36},la={fwd=18,out=28,elbow=32},ll={x=.60,f=.08,yaw=8},rl={x=.60,f=-.04,yaw=8}},
+A7={hip=2.10,z=-.10,hips={lean=9},chest={lean=10},head={pitch=-2},ra={fwd=6,out=9,elbow=22},la={fwd=2,out=10,elbow=20},ll={x=.55,f=.05},rl={x=.55,f=-.03}},
+B2R={hip=2.57,z=.12,hips={lean=17,yaw=-6},chest={lean=25,yaw=4},head={pitch=0},ra={fwd=30,out=13,elbow=80},la={fwd=-16,out=16,elbow=60},rl={x=.42,f=-.62,pitch=57},ll={thigh=84,knee=112,pitch=10}},
+B3R={hip=5.30,hips={lean=18,yaw=-7},chest={lean=23,yaw=6,roll=-3},head={pitch=-4,roll=2},ra={fwd=8,out=30,elbow=62,wrist=8},la={fwd=-20,out=52,elbow=32,wrist=-10},ll={thigh=60,knee=52,pitch=8},rl={thigh=36,knee=98,pitch=46}},
+B4R={hip=2.95,hips={lean=8,yaw=-5},chest={lean=13,yaw=5},head={pitch=-8},ra={fwd=6,out=36,elbow=48},la={fwd=-22,out=42,elbow=38},ll={thigh=33,knee=14,pitch=10},rl={thigh=24,knee=96,pitch=44}},
+B5R={hip=2.04,z=0,hips={lean=10,yaw=-4},chest={lean=17,yaw=5},head={pitch=-4},ra={fwd=6,out=24,elbow=56},la={fwd=-24,out=28,elbow=46},ll={x=.40,f=.52,pitch=2},rl={thigh=24,knee=96,pitch=46}},
+B6R={hip=1.82,z=.02,hips={lean=18},chest={lean=34,yaw=0},head={pitch=6},ra={fwd=2,out=10,elbow=78},la={fwd=-22,out=14,elbow=60},ll={x=.40,f=.04},rl={thigh=36,knee=118,pitch=56}},
+B2L={hip=2.57,z=.12,hips={lean=17,yaw=6},chest={lean=25,yaw=-4},head={pitch=0},la={fwd=26,out=26,elbow=74},ra={fwd=-14,out=16,elbow=60},ll={x=.42,f=-.62,pitch=57},rl={thigh=79,knee=108,pitch=10}},
+B3L={hip=5.30,hips={lean=18,yaw=9},chest={lean=23,yaw=-8,roll=3},head={pitch=-4,roll=-2},la={fwd=10,out=48,elbow=46,wrist=-8},ra={fwd=-24,out=28,elbow=48,wrist=8},rl={thigh=54,knee=50,pitch=8},ll={thigh=34,knee=94,pitch=46}},
+B4L={hip=2.95,hips={lean=8,yaw=7},chest={lean=13,yaw=-8},head={pitch=-8},la={fwd=10,out=42,elbow=44},ra={fwd=-26,out=30,elbow=46},rl={thigh=31,knee=13,pitch=10},ll={thigh=22,knee=92,pitch=44}},
+B5L={hip=2.04,z=0,hips={lean=10,yaw=5},chest={lean=17,yaw=-7},head={pitch=-4},la={fwd=8,out=28,elbow=54},ra={fwd=-26,out=20,elbow=54},rl={x=.40,f=.50,pitch=2},ll={thigh=22,knee=94,pitch=46}},
+B6L={hip=1.83,z=.02,hips={lean=18},chest={lean=34,yaw=-2},head={pitch=6},la={fwd=2,out=12,elbow=76},ra={fwd=-22,out=12,elbow=64},rl={x=.40,f=.04},ll={thigh=34,knee=116,pitch=56}},
+C1={hip=5.2,hips={lean=10},chest={lean=15},head={pitch=-28},ra={fwd=8,out=64,elbow=26},la={fwd=2,out=70,elbow=20},ll={thigh=36,knee=46,pitch=12,spread=5},rl={thigh=12,knee=26,pitch=24,spread=5}},
+C2={hip=1.95,z=.04,hips={lean=15},chest={lean=25,yaw=3},head={pitch=0},ra={fwd=2,out=18,elbow=64},la={fwd=-24,out=26,elbow=46},ll={x=.40,f=.12},rl={thigh=36,knee=108,pitch=54}},
+C3={hip=1.58,z=.02,hips={lean=31},chest={lean=47,yaw=4},head={pitch=0},ra={fwd=22,out=26,elbow=34},la={fwd=-4,out=32,elbow=32},ll={x=.46,f=.32},rl={x=.46,f=-.80,pitch=52}},
+C4={hip=1.10,z=-.36,hips={lean=48},chest={lean=62,yaw=6},head={pitch=-4},ra={fwd=34,out=8,elbow=8,wrist=30},la={fwd=6,out=24,elbow=26},ll={x=.66,f=.18,yaw=12,kneeOut=.32},rl={x=.66,f=-.14,yaw=12,kneeOut=.32,pitch=12}},
+C5={hip=1.54,z=.06,hips={lean=34},chest={lean=46},head={pitch=2},ra={fwd=-28,out=14,elbow=46},la={fwd=20,out=12,elbow=70},rl={x=.44,f=.56},ll={x=.44,f=-.78,pitch=52}},
+}

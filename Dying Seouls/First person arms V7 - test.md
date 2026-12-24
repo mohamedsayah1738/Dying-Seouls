@@ -223,3 +223,26 @@ Status: candidate, waiting for approval. Main game, map and ledge data not touch
 
 ### Files (ArmsV7/cgpt_adjust)
 adjust_compare_normal.mp4 (Last Sunrise | ChatGPT baseline | Adjusted, normal speed: straight sprint, then 35 deg corners and a 180 turn; Last Sunrise is its straight-run footage), FirstPersonV5.adjusted.lua, stride_sheet_chatgpt_vs_adjusted.jpg, raw/.
+
+## Adjusted version — two open issues checked (23 Dec)
+Investigation only. Nothing changed. Adjusted values kept and frozen. Main game not touched.
+
+### Skin protrusion under the left forearm (adjust_compare_normal.mp4, about 12.4 s)
+- It is the end of the left upper arm (elbow end) peeking into the bottom-left corner. Confirmed with test colours (upper arm magenta).
+- Only in the adjusted version, only at the fastest point of the 180 turn, for about 1 frame (0.08% of the screen). Not seen in straight sprinting or the 35 deg turns, and not in ChatGPT's baseline in the same run.
+- Likely cause: during fast turns the hands are pushed sideways (turn lag), and with the left arm now 6% closer its upper arm reaches the corner. Not changed yet.
+
+### Arms disappearing during cornering
+- The arms do not switch off because of turning. They stayed on through all 35 deg turns and the 180 (turn speed up to about 300 deg/s).
+- In the test route the character ran into a parked car (Seochon_Fill.car.F_car_079) right after the first corner. Shift and W were still held and walk speed stayed at sprint, but real speed fell to about 0.3 studs/s.
+- The arm gate is speed-based (on above running speed, off after 0.25 s below it), so the arms correctly went off while blocked and came back when running resumed. Working as designed; the test route was the problem.
+
+## Hands — final correction (23 Dec)
+Status: candidate in the isolated copy (ArmsV7/cgpt_adjust/SprintTest_ClaudeAdjust.rbxl), waiting for approval. Main game not touched.
+- Module 36775:623085734 -> 37442:982836865. Source: ArmsV7/cgpt_adjust/FirstPersonV5.hands.lua. Only the hand's own rotation and tuck changed; Roblox 2.0 meshes, distances, paths, elbows, camera, speed and timing unchanged.
+- Right hand (frozen): wrist bent in 25/-10/-25 deg, hand 0.04 out of the forearm (was 0). Reads as a fist with the thumb crease.
+- Left hand: thumb rolled up to the tip (40/80/-5 deg) and the wrist follow-through flex taken back out of the hand, so the thumb stays up while running. Tuck 0.09 -> 0.05.
+- Left tested while running: 16 candidates over 4 runs, about 3 strides each, rise/peak/fall frames compared with LS. Final checked over 8 strides plus corners and a 180.
+- Measured (straight): stride 0.680 s, left peak 0.340 s after right (unchanged). Left peak x 0.176 -> 0.181. The thumb makes the left hand's outline reach about 3% higher (top 0.685 -> 0.656) and 13% bigger on screen. Right unchanged.
+- Known: a small rounded bump (heel of the hand) shows on the outer side of the left wrist. No gaps, no open hook seen.
+- Files: left_hand_rise_peak_fall.jpg, left_wrist_gameplay_normal.mp4, hands_peak_closeup.jpg, raw/.
