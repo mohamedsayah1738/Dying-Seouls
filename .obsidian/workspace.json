@@ -11,12 +11,17 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Dying Seouls/ArcadeTop.jpg"
+                "file": "Dying Seouls/West climb review - Studio 160.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-image",
-              "title": "ArcadeTop"
+              "icon": "lucide-file",
+              "title": "West climb review - Studio 160"
             }
           }
         ]
@@ -172,6 +177,11 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/UI and HUD.md",
+    "Dying Seouls/Systems To Build.md",
+    "Dying Seouls/Seochon Real References.md",
+    "Dying Seouls/V5 camera enters walls - high priority.md",
+    "Dying Seouls/ArcadeTop.jpg",
     "ArmsV7/cgpt_adjust/raw/raw_adjusted_corners_180.mp4",
     "ArmsV7/cgpt_adjust/raw/raw_chatgpt_corners_180.mp4",
     "ArmsV7/cgpt_adjust/raw/raw_adjusted_straight.mp4",
@@ -183,7 +193,6 @@
     "ArmsV7/cgpt_adjust/SprintTest_ClaudeAdjust.rbxl.lock.rmlock",
     "ArmsV7/cgpt_adjust/SprintTest_ClaudeAdjust.rbxl.lock",
     "ArmsV7/cgpt_adjust/SprintTest_ChatGPT_baseline_BACKUP.rbxl",
-    "ArmsV7/cgpt_adjust/SprintTest_ClaudeAdjust.rbxl",
     "Dying Seouls/ArcadeStreet.jpg",
     "Dying Seouls/Blender Workflow.md",
     "Dying Seouls/References/Last Sunrise parkour reference.md",
@@ -198,14 +207,12 @@
     "Dying Seouls/DL1 Reference.md",
     "Dying Seouls/Early Ideas.md",
     "Dying Seouls/Menus and Settings.md",
-    "Dying Seouls/UI and HUD.md",
     "Parkour/Mechanics.md",
     "2026-04-15.md",
     "Repos.md",
     "I'm wanted by the millitary.md",
     "Untitled.canvas",
     "Untitled 1.canvas",
-    "Dying Seouls/Systems To Build.md",
     "Dying Seouls.canvas",
     "Dying Seouls/Research 2.md",
     "Dying Seouls/Overview.md",
@@ -215,11 +222,9 @@
     "Pasted image 20261128022138.png",
     "Pasted image 20261128022109.png",
     "Dying Seouls/Map.md",
-    "Dying Seouls/Working Rules.md",
     "Dying Seouls/References/Forehand reference key poses.jpg",
     "Pasted image 20250914195118.png",
     "Pasted image 20250914195103.png",
-    "Pasted image 20250914195050.png",
-    "Pasted image 20250914190538.png"
+    "Pasted image 20250914195050.png"
   ]
 }
