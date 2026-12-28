@@ -1,0 +1,393 @@
+<roblox version="4"><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">Slide03</string><ProtectedString name="Source"><![CDATA[-- Slide 03. Plays the slide keys in Slide03Data on the real joints. Looks only, it never moves the body.
+-- enter: the run that was playing hands over to the slide, whatever step it was on
+-- pose:  the slide itself. The hands and feet are placed on the floor every frame, not only on the keys
+-- leave: hands over to whatever plays next
+local D=require(script.Parent:WaitForChild("Slide03Data"))
+local config=require(script.Parent:WaitForChild("Config"))
+local cf,V=CFrame.new,Vector3.new
+local M={LEAVE=.16,LENGTH=.9}
+M.runStart=D.runStart
+local ORDER={"LowerTorso","UpperTorso","Head"}
+local PARENT={LowerTorso="HumanoidRootPart",UpperTorso="LowerTorso",Head="UpperTorso"}
+for _,s in {"Left","Right"} do
+ for i,n in {"UpperArm","LowerArm","Hand"} do PARENT[s..n]=i==1 and "UpperTorso" or s..({"UpperArm","LowerArm"})[i-1] table.insert(ORDER,s..n) end
+ for i,n in {"UpperLeg","LowerLeg","Foot"} do PARENT[s..n]=i==1 and "LowerTorso" or s..({"UpperLeg","LowerLeg"})[i-1] table.insert(ORDER,s..n) end
+end
+local CHANNELS={"hip","hipR","chestR","headR"}
+for _,s in {"Left","Right"} do for _,x in {"Leg","LegP","FootR","Arm","ArmP","HandR"} do table.insert(CHANNELS,s..x) end end
+
+local function smooth(a,b,x) local w=math.clamp((x-a)/(b-a),0,1) return w*w*(3-2*w) end
+-- distance covered t seconds into the slide, from the game's own slide speeds
+local function travel(t)
+ local a,b,T=config.SlideSpeed,config.SlideEndSpeed,config.SlideTime
+ local k=T/M.LENGTH -- the clip runs on a 0.9 s clock
+ if t<=M.LENGTH then return (a*t+(b-a)*t*t/(2*M.LENGTH))*k end
+ local u=t-M.LENGTH
+ local up=math.min(u,(config.Sprint-b)/config.SprintAccel)
+ return (a+b)/2*T+b*up+config.SprintAccel*up*up/2+config.Sprint*math.max(0,u-up)
+end
+
+-- smooth curve through keys: keeps its speed through a key, stops only where the direction turns, never overshoots
+local function curve(T,Q)
+ local n,w=#T,#Q[1]
+ local d,m={},{}
+ for i=1,n-1 do d[i]={} for j=1,w do d[i][j]=(Q[i+1][j]-Q[i][j])/(T[i+1]-T[i]) end end
+ for i=1,n do
+  m[i]={}
+  for j=1,w do
+   if i==1 then m[i][j]=d[1][j] elseif i==n then m[i][j]=d[n-1][j]
+   else
+    local a,b=d[i-1][j],d[i][j]
+    if a*b>0 then
+     local h0,h1=T[i]-T[i-1],T[i+1]-T[i]
+     local p=(a*h1+b*h0)/(h0+h1)
+     m[i][j]=math.sign(p)*math.min(math.abs(p),3*math.min(math.abs(a),math.abs(b)))
+    else m[i][j]=0 end
+   end
+  end
+ end
+ return function(t)
+  if t<=T[1] then return table.clone(Q[1]) elseif t>=T[n] then return table.clone(Q[n]) end
+  local i=1 while T[i+1]<=t do i+=1 end
+  local h=T[i+1]-T[i]
+  local u=(t-T[i])/h
+  local u2,u3=u*u,u*u*u
+  local o={}
+  for j=1,w do o[j]=(2*u3-3*u2+1)*Q[i][j]+(u3-2*u2+u)*h*m[i][j]+(3*u2-2*u3)*Q[i+1][j]+(u3-u2)*h*m[i+1][j] end
+  return o
+ end
+end
+local curves,clear,swing={},{},{}
+for _,c in CHANNELS do
+ local T,Q={},{}
+ for i,k in D.order do T[i]=D.move[c] and D.move[c][k] or D.time[k] Q[i]=D.key[k][c] end
+ curves[c]=curve(T,Q)
+end
+for g,list in D.clear do
+ local T,Q={},{}
+ for i,k in list do T[i]=k[1] Q[i]={k[2]} end
+ clear[g]={from=T[1],to=T[#T],at=curve(T,Q)}
+end
+for n,q in D.swing do if n~="time" then swing[n]=curve(D.swing.time,q) end end
+local swingFrom=D.swing.time[1]
+local function vec(a) return V(a[1],a[2],a[3]) end
+local function quat(a) local l=math.sqrt(a[1]^2+a[2]^2+a[3]^2+a[4]^2) return cf(0,0,0,a[1]/l,a[2]/l,a[3]/l,a[4]/l) end
+local function lag(c,t)
+ local d,u=D.lagDown[c] or 0,D.lagUp[c] or 0
+ if d==0 and u==0 then return 0 end
+ local w=smooth(.34,.50,t)
+ return (d*(1-w)+u*w)*smooth(0,.05,t)*(1-smooth(.84,.92,t))
+end
+local function turn(a,b)
+ local x=a:Cross(b)
+ if x.Magnitude<1e-6 then return cf() end
+ return CFrame.fromAxisAngle(x.Unit,math.atan2(x.Magnitude,a:Dot(b)))
+end
+local function part(a,b,w) -- some of the way from turn a to turn b, the short way round
+ local axis,ang=(a:Inverse()*b):ToAxisAngle()
+ if ang>math.pi then ang-=2*math.pi end
+ return math.abs(ang)<1e-6 and a or a*CFrame.fromAxisAngle(axis,ang*w)
+end
+
+function M.new(character,humanoid,root,links)
+ local self={}
+ local H=humanoid.HipHeight+root.Size.Y*.5
+ local scale=H/2.974
+ local at,own={},{} -- joint seen from the parent, and from the part itself
+ for _,n in ORDER do at[n]=links[n][1].Position own[n]=links[n][2]:Inverse().Position end
+ local points={}
+ for n,list in D.points do
+  local s=character[n].Size/vec(list.size)
+  points[n]={}
+  for i,p in list do if type(i)=="number" then table.insert(points[n],vec(p)*s) end end
+ end
+ local function lowest(n,r) local y=math.huge for _,p in points[n] do y=math.min(y,(r*p).Y) end return y end
+ local function joint(v,n) return v[n]*own[n] end
+
+ -- two bones to a target. The middle joint folds like a hinge and never twists
+ local function reach(v,U,L,E,top,target,pole,leg)
+  local u0,l0=at[L]-own[U],at[E]-own[L]
+  local a,b=u0.Magnitude,l0.Magnitude
+  local d=target-top
+  local len=math.clamp(d.Magnitude,math.abs(a-b)+.02,a+b-.004)
+  local ax=d.Unit
+  local x=(len*len+a*a-b*b)/(2*len)
+  pole=(pole-ax*pole:Dot(ax)).Unit
+  local mid=top+ax*x+pole*math.sqrt(math.max(0,a*a-x*x))
+  local stop=top+ax*len
+  local side=ax:Cross(pole).Unit
+  if not leg then side=-side end
+  local function frame(dir,rest)
+   local up=-dir.Unit
+   local back=side:Cross(up).Unit
+   return CFrame.fromMatrix(Vector3.zero,side,up,back)*turn(rest.Unit,-Vector3.yAxis)
+  end
+  v[U]=cf(top)*frame(mid-top,u0)*cf(-own[U])
+  v[L]=cf(mid)*frame(stop-mid,l0)*cf(-own[L])
+  return stop
+ end
+ -- move one foot up or down, the knee takes it and nothing twists
+ local function foot(v,s,want,onlyUp)
+  local U,L,F=s.."UpperLeg",s.."LowerLeg",s.."Foot"
+  local e=want-(lowest(F,v[F].Rotation)+v[F].Y)
+  if onlyUp then e=math.max(0,e) end
+  if math.abs(e)<.0005 then return end
+  local top,mid,stop=joint(v,U),joint(v,L),joint(v,F)
+  local ax=(stop-top).Unit
+  local pole=mid-top pole-=ax*pole:Dot(ax)
+  local goal=stop+Vector3.yAxis*e
+  local q=(goal-top).Unit
+  pole-=q*pole:Dot(q)
+  if pole.Magnitude<1e-4 then return end
+  pole=pole.Unit
+  local a,b=(mid-top).Magnitude,(stop-mid).Magnitude
+  local d=math.clamp((goal-top).Magnitude,math.abs(a-b)+.02,a+b-.002)
+  local x=(d*d+a*a-b*b)/(2*d)
+  local mid2=top+q*x+pole*math.sqrt(math.max(0,a*a-x*x))
+  local stop2=top+q*d
+  local ru,rl,rf=turn(mid-top,mid2-top)*v[U].Rotation,turn(stop-mid,stop2-mid2)*v[L].Rotation,v[F].Rotation
+  v[U]=cf(top)*ru*cf(-own[U]) v[L]=cf(mid2)*rl*cf(-own[L]) v[F]=cf(stop2)*rf*cf(-own[F])
+ end
+ local function turns(v) -- body space -> joint turns
+  local t={}
+  for _,n in ORDER do t[n]=n=="LowerTorso" and v[n].Rotation or v[PARENT[n]].Rotation:Inverse()*v[n].Rotation end
+  return t
+ end
+ local function put(v,t,from) -- joint turns -> body space, hips stay
+  for i=from or 2,#ORDER do
+   local n=ORDER[i]
+   if t[n] then local p=v[PARENT[n]] v[n]=cf(p*at[n])*(p.Rotation*t[n])*cf(-own[n]) end
+  end
+ end
+
+ -- while getting up the feet are planted. If the body covers less ground than planned (key let go, a wall),
+ -- this is the difference, so the feet still stay where they are
+ local first
+ function self:slip(t,moved)
+  if t<.64 then first=nil return 0 end
+  local d=moved-travel(t)
+  first=first or d
+  return math.clamp(d-first,-.6,.6)*(1-smooth(.80,.90,t))
+ end
+ -- the slide at t seconds, in body space (floor at 0)
+ -- wall: distance from the body to something solid in front. The feet stop there and the knees take it
+ function self:pose(t,slip,wall)
+  t=math.max(t,0)
+  local c={}
+  for _,n in CHANNELS do c[n]=curves[n](t-lag(n,t)) end
+  local function height(g) local q=clear[g] if q and t>=q.from and t<=q.to then return q.at(t)[1]*scale end end
+  local gone=travel(t)+(slip or 0)
+  local v={}
+  local hr=quat(c.hipR)
+  local hp=vec(c.hip)*scale
+  local h=height("hip")
+  if h then hp=V(hp.X,h-lowest("LowerTorso",hr),hp.Z) end
+  v.LowerTorso=cf(hp)*hr
+  local function hang(n,r) v[n]=cf(v[PARENT[n]]*at[n])*r*cf(-own[n]) end
+  hang("UpperTorso",quat(c.chestR)) hang("Head",quat(c.headR))
+  for _,s in {"Left","Right"} do
+   local U,L,F=s.."UpperLeg",s.."LowerLeg",s.."Foot"
+   local r=quat(c[s.."FootR"])
+   local g=vec(c[s.."Leg"])
+   local floor=(r*own[F]).Y-lowest(F,r)
+   local up=height(F)
+   g=V(g.X*scale,up and floor+up or math.max(g.Y*scale,floor+.004),(g.Z+gone)*scale)
+   if wall then
+    local toe=0 for _,p in points[F] do toe=math.max(toe,-(r*(p-own[F])).Z) end
+    g=V(g.X,g.Y,math.max(g.Z,toe+.06-wall))
+   end
+   local stop=reach(v,U,L,F,v.LowerTorso*at[U],g,vec(c[s.."LegP"]),true)
+   v[F]=cf(stop)*r*cf(-own[F])
+   U,L,F=s.."UpperArm",s.."LowerArm",s.."Hand"
+   local top=v.UpperTorso*at[U]
+   local hq,pole=quat(c[s.."HandR"]),vec(c[s.."ArmP"])
+   g=vec(c[s.."Arm"])*scale
+   if s=="Left" then
+    stop=reach(v,U,L,F,top,v.UpperTorso*g,v.UpperTorso.Rotation*pole,false)
+    v[F]=cf(stop)*(v[L].Rotation*hq)*cf(-own[F])
+   else
+    local want=height(F)
+    for _=1,4 do
+     stop=reach(v,U,L,F,top,g,pole,false)
+     v[F]=cf(stop)*(v[L].Rotation*hq)*cf(-own[F])
+     local lo=math.min(lowest(F,v[F].Rotation)+v[F].Y,lowest(L,v[L].Rotation)+v[L].Y)
+     local e=want and want-lo or math.max(0,.004-lo)
+     if math.abs(e)<.001 then break end
+     g=stop+Vector3.yAxis*e
+    end
+   end
+  end
+  if t>swingFrom then
+   local q={}
+   for n,f in swing do q[n]=quat(f(t)) end
+   put(v,q)
+   foot(v,"Right",.004,true)
+  end
+  return v
+ end
+ -- pose a to pose b, each part its own amount, feet kept off the floor
+ local function blend(a,b,w,right)
+  local o={}
+  local wl=w("LowerTorso")
+  local r=part(a.LowerTorso.Rotation,b.LowerTorso.Rotation,wl)
+  o.LowerTorso=cf(joint(a,"LowerTorso"):Lerp(joint(b,"LowerTorso"),wl))*r*cf(-own.LowerTorso)
+  local ta,tb,t=turns(a),turns(b),{}
+  for i=2,#ORDER do local n=ORDER[i] t[n]=part(ta[n],tb[n],w(n)) end
+  put(o,t)
+  if right then
+   local function lo(v) return lowest("RightFoot",v.RightFoot.Rotation)+v.RightFoot.Y end
+   local k=w("RightFoot")
+   foot(o,"Right",lo(a)*(1-k)+lo(b)*k)
+  else foot(o,"Right",.004,true) end
+  foot(o,"Left",.004,true)
+  return o
+ end
+ -- joint transforms <-> body space
+ function self:body(t)
+  local v={HumanoidRootPart=cf(0,H,0)}
+  for _,n in ORDER do local l=links[n] v[n]=v[PARENT[n]]*l[1]*(t[n] or cf())*l[2] end
+  return v
+ end
+ function self:joints(v)
+  v.HumanoidRootPart=cf(0,H,0)
+  local t={}
+  for _,n in ORDER do local l=links[n] t[n]=l[1]:Inverse()*v[PARENT[n]]:ToObjectSpace(v[n])*l[2]:Inverse() end
+  return t
+ end
+ local longest=0
+ for _,x in D.enter do longest=math.max(longest,x) end
+ self.enterTime=longest
+ -- before: joint transforms of the move that was playing, still going
+ -- lean the whole pose with a slope or stairs (radians, uphill is positive), around the ground under the body
+ -- and turn it to where the body is really going, for a slide that starts at an angle or while looking around
+ local function lean(v,tilt,yaw)
+  tilt,yaw=tilt or 0,yaw or 0
+  if math.abs(tilt)<.002 and math.abs(yaw)<.002 then return v end
+  local r=CFrame.Angles(0,yaw,0)*CFrame.Angles(tilt,0,0)
+  for _,n in ORDER do v[n]=r*v[n] end
+  return v
+ end
+ function self:enter(t,before,moved,wall,tilt,yaw)
+  local v=self:pose(t,moved and self:slip(t,moved),wall)
+  if before and t<longest then v=blend(self:body(before),v,function(n) return smooth(0,D.enter[n],t) end,true) end
+  return self:joints(lean(v,(tilt or 0)*smooth(0,.2,t),(yaw or 0)*smooth(0,.12,t)))
+ end
+ function self:leave(u,time,after,tilt,yaw)
+  return self:joints(blend(lean(self:pose(M.LENGTH+u),tilt,yaw),self:body(after),function() return smooth(0,time,u) end))
+ end
+ return self
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX2"><Properties><string name="Name">Slide03Data</string><ProtectedString name="Source"><![CDATA[-- Slide 03: the keys of the slide animation. Studs, seconds, floor at 0, forward is -Z.
+-- hip = middle of the hips. LeftLeg and RightLeg = ankles, z measured on the ground (not from the body), so a planted foot has the same z in two keys.
+-- LeftArm = wrist seen from the chest. RightArm = wrist seen from the body. The P rows are knee and elbow directions, the R rows are turns (quaternion x,y,z,w).
+local D={}
+D.order={"S01","S02","S03","S04","S05","S06","S07","B7","S08","S09","S10","S11","S12","E1","E2"}
+D.time={S01=0,S02=0.04,S03=0.11,S04=0.18,S05=0.27,S06=0.4,S07=0.545,B7=0.61,S08=0.665,S09=0.73,S10=0.785,S11=0.87,S12=0.945,E1=1,E2=1.06}
+-- some limbs reach a key a little later
+D.move={LeftArm={S12=0.985,E1=1.025},LeftArmP={S12=0.985,E1=1.025},LeftHandR={S12=0.985,E1=1.025},LeftLeg={S03=0.135},LeftLegP={S03=0.135},LeftFootR={S03=0.135},RightLeg={S11=0.885,S12=0.95},RightLegP={S11=0.885,S12=0.95},RightFootR={S11=0.885,S12=0.95}}
+D.key={
+ S01={ -- last sprint stride
+  hip={0.0093,2.0504,-0.1055},hipR={-0.1242,-0.0823,-0.0414,0.988},chestR={-0.2999,-0.0953,-0.0173,0.949},headR={-0.1557,0.0248,-0.0047,0.9875},
+  LeftLeg={-0.4,0.62,-1.14},LeftLegP={-0.1149,0.9236,-0.3658},LeftFootR={0.1218,0.026,-0.0032,0.9922},LeftArm={-1.1112,1.2749,-0.8529},LeftArmP={-0.5846,-0.7012,-0.4082},LeftHandR={0.0034,-0.1186,0.0153,0.9928},
+  RightLeg={0.2783,0.2644,-0.5514},RightLegP={0.1975,0.3665,-0.9092},RightFootR={0.0241,-0.1071,-0.0077,0.9939},RightArm={1.8094,2.553,0.2713},RightArmP={0.4153,0.8299,0.3726},RightHandR={-0.0098,0.0665,-0.0166,0.9976},
+ },
+ S02={ -- knee starts to bend
+  hip={0,1.72,-0.16},hipR={-0.0671,-0.072,-0.0396,0.9944},chestR={-0.1691,-0.0933,-0.0579,0.9795},headR={-0.0523,-0.0174,-0.0009,0.9985},
+  LeftLeg={-0.4,0.62,-2.0867},LeftLegP={-0.1149,0.9236,-0.3658},LeftFootR={0.1218,0.026,-0.0032,0.9922},LeftArm={-1.0012,0.7082,-0.8414},LeftArmP={-0.5286,-0.8472,-0.0531},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.36,0.24,-1.1667},RightLegP={0.2588,0.1533,-0.9537},RightFootR={0,-0.0698,0,0.9976},RightArm={1.75,2.55,0.62},RightArmP={0.1004,0.9123,0.397},RightHandR={0.0523,0,0,0.9986},
+ },
+ S03={ -- hips sink over the right leg
+  hip={0,1.31,0.16},hipR={0.0055,-0.0783,-0.0695,0.9945},chestR={-0.0756,-0.1285,-0.0968,0.9841},headR={-0.0431,-0.0269,-0.0186,0.9985},
+  LeftLeg={-0.4,0.62,-4.2281},LeftLegP={-0.1149,0.9236,-0.3658},LeftFootR={0.1218,0.026,-0.0032,0.9922},LeftArm={-1.4684,0.2075,-0.8228},LeftArmP={-0.3698,-0.7365,0.5664},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.5,0.326,-2.7792},RightLegP={0.4387,0.5898,-0.678},RightFootR={-0.0173,-0.1219,-0.0021,0.9924},RightArm={1.95,1.75,1.12},RightArmP={0.053,0.7202,0.6917},RightHandR={0.0349,0,0,0.9994},
+ },
+ S04={ -- hips lead back, left leg goes out
+  hip={0,0.9,-0.24},hipR={0.2142,-0.0547,-0.0857,0.9715},chestR={0.1612,-0.1004,-0.1103,0.9756},headR={0.0007,-0.0262,-0.0262,0.9993},
+  LeftLeg={-0.42,0.485,-6.01},LeftLegP={-0.0641,0.9862,-0.1526},LeftFootR={0.2755,0.0335,-0.0096,0.9607},LeftArm={-1.5656,-0.3752,-0.7351},LeftArmP={-0.282,-0.4855,0.8275},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.66,0.279,-5.09},RightLegP={0.3273,0.9194,-0.2183},RightFootR={0.0518,-0.139,0.0073,0.9889},RightArm={2.214,0.869,0.686},RightArmP={0.2279,0.3698,0.9007},RightHandR={0,0,0,1},
+ },
+ S05={ -- right hip and hand take the weight
+  hip={0,0.629,-0.6},hipR={0.3385,-0.0247,-0.0915,0.9362},chestR={0.3438,-0.0565,-0.1011,0.9319},headR={0.0179,-0.017,-0.0259,0.9994},
+  LeftLeg={-0.42,0.531,-8.2725},LeftLegP={-0.0736,0.997,0.0236},LeftFootR={0.4224,0.0316,-0.0147,0.9058},LeftArm={-1.5123,-0.4161,-0.9351},LeftArmP={-0.43,-0.4966,0.754},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.7,0.255,-7.4525},RightLegP={0.2457,0.9689,0.0296},RightFootR={-0.0173,-0.1305,-0.0023,0.9913},RightArm={2.227,0.356,0.299},RightArmP={0.3643,0.2239,0.904},RightHandR={0.0064,0.1043,0.0607,0.9927},
+ },
+ S06={ -- lowest
+  hip={0,0.607,-0.7},hipR={0.371,-0.0166,-0.0958,0.9235},chestR={0.4455,-0.0207,-0.1023,0.8892},headR={0.0266,-0.0168,-0.0257,0.9992},
+  LeftLeg={-0.4402,0.5458,-10.8429},LeftLegP={-0.0704,0.9968,0.0381},LeftFootR={0.4843,0.0382,-0.0211,0.8738},LeftArm={-1.3897,-0.6629,-0.6926},LeftArmP={-0.592,-0.261,0.7625},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.72,0.248,-10.0067},RightLegP={0.2767,0.9596,0.0511},RightFootR={0.0173,-0.1219,0.0021,0.9924},RightArm={2.51,0.402,0.459},RightArmP={0.224,0.3506,0.9094},RightHandR={0,0,-0.061,0.9981},
+ },
+ S07={ -- chest starts up
+  hip={0,0.632,-0.36},hipR={0.327,-0.0017,-0.0793,0.9417},chestR={0.3122,-0.0145,-0.0914,0.9455},headR={0.0002,-0.0087,-0.0175,0.9998},
+  LeftLeg={-0.42,0.387,-12.4648},LeftLegP={-0.1057,0.9924,-0.0626},LeftFootR={0.1735,0.043,-0.0076,0.9839},LeftArm={-1.359,-0.4834,-0.9203},LeftArmP={-0.4801,-0.4815,0.7332},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.68,0.255,-11.9048},RightLegP={0.1877,0.9821,-0.0161},RightFootR={-0.0174,-0.1045,-0.0018,0.9944},RightArm={2.171,0.359,0.285},RightArmP={0.4199,0.1447,0.896},RightHandR={0.0127,0.1037,0.1212,0.9871},
+ },
+ B7={ -- in between: head and chest lead, hips still low, hand still down
+  hip={0,0.8,0.01},hipR={0.2093,-0.0074,-0.0798,0.9746},chestR={0.1153,-0.014,-0.1009,0.9881},headR={-0.0262,-0.0005,-0.0174,0.9995},
+  LeftLeg={-0.42,0.33,-13.0392},LeftLegP={-0.1048,0.9749,-0.1964},LeftFootR={0.0871,0.0435,-0.0038,0.9952},LeftArm={-1.383,-0.3808,-0.9821},LeftArmP={-0.3461,-0.5999,0.7214},LeftHandR={0.0785,0,0,0.9969},
+  RightLeg={0.65,0.28,-12.3492},RightLegP={0.1969,0.9657,-0.169},RightFootR={-0.0261,-0.0958,-0.0025,0.9951},RightArm={1.9305,0.4936,0.5367},RightArmP={0.3602,0.2304,0.904},RightHandR={0.0061,0.0695,0.0869,0.9938},
+ },
+ S08={ -- weight over the feet, hand lets go
+  hip={0,1.12,0.3},hipR={0.0006,-0.0087,-0.0698,0.9975},chestR={-0.1981,-0.0242,-0.0786,0.9767},headR={-0.0262,0,0,0.9997},
+  LeftLeg={-0.42,0.273,-13.14},LeftLegP={-0.0909,0.8856,-0.4555},LeftFootR={0.0436,0.0436,-0.0019,0.9981},LeftArm={-1.406,-0.0026,-0.8816},LeftArmP={-0.1551,-0.7789,0.6077},LeftHandR={0.0698,0,0,0.9976},
+  RightLeg={0.6,0.303,-12.38},RightLegP={0.252,0.7539,-0.6068},RightFootR={-0.0521,-0.087,-0.0046,0.9948},RightArm={1.56,1.02,0.5},RightArmP={0.3907,0.4604,0.7971},RightHandR={0.0027,0.0523,0.0523,0.9973},
+ },
+ S09={ -- body comes over the feet
+  hip={0,1.33,0.45},hipR={-0.1048,0.005,-0.0338,0.9939},chestR={-0.2508,0.006,-0.0379,0.9673},headR={-0.0523,0,0,0.9986},
+  LeftLeg={-0.42,0.231,-13.1392},LeftLegP={-0.138,0.5618,-0.8157},LeftFootR={0,0.0436,0,0.999},LeftArm={-1.2756,0.1089,-1.0768},LeftArmP={-0.3274,-0.8195,0.4703},LeftHandR={0.0698,0,0,0.9976},
+  RightLeg={0.46,0.436,-12.3592},RightLegP={0.2327,-0.2684,-0.9348},RightFootR={-0.1561,-0.0603,-0.0096,0.9858},RightArm={1.66,1.62,0.87},RightArmP={0.2613,0.7816,0.5665},RightHandR={0.0349,0,0,0.9994},
+ },
+ S10={ -- right toe pushes
+  hip={0,1.66,0.54},hipR={-0.148,0.0246,-0.0048,0.9887},chestR={-0.2761,0.0455,-0.0023,0.96},headR={-0.0698,0,0,0.9976},
+  LeftLeg={-0.4,0.231,-13.1392},LeftLegP={-0.1061,0.0508,-0.9931},LeftFootR={0,0.0436,0,0.999},LeftArm={-1.1227,0.0105,-1.1778},LeftArmP={-0.4716,-0.7632,0.4418},LeftHandR={0.0698,0,0,0.9976},
+  RightLeg={0.4,0.652,-12.4292},RightLegP={0.1103,-0.6803,-0.7246},RightFootR={-0.3741,-0.0485,-0.0196,0.9259},RightArm={1.55,2.12,0.91},RightArmP={0.2362,0.8537,0.4641},RightHandR={0.0523,0,0,0.9986},
+ },
+ S11={ -- left toe pushes, right knee drives
+  hip={0,1.92,0.56},hipR={-0.1393,-0.0161,0.0062,0.9901},chestR={-0.2753,-0.0503,-0.0144,0.9599},headR={-0.0872,0,0,0.9962},
+  LeftLeg={-0.38,0.627,-13.2267},LeftLegP={-0.0799,-0.4973,-0.8639},LeftFootR={-0.3417,0.041,0.0149,0.9388},LeftArm={-1.2841,-0.0461,-0.8739},LeftArmP={-0.1573,-0.7678,0.6211},LeftHandR={0.0872,0,0,0.9962},
+  RightLeg={0.38,0.94,-15.0431},RightLegP={0.1897,0.7885,-0.5851},RightFootR={-0.0871,-0.0348,-0.003,0.9956},RightArm={1.62,2.35,0.88},RightArmP={0.2242,0.7774,0.5878},RightHandR={0.0349,0,0,0.9994},
+ },
+ S12={ -- back in the sprint
+  hip={-0.0068,2.0624,0.3023},hipR={-0.114,-0.1156,0.015,0.9866},chestR={-0.2796,-0.1504,0.0325,0.9477},headR={-0.1194,0.0258,0.0071,0.9925},
+  LeftLeg={-0.4438,1.0927,-13.5888},LeftLegP={0.1088,-0.8919,-0.439},LeftFootR={-0.7602,-0.0213,0.1819,0.6233},LeftArm={-1.298,1.144,-0.9332},LeftArmP={-0.6257,-0.7571,-0.1882},LeftHandR={-0.0226,-0.1325,0.0186,0.9908},
+  RightLeg={0.1912,0.5178,-15.6341},RightLegP={-0.0294,0.5338,-0.8451},RightFootR={0.1003,-0.0114,-0.1193,0.9877},RightArm={1.637,2.649,0.6819},RightArmP={0.4392,0.7861,0.4349},RightHandR={0.0157,0.0488,-0.0152,0.9986},
+ },
+ E1={ -- sprint, for the blend out
+  hip={0.008,2.0524,0.2445},hipR={-0.124,-0.0847,-0.0365,0.988},chestR={-0.2989,-0.1007,-0.0127,0.9489},headR={-0.1534,0.0249,-0.004,0.9878},
+  LeftLeg={-0.519,1.4414,-14.4482},LeftLegP={-0.0053,-0.9526,-0.3042},LeftFootR={-0.8134,0.0228,0.079,0.5759},LeftArm={-1.1274,1.2748,-0.8541},LeftArmP={-0.5919,-0.7017,-0.3966},LeftHandR={0.0011,-0.1201,0.0156,0.9926},
+  RightLeg={0.2712,0.2783,-16.1433},RightLegP={0.1802,0.3902,-0.9029},RightFootR={0.0252,-0.0967,-0.0228,0.9947},RightArm={1.8003,2.5746,0.6305},RightArmP={0.4165,0.8318,0.3669},RightHandR={-0.0077,0.0648,-0.0165,0.9977},
+ },
+ E2={ -- sprint, for the blend out
+  hip={0.0046,2.0224,-0.0915},hipR={-0.1229,-0.0954,-0.0325,0.9873},chestR={-0.3012,-0.0386,-0.0573,0.9511},headR={-0.1561,0.0013,-0.0116,0.9877},
+  LeftLeg={-0.4799,1.4584,-16.1874},LeftLegP={-0.1578,-0.8627,-0.4804},LeftFootR={-0.6741,0.0017,0.0967,0.7323},LeftArm={-0.9183,0.9346,-1.007},LeftArmP={-0.5164,-0.8169,-0.2568},LeftHandR={0.027,-0.0949,0.0133,0.995},
+  RightLeg={0.3193,0.2988,-16.5245},RightLegP={0.1624,-0.0437,-0.9858},RightFootR={-0.0404,-0.1192,0.0218,0.9918},RightArm={1.6899,2.0393,-0.1948},RightArmP={0.4238,0.5418,0.7259},RightHandR={-0.0279,0.0954,-0.0185,0.9949},
+ },
+}
+-- the right leg swings from the hip after the push (turns of the joints)
+D.swing={time={0.785,0.885,0.95,1,1.06}
+ ,RightUpperLeg={{0.2863,-0.098,0.0089,0.9531},{0.8451,-0.0784,-0.0821,0.5224},{0.5846,0.155,-0.1297,0.7857},{0.4875,0.1354,-0.0015,0.8626},{0.4054,0.1469,0.033,0.9016}}
+ ,RightLowerLeg={{0.8137,0,0,-0.5813},{0.689,0,0,-0.7247},{0.438,0.034,0.022,-0.8981},{0.3173,0.0349,0.0802,-0.9443},{0.537,0.0267,0.147,-0.8303}}
+ ,RightFoot={{0.4111,0.0092,0.0201,0.9113},{-0.2,-0.0138,0.1056,0.974},{0.0406,-0.0727,-0.0415,0.9957},{-0.0274,-0.1366,0.0657,0.9881},{0.2482,-0.1693,0.0865,0.9499}}
+}
+-- how high the lowest point sits over the floor. This is what keeps contacts on the ground between keys
+D.clear={
+ hip={{0.04,1.377},{0.11,0.947},{0.18,0.39},{0.27,0.066},{0.4,0.06},{0.545,0.066},{0.61,0.24},{0.665,0.757}},
+ RightFoot={{0.04,0.014},{0.11,0.005},{0.18,0.005},{0.27,0.005},{0.4,0.005},{0.545,0.005},{0.61,0.005},{0.665,0.005},{0.73,0.005},{0.785,0.005},{0.87,0.596}},
+ LeftFoot={{0.18,0.03},{0.27,0.005},{0.4,0.005},{0.545,0.005},{0.61,0.005},{0.665,0.005},{0.73,0.005},{0.785,0.005},{0.87,0.005}},
+ RightHand={{0.18,0.42},{0.27,0.003},{0.4,0.003},{0.545,0.003},{0.61,0.02},{0.665,0.443}},
+}
+-- seconds a part trails the hips (minus = leads), going down and getting up
+D.lagDown={chestR=0.012,headR=0.016,LeftArm=0.022,LeftArmP=0.022,LeftHandR=0.034}
+D.lagUp={headR=-0.018,chestR=-0.008,LeftArm=0.014,LeftArmP=0.014,LeftHandR=0.026}
+-- how long the run that was playing takes to hand over, per part
+D.enter={LowerTorso=0.1,UpperTorso=0.115,Head=0.12,RightUpperLeg=0.105,RightLowerLeg=0.105,RightFoot=0.105,LeftUpperLeg=0.145,LeftLowerLeg=0.145,LeftFoot=0.145,LeftUpperArm=0.14,LeftLowerArm=0.14,LeftHand=0.14,RightUpperArm=0.13,RightLowerArm=0.13,RightHand=0.13}
+D.runStart=0.8810 -- where the sprint clip picks up at 0.9 s
+-- points of the real meshes that can touch the floor, for these part sizes
+D.points={
+ LeftFoot={size={0.7913,0.4486,1.1946},{-0.3956,-0.2243,-0.1643},{-0.3956,-0.2243,0.3594},{-0.3586,-0.2243,-0.4251},{-0.2331,-0.2243,-0.5588},{-0.2331,-0.2243,0.5307},{-0.2233,0.0458,-0.5588},{-0.0812,-0.2243,-0.5973},{-0.0812,-0.2243,0.5973},{-0.0778,0.0814,-0.5973},{0.0712,0.0814,-0.5973},{0.0743,-0.2243,-0.5973},{0.0743,-0.2243,0.5973},{0.2404,-0.2243,-0.5588},{0.2404,-0.2243,0.5307},{0.3587,-0.2243,-0.4251},{0.3957,-0.2243,-0.1643},{0.3957,-0.2243,0.3594}},
+ RightFoot={size={0.7913,0.4486,1.1946},{-0.3957,-0.2243,-0.1643},{-0.3957,-0.2243,0.3594},{-0.3587,-0.2243,-0.4251},{-0.2404,-0.2243,-0.5588},{-0.2404,-0.2243,0.5307},{-0.2303,0.0458,-0.5588},{-0.0743,-0.2243,-0.5973},{-0.0743,-0.2243,0.5973},{-0.0712,0.0814,-0.5973},{0.0778,0.0814,-0.5973},{0.0812,-0.2243,-0.5973},{0.0812,-0.2243,0.5973},{0.2331,-0.2243,-0.5588},{0.2331,-0.2243,0.5307},{0.3586,-0.2243,-0.4251},{0.3956,-0.2243,-0.1643},{0.3956,-0.2243,0.3594}},
+ RightHand={size={0.7628,0.9388,0.7475},{-0.3679,0.047,-0.2647},{-0.3153,0.1937,0.2248},{-0.3131,-0.0028,-0.323},{-0.2914,0.2689,0.2466},{-0.2433,0.3513,0.2351},{-0.2349,0.136,0.3183},{-0.2124,0.226,0.3254},{-0.1641,0.3756,0.2943},{-0.1029,0.0748,0.3738},{-0.09,0.1878,0.3728},{0.0382,-0.415,0.1939},{0.0548,-0.4186,-0.2579},{0.0719,-0.4557,0.2109},{0.0948,-0.4694,-0.0684},{0.1028,-0.4552,-0.2938},{0.1171,-0.464,0.2224},{0.1349,-0.469,-0.0697},{0.1558,-0.4601,-0.2838},{0.1603,-0.3454,0.2802}},
+ RightLowerArm={size={0.8138,0.9094,0.8621},{-0.3637,-0.4547,-0.2098},{-0.3637,-0.4547,0.2119},{-0.3288,0.3123,0.3439},{-0.2552,-0.4397,-0.3542},{-0.2552,-0.4397,0.3542},{-0.2129,0.3124,0.4305},{-0.1293,-0.4223,0.2119},{-0.0943,-0.4174,-0.4311},{-0.0943,-0.4174,0.4311},{0.1262,-0.3869,-0.4311}},
+ LowerTorso={size={1.652,0.5001,0.9984},{-0.826,-0.2501,-0.1316},{-0.826,-0.2501,0.1826},{-0.7595,-0.2501,0.3488},{-0.6966,-0.2501,-0.3436},{-0.3818,-0.2501,-0.4446},{-0.3818,-0.2501,0.4992},{0,-0.2501,-0.4992},{0.3818,-0.2501,-0.4446},{0.3818,-0.2501,0.4992},{0.6966,-0.2501,-0.3436},{0.7595,-0.2501,0.3488},{0.826,-0.2501,-0.1316},{0.826,-0.2501,0.1826}},
+}
+return D]]></ProtectedString></Properties></Item></roblox>

@@ -1,0 +1,67 @@
+---
+title: Dying Seouls Movement Checks
+tags: [dying-seouls, animation, qa]
+---
+# Movement checks by family
+
+[[Dying Seouls Animation Skill]] · [[Parkour Animation Development Standard]] · [[Movement Fix Log]]
+
+> [!important] Read only the relevant sections
+> Past measurements describe specific builds. Recheck them in the active copy. Use the latest owner decision and record the candidate ID. Suggested poses and previous tests grant no integration approval.
+
+## Walk, sprint and first-person arms
+
+[[First person camera V5 - integration]] · [[First person arms V7 - test]] · [[V5 camera enters walls - high priority]]
+
+- Check the support leg against the opposite arm, pelvis travel, shoulder counter-rotation, foot roll and stride continuity. No planted-foot skating, weightless knees or mirrored piston swings. The owner's Studio review overrides Blender preferences.
+- Protect the V5 baseline including 80° first-person FOV and 0.25° configured roll. Verify actual settings and viewport before comparing. Separate the configured angle from measured gameplay roll. Preserve the project's approved camera and clean third-person view.
+- Use plain 2.0 hands. Keep gloves and sleeves for customization. Avoid sculpted fingers, hidden seams disguised by cuffs and camera changes to force a match. Check the thumb projecting beyond the forearm throughout rise, peak and fall. Watch both a bright background and a sunset silhouette for hooks, stumps, wrist rings and elbow protrusions. A correct static pose can roll away at speed.
+- Record hand-only area separately from visible forearm or sleeve area. Use the same landmark and normalized screen coordinates at entry, peak and exit. Historical comparisons used about 0.68 s per stride and 0.34 s between hand peaks. Report capture resolution and frame uncertainty. Avoid tuning sub-frame differences from a single 30 fps stride.
+- Diagnose elbow hiding, shoulder reach, twist and wrist follow-through separately. Use colored segment masks to identify any bump. Test fast turns in both directions on a clear route and independently stop against a wall. Log horizontal velocity, stamina, action state and arm visibility. A collision can interrupt a sprint legitimately. Check for flicker, duplicated arms, exposure in third person and clean handover on the first traversal frame.
+
+## Jump, landing, drops and rolls
+
+[[Jump and Landing - Animated Candidate]] · [[Jump and Landing - Heavy Landing Pass]] · [[Jump and Landing - Final Polish List]] · [[Stamina jump cost fix]]
+
+- Standing, walking, sprint and both take-off feet. Match the grounded foot and outgoing stride. Show extension at take-off without delaying input. Check the trailing knee under the hips, landing reach and compression after visible contact. Avoid a T-pose and repetitive sprint arms in the air.
+- Verify light 3-stud, intermediate 6-stud and heavy 12-stud drops from rest and sprint. Treat the highest pose as extrapolated until supported. Track contact, minimum hip height, chest and arm follow-through and one continuous recovery. Reject a bounce, double dip, freeze or premature restart when input changes. Check either side of the active hard-landing threshold and both roll outcomes without adjusting damage or speed rules.
+- Check steep downward views, boot and shin clearance beside curved walls and roof edges, first-person shadow, roll exit and landing hands. A visual leg offset can penetrate geometry. Check repeated jumps and stamina charges separately from pose quality. Preserve V5.
+
+## Slide and crouch
+
+[[Sliding — Reference, Animation and Testing]]
+
+- Check the proposed right hip and supporting right hand, leading left leg, folded right knee and balancing left arm against the authorized reference. Track pelvis descent, floor travel, clearance, release, foot recovery and first running contact. Judge a moving palm against intended travel. Do not lock a sliding contact in space.
+- The earlier 0.9 s slide had a seated overlay from about 0.17–0.72 s. Inspect PosePlayer, Traversal02 and the active clip before changing keys. Check soles and actual hip clearance from floor level. Test a solid low beam, side walls, turns, low stamina, repeated slides, crouch exit and sprint recovery. Check headroom through the whole transition.
+- First person should read clearly at the edges with the center usable. Inspect both legs, left hand, the chest crossing the camera near recovery and any extended feet near walls. A Blender-only pose review or a white viewport cannot verify gameplay. Confirm hand-keying and pose approval separately.
+- Learned from Slide03 (28 Dec, test copy, not approved yet):
+  - A solid beam lower than about 4 studs stops the player even when the visible body fits. The invisible root box top stays at 3.97 during a slide. Check whether the obstacle is solid before blaming the pose.
+  - The hip part collides too. Keep it about 0.06 over the floor and let the thigh carry the contact, or physics lifts the whole body.
+  - The slide camera sits at a fixed spot. Check the collar and sleeves from 0.10 to 0.16 s and from 0.6 to 0.9 s, from several sprint steps. One clean recording can miss a one-frame flash.
+  - Blend free arms and legs by joint turns. Blending by foot or hand position made them spin.
+  - Restart the sprint on the step that matches the end pose. For Slide03 that is clip frame 26.43 of 30.
+  - Test a wall close to the supporting hand. A hand 2 studs out goes through it.
+  - Studio pictures come out white when its window is minimized.
+
+## Vault, climb and mantle
+
+- Classify the move from observed supporting hands, foot use and obstacle dimensions. Distinguish speed, safety and two-hand vaults. Check approach stride → final planted foot → reach → loaded palm → hip clearance → release → landing step → return to running. For a safety vault verify the supporting foot. For two hands verify each contact separately. Preserve incoming momentum and real duration.
+- Separate a knee-high step, vault, direct climb and pull from hang in logs. For a mantle check grip, chest reaching the lip, center of mass passing over it, supported knee or foot, hand release and a stable stand. Test shallow and deep tops, low headroom, oblique approaches and blocked exits. Look for teleportation, floating palms and legs kicking above the torso.
+
+## Catch, hang, shuffle, release
+
+[[Hang controller fix - test results]]
+
+- Check the actual ledge registration, wall, walkable top and overhead clearance before blaming motion. Compare ledge coordinates with real geometry. A floating marker or failed standing probe is a map or eligibility issue. Never move ledges to pass a pose test. Verify the intended input reaches catch and hold rather than direct climb.
+- Inspect both visible palms meeting the lip and fingers wrapping before the body settles. Document fixed-mesh limits. Absorb momentum through shoulders and elbows, then let hips and feet settle. Hang should carry weight with restrained secondary motion.
+- Rightward travel loads the left grip, releases and reaches with the right, establishes the new right grip, shifts the torso, then repositions the left. Reverse anatomical roles for left. Test each direction, consecutive reaches, reversal, end stops, release, drop, pull-up and return to sprint. Reject simultaneous hand release, an unsupported lateral glide and wrist-only proof of grip.
+
+## Combat, props and new moves
+
+Keep all actors in a fixed witness view. Track both grips, prop axis and tip, body preparation, impact, recipient reaction, follow-through and recovery. Remove trails and effects for a separate diagnostic take. Check readable spacing and believable balance. For unfamiliar actions first identify support, intent, contact, camera visibility and the playable exit. Mark unknowns before proposing keys.
+
+## Review matrix
+
+Run applicable checks and explain omissions. Include starts and stops, interruptions, strafing, 45°, 90° and 180° turns both ways, stairs, uneven ground, stamina depletion and recovery, perspective switches, death and respawn, restart, different frame rates and a second-player view where available. Check real Studio output and normal light plus sunset. Keep isolated geometry separate from a city test. Never report scripted input as a human steering test.
+
+Use standard §14 weights for a complete review. Physical credibility 20%, weight and momentum 15%, environmental contact 20%, fluidity 15%, first person 15%, resemblance 10%, stability 5%. With missing views report qualitative findings and unverified categories. A visible defect remains open even if the numbers pass.

@@ -791,3 +791,6 @@ Before beginning Phase 01, save these instructions in the project's Obsidian vau
 Your first assignment is to research and diagnose jumping and landing. Produce the verified reference breakdown and critical pose plan before creating the complete animation.
 
 DO NOT GUESS. DO NOT INVENT MEASUREMENTS. DO NOT SACRIFICE VISUAL QUALITY FOR TECHNICAL COMPLETION. DO NOT MODIFY THE MAIN GAME WITHOUT APPROVAL.
+
+## Shared workflow for every movement
+Start each assignment with [[Dying Seouls Animation Skill]] and [[Dying Seouls Movement Checks]]. The latest owner assignment determines the active family and stage.

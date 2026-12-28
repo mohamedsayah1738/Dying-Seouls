@@ -11,17 +11,12 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Dying Seouls/West climb review - Studio 160.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "Dying Seouls/References/Images/Hands and arms/Our hand for comparison.png"
               },
-              "icon": "lucide-file",
-              "title": "West climb review - Studio 160"
+              "icon": "lucide-image",
+              "title": "Our hand for comparison"
             }
           }
         ]
@@ -175,20 +170,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "c3034cf0d6af6c2e",
+  "active": "87cb776518036b14",
   "lastOpenFiles": [
+    "Dying Seouls/References/Images/Hands and arms/Hand style options.png",
+    "Dying Seouls/References/Images/Hands and arms/Last Sunrise hand close.png",
+    "Dying Seouls/References/Images/Camera/Looking down 2.png",
+    "Dying Seouls/References/Images/Camera/Looking down 1.png",
+    "Dying Seouls/References/Images/Camera/Camera inside hair.png",
+    "Dying Seouls/References/Images/Camera/Last Sunrise looking down.png",
+    "Dying Seouls/References/Images/Concept art/Hanok interiors concept.png",
+    "Dying Seouls/References/Images/Concept art/District map numbered.png",
+    "Dying Seouls/References/Images/Concept art/District map first version.png",
+    "Dying Seouls/West climb review - Studio 160.md",
     "Dying Seouls/References/Images/Weapons and arms/Swing follow-through compared with DL1.png",
     "Dying Seouls/References/Images/Weapons and arms/Swing contact compared with DL1.png",
-    "Dying Seouls/References/Images/Weapons and arms/Early arms with weapon.png",
-    "Dying Seouls/References/Images/Weapons and arms/Early arms close.png",
-    "Dying Seouls/References/Images/Weapons and arms/Early arms Seoul Station.png",
-    "Dying Seouls/References/Images/Weapons and arms/Blender swing hand and blade.png",
-    "Dying Seouls/References/Images/Weapons and arms/Blender swing contact.png",
-    "Dying Seouls/References/Images/Weapons and arms/Blender hand on weapon.png",
-    "Dying Seouls/References/Images/Weapons and arms/Black screen in play.png",
     "Dying Seouls/References/Images/Weapons and arms",
-    "Dying Seouls/References/Images/Seochon map/Seochon wires and buildings.png",
-    "Dying Seouls/References/Images/Seochon map/Seochon window outlines.png",
     "Dying Seouls/References/Images/Seochon map",
     "Dying Seouls/References/Images/Old map",
     "Dying Seouls/References/Images/Movement",
@@ -210,7 +206,6 @@
     "Dying Seouls/Pilot support repairs - 2026-12-16.md",
     "Dying Seouls/Parkour support audit - 2026-12-16.md",
     "Dying Seouls/Pilot - Tongin Market loop.md",
-    "Dying Seouls/West climb review - Studio 160.md",
     "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Dying Seouls/Character Customization.md",
     "Dying Seouls/Collaborator Work.md",

@@ -1,0 +1,118 @@
+--- /mnt/user-data/outputs/slide/v3/pkg/Scripts/Before/PosePlayer.lua	2026-12-28 01:37:24.024429398 -0600
++++ /mnt/user-data/outputs/slide/v3/pkg/Scripts/After/PosePlayer.lua	2026-12-28 01:37:24.367027813 -0600
+@@ -4,6 +4,7 @@
+ local walk02=require(script.Parent:WaitForChild("Walk02"))
+ local makeSprint=require(script.Parent:WaitForChild("Sprint09"))
+ local Jump03=require(script.Parent:WaitForChild("Jump03"))
++local Slide03=require(script.Parent:WaitForChild("Slide03"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -54,13 +55,25 @@
+  local sprint
+  local traversal
+  local footAnchor
++ -- Slide 03: slideFrom is what was playing when the slide began, slideOut counts the hand over after it
++ local slider,slideFrom,slideOut
++ local slideTilt,slideYaw,slideDir=0,0,nil
+  function player:set(name,t,s,duration)
+   if active~=name then
++   if name=="Slide" then
++    slideOut,slideTilt,slideYaw,slideDir=nil,0,0,nil
++    slideFrom=not script.Parent:GetAttribute("OldSlide") and {name=active,clock=clock,rate=rate,age=0,pose=table.clone(last)} or nil
++   elseif name=="Jump and Land" or name=="Vault" or string.find(name or "","Ledge") then slideFrom,slideOut=nil,nil
++   elseif slideFrom then
++    slideOut=slider and clock>.85 and 0 or nil
++    slideFrom=nil
++   end
+    active=name
+    from=table.clone(last)
+    blend=0
+    fade=duration or .09
+    clock=0
++   if slideOut==0 then blend=1 end
+   end
+   clip=name and read(name)
+   clock=t or clock
+@@ -434,11 +447,63 @@
+    if j and j.Parent then j.Transform=cf end
+   end
+  end
++ -- the whole slide comes from Slide03, so nothing else poses the body while it plays
++ local SLIDE_ARM_LOW={LeftUpperArm=CFrame.Angles(.1,0,-.12),LeftLowerArm=CFrame.Angles(.45,0,0),LeftHand=CFrame.identity}
++ local function slidePose(dt)
++  slider=slider or Slide03.new(character,humanoid,root,links)
++  footAnchor=nil
++  clock+=dt*rate
++  slideFrom.age+=dt
++  local before
++  if clock<slider.enterTime then
++   before=slideFrom.pose
++   if slideFrom.name=="Run" then
++    if not sprint then sprint=makeSprint(character,humanoid,root,links,read("Run")) end
++    if sprint then before=sprint:sample(slideFrom.clock+slideFrom.age*slideFrom.rate,slideFrom.rate,dt,0) end
++   end
++  end
++  if sprint then sprint:off() end
++  blend=1
++  -- where the body will be after this physics step, measured from where the slide began
++  local at=root.Position+root.AssemblyLinearVelocity*dt
++  slideFrom.start=slideFrom.start or at
++  local moved=(at-slideFrom.start)*Vector3.new(1,0,1)
++  -- the way it is travelling, which can differ from the way the body faces
++  local look,go=root.CFrame.LookVector,root.AssemblyLinearVelocity*Vector3.new(1,0,1)
++  if go.Magnitude>2 then slideDir=go.Unit end
++  go=slideDir or look
++  slideYaw=math.clamp(math.atan2(look:Cross(go).Y,look:Dot(go)),-1.3,1.3)
++  -- the legs reach out in front, so look for a wall there
++  ikParams.FilterDescendantsInstances={character}
++  local wall
++  for _,x in {-.45,.65} do
++   local from=at+go:Cross(Vector3.yAxis)*x-Vector3.yAxis*(humanoid.HipHeight+root.Size.Y*.5-.7)
++   local hit=workspace:Raycast(from,go*4,ikParams)
++   if hit and math.abs(hit.Normal.Y)<.5 then wall=math.min(wall or 9,(hit.Position-from).Magnitude) end
++  end
++  -- slope or stairs under the body
++  local y={}
++  for i,z in {1.6,-1.2} do
++   local hit=workspace:Raycast(at+go*z,-Vector3.yAxis*(humanoid.HipHeight+root.Size.Y*.5+1.5),ikParams)
++   y[i]=hit and hit.Position.Y
++  end
++  local want=y[1] and y[2] and math.abs(y[1]-y[2])<1.6 and math.atan((y[1]-y[2])/2.8) or 0
++  slideTilt+=(want-slideTilt)*math.min(1,dt*16)
++  -- legs go back out gradually once the wall is gone
++  if slideFrom.wall then wall=math.min(wall or 9,slideFrom.wall+8*dt) end
++  slideFrom.wall=wall and wall<4 and wall or nil
++  for n,cf in slider:enter(clock,before,moved.Magnitude,slideFrom.wall,slideTilt,slideYaw) do
++   last[n]=cf
++   local j=joints[n]
++   if j and j.Parent then j.Transform=cf end
++  end
++ end
+  local conn=RunService.PreSimulation:Connect(function(dt)
+   if not character.Parent or humanoid.Health<=0 then return end
+   if not joints.LeftFoot or not joints.LowerTorso then refresh() end
+   if active=="Jump and Land" and clip and clock>=10 then jumpPose(dt) return end
+   if jumper and jumper.state.kind then jumper:reset() end
++  if active=="Slide" and slideFrom then slidePose(dt) return end
+   blend=math.min(1,blend+dt/math.max(.001,fade))
+   local a,b,alpha
+   if clip then
+@@ -499,6 +564,17 @@
+    end
+   end
+   footIK(dt)
++  if slideOut then
++   slideOut+=dt
++   local time=active=="Run" and Slide03.LEAVE or .24
++   if slideOut<time then for n,cf in slider:leave(slideOut,time,last,slideTilt,slideYaw) do last[n]=cf end end
++   -- own view: the left arm swings down out of the picture before the sprint arms come in, so it never blinks out
++   local me=game:GetService("Players").LocalPlayer
++   if active=="Run" and slideOut<.5 and me and me.Character==character and me.CameraMode==Enum.CameraMode.LockFirstPerson then
++    local w=smooth(slideOut/.15)*smooth((.5-slideOut)/.1)
++    for n,cf in SLIDE_ARM_LOW do last[n]=last[n]:Lerp(cf,w) end
++   elseif slideOut>=time then slideOut=nil end
++  end
+   if active=="Vault" and not runningPose then plant(clock/.8) end
+   -- Big drop (fall phase of the roll/hard-land clip): legs come forward and bend to brace,
+   -- like DL1, so in first person you see your legs and feet below you on the way down.

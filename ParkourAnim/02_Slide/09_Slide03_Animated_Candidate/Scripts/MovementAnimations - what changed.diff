@@ -1,0 +1,28 @@
+--- /mnt/user-data/outputs/slide/v3/pkg/Scripts/Before/MovementAnimations.lua	2026-12-28 01:37:24.027143012 -0600
++++ /mnt/user-data/outputs/slide/v3/pkg/Scripts/After/MovementAnimations.lua	2026-12-28 01:37:24.366548761 -0600
+@@ -3,6 +3,7 @@
+ local makePlayer=require(parkour:WaitForChild("PosePlayer"))
+ local remote=parkour:WaitForChild("MotionState")
+ local Jump03=require(parkour:WaitForChild("Jump03"))
++local Slide03=require(parkour:WaitForChild("Slide03"))
+ local localPlayer=game:GetService("Players").LocalPlayer
+ local jumpVelocity=math.sqrt(2*config.Gravity*config.JumpHeight)
+ return function(humanoid)
+@@ -142,7 +143,7 @@
+   elseif mode=="Move" and catch then
+    name,rate,fade="Ledge Catch",1.375/catch,.055
+   elseif mode=="Slide" then
+-   name,t,rate,fade="Slide",.9*(slideTime or 0)/config.SlideTime,0,.06
++   name,t,rate,fade="Slide",.9*(slideTime or 0)/config.SlideTime,parkour:GetAttribute("OldSlide") and 0 or 1,.06
+   elseif air then
+    landing=0
+    name,t,rate,fade="Jump and Land",.375*(1-math.clamp(vertical/jumpVelocity,-1,1)),0,.055
+@@ -201,7 +202,7 @@
+    else hardTime=nil end
+   end
+   if name=="Run" and last~="Run" and not t then
+-   if last=="Slide" then t=14/30
++   if last=="Slide" then t=parkour:GetAttribute("OldSlide") and 14/30 or Slide03.runStart
+    elseif last=="Vault" then t=13/30
+    elseif last=="Ledge Hold" then t=8/30
+    elseif last=="Jump and Land" then t=14/30 end

@@ -1,0 +1,3 @@
+## Dying Seouls movement workflow
+
+For every Dying Seouls movement request, including analysis, animation, camera and limb troubleshooting, tests and review, use the dying-seouls-animation skill before work. Read ~/Documents/DyingSeouls/Dying Seouls/Skills/dying-seouls-animation/SKILL.md and the relevant sections of Dying Seouls Movement Checks.md in the Dying Seouls notes folder. Use the vault version if the installed copy differs. Read ~/Documents/ChatGPT/DyingSeouls/AGENTS.md and MOVEMENT_REVIEW.md once. Apply only the requested stage and preserve the exact-candidate approval requirement.

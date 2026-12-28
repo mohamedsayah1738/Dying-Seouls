@@ -1,0 +1,658 @@
+<roblox version="4"><Item class="Folder" referent="RBX9"><Properties><string name="Name">AnimationDebug</string></Properties><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">BodyColors</string><ProtectedString name="Source"><![CDATA[-- Coloured skins over the real parts. The real parts are never recoloured, moved or renamed.
+local C = require(script.Parent.DebugConfig)
+local M = {}
+function M.build(rig)
+	local set = {}
+	for name, part in rig.parts do
+		local b = C.body[name]
+		if b then
+			local p = part:Clone()
+			for _, c in p:GetChildren() do if not c:IsA("DataModelMesh") then c:Destroy() end end
+			pcall(function() p.TextureID = "" end)
+			p.Name = "Color " .. b[2]
+			p.Anchored, p.Massless, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, true, false, false, false, false
+			p.Color, p.Material, p.Transparency, p.Reflectance = b[1], Enum.Material.SmoothPlastic, 0, 0
+			p.LocalTransparencyModifier = 0
+			p.Size = part.Size + Vector3.one * 0.016
+			p.Parent = rig.folder
+			set[name] = p
+		end
+	end
+	return set
+end
+function M.update(rig, set)
+	for name, p in set do
+		local real = rig.parts[name]
+		p.CFrame = real.CFrame
+		p.LocalTransparencyModifier = rig:visible(name) and 0 or 1
+	end
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX2"><Properties><string name="Name">BodyLabels</string><ProtectedString name="Source"><![CDATA[-- Name tags that always face the camera.
+local C = require(script.Parent.DebugConfig)
+local M = {}
+function M.build(rig)
+	local set = {}
+	for name, part in rig.parts do
+		local b = C.body[name]
+		if b then
+			local g = Instance.new("BillboardGui")
+			g.Name, g.Adornee, g.AlwaysOnTop, g.LightInfluence, g.Active = "Name " .. b[2], part, true, 0, false
+			local t = Instance.new("TextLabel")
+			t.Size, t.Font, t.TextScaled = UDim2.fromScale(1, 1), Enum.Font.GothamBold, true
+			t.BackgroundColor3, t.BackgroundTransparency, t.TextColor3 = Color3.fromRGB(16, 20, 28), 0.15, b[1]
+			if name == "LowerTorso" then t.TextColor3 = Color3.fromRGB(190, 200, 212) end
+			local s = Instance.new("UIStroke") s.Color, s.Thickness, s.ApplyStrokeMode = b[1], 1, Enum.ApplyStrokeMode.Border s.Parent = t
+			local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0, 3) c.Parent = t
+			t.Parent = g g.Parent = rig.gui
+			set[name] = {gui = g, text = t}
+		end
+	end
+	return set
+end
+function M.update(rig, set)
+	for name, l in set do
+		local tag = (rig.showSource and rig.prefix .. "-" or "") .. C.body[name][2]
+		if l.text.Text ~= tag then
+			l.text.Text = tag
+			l.gui.Size = UDim2.fromOffset(#tag * 7 + 8, 14)
+		end
+		l.gui.Enabled = rig:visible(name)
+		-- limb tags sit just outside the limb so the letters on it stay readable
+		local side = name:find("Left") and -1 or name:find("Right") and 1 or 0
+		if rig.prefix ~= "FP" and rig.all.UpperTorso then
+			-- the offset is read in the part's own axes
+			l.gui.StudsOffsetWorldSpace = rig.parts[name].CFrame:VectorToObjectSpace(rig.all.UpperTorso.CFrame.RightVector * side * (rig.tagOut or 0.62))
+			if name == "Head" then l.gui.StudsOffsetWorldSpace = Vector3.new(0, 0.85, 0) elseif name == "LowerTorso" then l.gui.StudsOffsetWorldSpace = Vector3.new(0, -0.3, 0) end
+		end
+	end
+	-- seen from the side the left and right tags land on each other: keep the nearer one
+	local cam = workspace.CurrentCamera
+	for name, l in set do
+		local other = name:find("Left") and set[name:gsub("Left", "Right")]
+		if other and l.gui.Enabled and other.gui.Enabled then
+			local a = cam:WorldToViewportPoint(rig.parts[name].Position)
+			local b = cam:WorldToViewportPoint(rig.parts[(name:gsub("Left", "Right"))].Position)
+			if math.abs(a.X - b.X) < 30 and math.abs(a.Y - b.Y) < 30 and math.abs(a.Z - b.Z) > 0.4 then
+				if a.Z > b.Z then l.gui.Enabled = false else other.gui.Enabled = false end
+			end
+		end
+	end
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">ContactVisualizer</string><ProtectedString name="Source"><![CDATA[-- Distance from the visible mesh to the floor. Uses the outer points of the real mesh shape, not the bounding box.
+-- Green: touching and marked as an intended contact (model attribute ContactIntent, like "R-HAND,HIP").
+-- White: touching, nobody said it should. Red: through the floor. Grey: in the air.
+local C = require(script.Parent.DebugConfig)
+local M = {}
+local GREEN, RED, WHITE, GREY = Color3.fromRGB(40, 220, 90), Color3.fromRGB(255, 40, 40), Color3.new(1, 1, 1), Color3.fromRGB(150, 156, 166)
+function M.lowest(part, name, test)
+	local best
+	for _, p in C.outer[name] do
+		if not test or test(p) then
+			local w = part.CFrame * p
+			if not best or w.Y < best.Y then best = w end
+		end
+	end
+	return best
+end
+function M.measure(rig, only)
+	local out = {}
+	local ray = RaycastParams.new()
+	ray.FilterType, ray.RespectCanCollide = Enum.RaycastFilterType.Exclude, true
+	ray.FilterDescendantsInstances = {rig.model, workspace.CurrentCamera, rig.folder}
+	local intent = "," .. (rig.model:GetAttribute("ContactIntent") or "") .. ","
+	for _, c in C.contacts do
+		local part = rig.parts[c[2]]
+		if part and (not only or only[c[1]]) then
+			local p = M.lowest(part, c[2], c[3])
+			local hit = workspace:Raycast(p + Vector3.new(0, 1.2, 0), Vector3.new(0, -8, 0), ray)
+			out[c[1]] = {point = p, gap = hit and p.Y - hit.Position.Y, wanted = intent:find("," .. c[1] .. ",", 1, true) ~= nil, on = c[2]}
+		end
+	end
+	return out
+end
+function M.build(rig)
+	local set = {}
+	for _, c in C.contacts do
+		if rig.parts[c[2]] then
+			local b = Instance.new("SphereHandleAdornment")
+			b.Adornee, b.AlwaysOnTop, b.ZIndex, b.Radius, b.Transparency, b.Parent = workspace.Terrain, true, 4, 0.05, 0, rig.gui
+			local g = Instance.new("BillboardGui")
+			g.Name, g.Adornee, g.AlwaysOnTop, g.LightInfluence, g.Size = "Contact " .. c[1], rig.parts[c[2]], true, 0, UDim2.fromOffset(96, 14)
+			g.SizeOffset = Vector2.new(0.6, -0.6)
+			local t = Instance.new("TextLabel")
+			t.Size, t.BackgroundColor3, t.BackgroundTransparency, t.Font, t.TextScaled, t.Parent = UDim2.fromScale(1, 1), Color3.fromRGB(16, 20, 28), 0.2, Enum.Font.GothamBold, true, g
+			g.Parent = rig.gui
+			set[c[1]] = {ball = b, gui = g, text = t}
+		end
+	end
+	return set
+end
+function M.update(rig, set, dt)
+	local now = M.measure(rig)
+	for id, s in set do
+		local m = now[id]
+		local near = m and m.gap and m.gap < 0.45 and rig:visible(m.on)
+		-- knees, thighs and forearms only matter once they are close to the floor
+		if near and not (id:find("HEEL") or id:find("TOE") or id:find("HAND") or id == "HIP") then near = m.gap < 0.08 end
+		s.ball.Visible, s.gui.Enabled = near == true, near == true
+		if near then
+			local touch = math.abs(m.gap) <= C.tolerance
+			local col = m.gap < -C.tolerance and RED or touch and (m.wanted and GREEN or WHITE) or GREY
+			s.ball.CFrame, s.ball.Color3, s.text.TextColor3 = CFrame.new(m.point), col, col
+			s.gui.StudsOffsetWorldSpace = rig.parts[m.on].CFrame:PointToObjectSpace(m.point)
+			local text = string.format("%s %+.2f", id, m.gap)
+			if dt and touch and s.last then
+				local d = m.point - s.last
+				local v = Vector3.new(d.X, 0, d.Z).Magnitude / dt
+				if v > 1 then text ..= string.format(" slip %.0f", v) end
+			end
+			s.text.Text = text
+		end
+		s.last = m and m.point
+	end
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX4"><Properties><string name="Name">DebugConfig</string><ProtectedString name="Source"><![CDATA[-- Colours, names and measured points for the animation debug layer. Development only.
+local C = {}
+C.tolerance = 0.03 -- studs: closer than this to the floor counts as touching, further in counts as through it
+C.jointTolerance = 0.03 -- studs between the two halves of a joint before it goes red
+C.keys = {colors = "F6", labels = "T", directions = "Y", joints = "U", contacts = "B", info = "X", restore = "Z", panel = "L"}
+C.order = {"Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand",
+	"LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"}
+C.body = {
+	Head = {"F2F2F2", "HEAD"}, UpperTorso = {"A7B0BC", "CHEST"}, LowerTorso = {"596574", "PELVIS"},
+	LeftUpperArm = {"2563EB", "L-UA"}, LeftLowerArm = {"38A3FF", "L-FA"}, LeftHand = {"80DAFF", "L-HAND"},
+	RightUpperArm = {"E85D04", "R-UA"}, RightLowerArm = {"FF8C24", "R-FA"}, RightHand = {"FFBF69", "R-HAND"},
+	LeftUpperLeg = {"1D4ED8", "L-THIGH"}, LeftLowerLeg = {"289BFF", "L-SHIN"}, LeftFoot = {"70D6FF", "L-FOOT"},
+	RightUpperLeg = {"D9480F", "R-THIGH"}, RightLowerLeg = {"FF851B", "R-SHIN"}, RightFoot = {"FFD08A", "R-FOOT"},
+}
+for _, b in C.body do b[1] = Color3.fromHex(b[1]) end
+-- joint: label, parent part, child part, rig attachment name (same name in both parts)
+C.joints = {
+	{"ROOT", "HumanoidRootPart", "LowerTorso", "RootRigAttachment"}, {"WAIST", "LowerTorso", "UpperTorso", "WaistRigAttachment"}, {"NECK", "UpperTorso", "Head", "NeckRigAttachment"},
+}
+for _, s in {"Left", "Right"} do
+	local k = s:sub(1, 1) .. "-"
+	for _, j in {{"SHOULDER", "UpperTorso", s .. "UpperArm", "Shoulder"}, {"ELBOW", s .. "UpperArm", s .. "LowerArm", "Elbow"}, {"WRIST", s .. "LowerArm", s .. "Hand", "Wrist"},
+		{"HIP", "LowerTorso", s .. "UpperLeg", "Hip"}, {"KNEE", s .. "UpperLeg", s .. "LowerLeg", "Knee"}, {"ANKLE", s .. "LowerLeg", s .. "Foot", "Ankle"}} do
+		table.insert(C.joints, {k .. j[1], j[2], j[3], s .. j[4] .. "RigAttachment"})
+	end
+end
+-- where the lowest point is looked for: name, part, test on the point (z minus is the front)
+C.contacts = {{"HIP", "LowerTorso"}}
+for _, s in {"Left", "Right"} do
+	local k = s:sub(1, 1) .. "-"
+	table.insert(C.contacts, {k .. "HEEL", s .. "Foot", function(p) return p.Z > 0.3 end})
+	table.insert(C.contacts, {k .. "TOE", s .. "Foot", function(p) return p.Z < -0.3 end})
+	table.insert(C.contacts, {k .. "HAND", s .. "Hand"})
+	table.insert(C.contacts, {k .. "KNEE", s .. "LowerLeg", function(p) return p.Y > 0 end})
+	table.insert(C.contacts, {k .. "THIGH", s .. "UpperLeg"})
+	table.insert(C.contacts, {k .. "FOREARM", s .. "LowerArm"})
+end
+-- outer points of each real mesh, part space (see MeshPoints)
+C.outer = {}
+for line in require(script.Parent.MeshPoints):gmatch("[^\n]+") do
+	local name = line:match("^%a+")
+	local pts, other = {}, {}
+	for x, y, z in line:gmatch("(%-?%d+),(%-?%d+),(%-?%d+)") do
+		local p = Vector3.new(tonumber(x), tonumber(y), tonumber(z)) / 100
+		table.insert(pts, p)
+		table.insert(other, p * Vector3.new(-1, 1, 1))
+	end
+	if name == "Head" or name:find("Torso") then C.outer[name] = pts else C.outer["Left" .. name], C.outer["Right" .. name] = pts, other end
+end
+-- part | text | kind (d direction, h hand, f foot) | arrow to (F front, U up the label) | face | height | width | position | normal | up
+-- left side and middle only, the right side is mirrored
+local marks = [[
+Head|F|d||F|0.42|0.26|0,0,-0.615|0,0,-1|0,1,0
+Head|B|d||B|0.42|0.26|0,0,0.614|0,0,1|0,1,0
+Head|L|d|F|L|0.26|0.37|-0.607,0,0|-1,-0.01,0|-0.01,1,0
+Head|R|d|F|R|0.26|0.37|0.607,0,0|1,-0.01,0|0.01,1,0
+Head|U|d||U|0.294|0.18|0,0.617,0|0,1,0|0,0,-1
+Head|D|d||D|0.294|0.18|0,-0.616,0|0,-1,0|0,0,-1
+UpperTorso|F|d||F|0.5|0.31|0,0.322,-0.567|0,-0.05,-1|0,1,-0.05
+UpperTorso|B|d||B|0.5|0.31|0,0.322,0.546|0,-0.16,0.99|0,0.99,0.16
+UpperTorso|L|d|F|L|0.31|0.44|-0.728,-0.322,0|-0.98,-0.17,-0.07|-0.17,0.99,-0.01
+UpperTorso|R|d|F|R|0.31|0.44|0.728,-0.322,0|0.98,-0.17,-0.07|0.17,0.99,-0.01
+UpperTorso|U|d||U|0.35|0.22|0,0.934,0|0,1,0|0,0,-1
+UpperTorso|D|d||D|0.35|0.22|0,-0.934,0|0,-1,0.01|0,-0.01,-1
+LowerTorso|F|d||F|0.3|0.19|0,0,-0.516|0,0.14,-0.99|0,0.99,0.14
+LowerTorso|B|d||B|0.3|0.19|0,0,0.475|0,0.24,0.97|0,0.97,-0.24
+LowerTorso|L|d|F|L|0.186|0.26|-0.772,0,0|-0.91,0.41,0|0.41,0.91,0
+LowerTorso|R|d|F|R|0.186|0.26|0.772,0,0|0.91,0.41,0|-0.41,0.91,0
+LowerTorso|U|d||U|0.21|0.13|0,0.264,0|0,1,0.01|0,0.01,-1
+LowerTorso|D|d||D|0.21|0.13|0,-0.265,0|0,-1,0|0,0,-1
+UpperArm|F|d||F|0.28|0.17|0,0,-0.414|-0.08,-0.07,-0.99|-0.01,1,-0.07
+UpperArm|B|d||B|0.28|0.17|0,0,0.365|-0.06,-0.06,1|0,1,0.06
+UpperArm|L|d|F|L|0.174|0.25|-0.309,0,0|-1,-0.01,0|-0.01,1,0
+UpperArm|R|d|F|R|0.174|0.25|0.306,0,0|1,0,0|0,1,0
+UpperArm|U|d||U|0.196|0.12|0,0.463,0|-0.38,0.92,0|0,0,-1
+UpperArm|D|d||D|0.196|0.12|0,-0.545,0|0.02,-0.99,-0.11|0,0.11,-0.99
+LowerArm|F|d||F|0.28|0.17|0,0,-0.328|-0.07,0.32,-0.94|0.02,0.95,0.32
+LowerArm|B|d||B|0.28|0.17|0,0,0.431|-0.13,0.08,0.99|0.01,1,-0.08
+LowerArm|L|d|F|L|0.174|0.25|-0.305,0,0|-0.95,0.32,0|0.32,0.95,0
+LowerArm|R|d|F|R|0.174|0.25|0.396,0,0|1,-0.02,-0.01|0.02,1,0
+LowerArm|U|d||U|0.196|0.12|0,0.448,0|-0.17,0.97,-0.17|0.03,-0.17,-0.99
+LowerArm|D|d||D|0.196|0.12|0,-0.419,0|-0.14,-0.99,0|0,0,-1
+Hand|PALM|h||R|0.15|0.37|-0.046,-0.15,0|0.99,-0.16,-0.06|0.16,0.99,-0.01
+Hand|BACK|h||L|0.16|0.4|-0.395,-0.16,0|-0.99,-0.12,0.02|-0.12,0.99,0
+Hand|WRIST|h||L|0.09|0.28|-0.374,-0.009,0|-0.99,0.15,0.04|0.15,0.99,-0.01
+Hand|TIP|h||D|0.15|0.28|-0.172,-0.534,0|0.42,-0.87,-0.27|-0.12,0.24,-0.96
+Hand|THUMB|h||F|0.07|0.22|-0.172,-0.094,-0.386|0.34,-0.33,-0.88|0.12,0.94,-0.31
+Hand|F|d||F|0.17|0.1|-0.172,-0.282,-0.353|0.2,-0.13,-0.97|0.03,0.99,-0.13
+Hand|B|d||B|0.2|0.12|-0.172,-0.211,0.33|0.25,-0.22,0.94|0.06,0.98,0.21
+Hand|T|h|F|L|0.11|0.16|-0.338,-0.338,0|-0.87,-0.5,0.02|-0.5,0.87,0.01
+UpperLeg|F|d||F|0.28|0.17|0,0,-0.382|0,-0.04,-1|0,1,-0.04
+UpperLeg|B|d||B|0.28|0.17|0,0,0.349|0,-0.03,1|0,1,0.03
+UpperLeg|L|d|F|L|0.174|0.25|-0.329,0,0|-1,-0.04,0|-0.04,1,0
+UpperLeg|R|d|F|R|0.174|0.25|0.329,0,0|1,-0.04,0|0.04,1,0
+UpperLeg|U|d||U|0.196|0.12|0,0.674,0|0,1,0|0,0,-1
+UpperLeg|D|d||D|0.196|0.12|0,-0.67,0|0,-1,0.06|0,-0.06,-1
+LowerLeg|F|d||F|0.28|0.17|0,0,-0.423|0,0.13,-0.99|0,0.99,0.13
+LowerLeg|B|d||B|0.28|0.17|0,0,0.39|0.01,0.25,0.97|0,0.97,-0.25
+LowerLeg|L|d|F|L|0.174|0.25|-0.349,0,0|-1,0.08,0|0.08,1,0
+LowerLeg|R|d|F|R|0.174|0.25|0.349,0,0|1,0.08,0|-0.08,1,0
+LowerLeg|U|d||U|0.196|0.12|0,0.458,0|0,0.99,0.16|0,0.16,-0.99
+LowerLeg|D|d||D|0.196|0.12|0,-0.465,0|0,-1,0.03|0,-0.03,-1
+Foot|TOE|f||F|0.18|0.34|0,-0.056,-0.613|0,0,-1|0,1,0
+Foot|HEEL|f||B|0.17|0.42|0,-0.022,0.594|0,0.11,0.99|0,0.99,-0.11
+Foot|SOLE|f||D|0.24|0.59|0,-0.239,0|0,-1,0|0,0,-1
+Foot|L|d|F|L|0.17|0.24|-0.394,-0.056,0|-1,0.1,0|0.1,1,0
+Foot|R|d|F|R|0.17|0.24|0.394,-0.056,0|1,0.1,0|-0.1,1,0
+Foot|F|d|U|U|0.2|0.4|0,0.225,-0.358|0,0.9,-0.44|0,-0.44,-0.9
+]]
+local function vec(s) local x, y, z = s:match("([^,]+),([^,]+),([^,]+)") return Vector3.new(tonumber(x), tonumber(y), tonumber(z)) end
+C.marks = {}
+local swap = {L = "R", R = "L"}
+for line in marks:gmatch("[^\n]+") do
+	local f = line:split("|")
+	if #f == 10 then
+		local both = not (f[1] == "Head" or f[1]:find("Torso"))
+		for _, side in both and {"Left", "Right"} or {""} do
+			local m = side == "Right" and Vector3.new(-1, 1, 1) or Vector3.one
+			local face = side == "Right" and (swap[f[5]] or f[5]) or f[5]
+			local text = (f[3] == "d" and #f[2] == 1 and swap[f[2]]) and face or f[2]
+			table.insert(C.marks, {part = side .. f[1], text = text, kind = f[3], arrow = f[4], face = face, h = tonumber(f[6]), w = tonumber(f[7]), p = vec(f[8]) * m, n = (vec(f[9]) * m).Unit, u = (vec(f[10]) * m).Unit})
+		end
+	end
+end
+return C
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX5"><Properties><string name="Name">DebugRig</string><ProtectedString name="Source"><![CDATA[-- One debug layer on one character: the player, the first person arms, or a still figure.
+-- rig = DebugRig.new(model, {prefix = "TP", parent = folder}); rig:set("colors", true); rig:update(dt); rig:destroy()
+local mods = {}
+for _, n in {"BodyColors", "BodyLabels", "DirectionMarkers", "JointVisualizer", "ContactVisualizer"} do mods[n] = require(script.Parent[n]) end
+local C = require(script.Parent.DebugConfig)
+local Rig = {}
+Rig.__index = Rig
+Rig.modules = mods
+function Rig.new(model, opt)
+	opt = opt or {}
+	local self = setmetatable({model = model, prefix = opt.prefix or "TP", on = {}, sets = {}, parts = {}, all = {}, points = {}}, Rig)
+	for _, p in model:GetChildren() do
+		if p:IsA("BasePart") then
+			self.all[p.Name] = p
+			if C.body[p.Name] then self.parts[p.Name] = p end
+		end
+	end
+	-- the first person copies have no attachments, so the joint points come from the real body
+	if opt.body then
+		for name in self.parts do
+			local real, t = opt.body:FindFirstChild(name), {}
+			for _, a in real and real:GetChildren() or {} do if a:IsA("Attachment") then t[a.Name] = a.Position end end
+			self.points[name] = t
+		end
+	end
+	self.folder = Instance.new("Folder")
+	self.folder.Name = "DS_AnimationDebug_" .. self.prefix
+	self.gui = Instance.new("Folder")
+	-- tags and balls do not draw under the camera, so they sit in the workspace. They are not parts, so nothing can hit them
+	self.gui.Name, self.gui.Parent = "DS_AnimationDebugTags_" .. self.prefix, workspace
+	self.folder.Parent = opt.parent or workspace.CurrentCamera
+	return self
+end
+function Rig:visible(name)
+	local p = self.parts[name]
+	return p ~= nil and p.Parent ~= nil and p.LocalTransparencyModifier < 0.5 and p.Transparency < 0.95
+end
+local SET = {colors = "BodyColors", labels = "BodyLabels", directions = "DirectionMarkers", contacts = "ContactVisualizer", joints = "JointVisualizer", skeleton = "JointVisualizer"}
+function Rig:set(what, on)
+	self.on[what] = on or nil
+	local m = SET[what]
+	if on and not self.sets[m] then self.sets[m] = mods[m].build(self) end
+	if not on and self.sets[m] and not (m == "JointVisualizer" and (self.on.joints or self.on.skeleton)) then self:drop(m) end
+end
+function Rig:drop(m)
+	local function clear(t) for _, v in t do if typeof(v) == "Instance" and (v:IsDescendantOf(self.folder) or v:IsDescendantOf(self.gui)) then v:Destroy() elseif type(v) == "table" then clear(v) end end end
+	clear(self.sets[m])
+	self.sets[m] = nil
+end
+function Rig:update(dt)
+	local s = self.sets
+	if s.BodyColors then mods.BodyColors.update(self, s.BodyColors) end
+	if s.BodyLabels then mods.BodyLabels.update(self, s.BodyLabels) end
+	if s.DirectionMarkers then mods.DirectionMarkers.update(self, s.DirectionMarkers) end
+	if s.JointVisualizer then mods.JointVisualizer.update(self, s.JointVisualizer, self.on.joints, self.on.skeleton) end
+	if s.ContactVisualizer then mods.ContactVisualizer.update(self, s.ContactVisualizer, dt) end
+end
+function Rig:destroy()
+	self.folder:Destroy()
+	self.gui:Destroy()
+	self.sets = {}
+end
+return Rig
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX6"><Properties><string name="Name">DirectionMarkers</string><ProtectedString name="Source"><![CDATA[-- Letters lying on the surface of each part. They turn with the part, never with the camera.
+local C = require(script.Parent.DebugConfig)
+local M = {}
+function M.build(rig)
+	local set = {}
+	for _, m in C.marks do
+		if rig.parts[m.part] then
+			local p = Instance.new("Part")
+			p.Name = "Mark " .. C.body[m.part][2] .. " " .. m.text
+			p.Anchored, p.Massless, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, true, false, false, false, false
+			p.Transparency, p.Size = 1, Vector3.new(m.w, m.h, 0.01)
+			local g = Instance.new("SurfaceGui")
+			g.Face, g.SizingMode, g.PixelsPerStud, g.LightInfluence, g.Active = Enum.NormalId.Front, Enum.SurfaceGuiSizingMode.PixelsPerStud, 160, 0, false
+			g.Adornee = p
+			local t = Instance.new("TextLabel")
+			t.Size, t.BackgroundTransparency, t.Font, t.TextScaled = UDim2.fromScale(1, 1), 1, Enum.Font.GothamBlack, true
+			local col = C.body[m.part][1]
+			t.TextColor3 = (col.R * 0.3 + col.G * 0.59 + col.B * 0.11) > 0.5 and Color3.fromRGB(12, 16, 24) or Color3.new(1, 1, 1)
+			-- the arrow beside L and R points to the front of the part
+			if m.arrow == "F" then t.Text = m.face == "L" and "◄ " .. m.text or m.text .. " ►"
+			elseif m.arrow == "U" then t.Text = "▲ F ▲"
+			else t.Text = m.text end
+			t.Parent = g g.Parent = p p.Parent = rig.folder
+			local back = -m.n
+			table.insert(set, {part = p, gui = g, on = m.part, cf = CFrame.fromMatrix(m.p, m.u:Cross(back), m.u, back)})
+		end
+	end
+	return set
+end
+function M.update(rig, set)
+	for _, m in set do
+		m.part.CFrame = rig.parts[m.on].CFrame * m.cf
+		m.gui.Enabled = rig:visible(m.on)
+	end
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX7"><Properties><string name="Name">JointVisualizer</string><ProtectedString name="Source"><![CDATA[-- Joint balls, white bone lines, and measurements for one joint at a time.
+-- Rest pose of this rig has every part square to the root, so a joint's turn from rest is
+-- parent rotation inverse * child rotation. Bend is the angle between the child's long axis (part Y)
+-- and the parent's. Twist is the turn about the child's long axis that is left over.
+local C = require(script.Parent.DebugConfig)
+local M = {}
+local YELLOW, WHITE, RED, PURPLE = Color3.fromRGB(255, 214, 10), Color3.new(1, 1, 1), Color3.fromRGB(255, 40, 40), Color3.fromRGB(170, 80, 255)
+local function at(part, name) local a = part and part:FindFirstChild(name) return a and a.Position end
+local function point(rig, name, att) return rig.points[name] and rig.points[name][att] or at(rig.all[name], att) end
+local function adorn(rig, class, part, cf, color, z)
+	local a = Instance.new(class)
+	a.Adornee, a.CFrame, a.Color3, a.AlwaysOnTop, a.ZIndex, a.Transparency = part, cf, color, true, z, 0
+	a.Parent = rig.gui
+	return a
+end
+local function line(rig, part, a, b, color)
+	local d = b - a
+	if d.Magnitude < 0.02 then return end
+	local s = adorn(rig, "CylinderHandleAdornment", part, CFrame.lookAt((a + b) / 2, b, math.abs(d.Unit.Y) > 0.99 and Vector3.xAxis or Vector3.yAxis), color, 2)
+	s.Height, s.Radius = d.Magnitude, 0.014
+	return s
+end
+function M.build(rig)
+	local set = {balls = {}, bones = {}}
+	local inPart = {}
+	for _, j in C.joints do
+		local pa, ch = rig.all[j[2]], rig.parts[j[3]]
+		local pc = point(rig, j[3], j[4])
+		if ch and pc then
+			local b = adorn(rig, "SphereHandleAdornment", ch, CFrame.new(pc), j[1] == "ROOT" and PURPLE or YELLOW, 3)
+			b.Radius = j[1] == "ROOT" and 0.075 or 0.055
+			set.balls[j[1]] = {ball = b, on = j[3], root = j[1] == "ROOT"}
+			inPart[j[3]] = inPart[j[3]] or {}
+			inPart[j[3]].top = pc
+		end
+		local pp = point(rig, j[2], j[4])
+		if pa and pp and rig.parts[j[2]] then
+			inPart[j[2]] = inPart[j[2]] or {}
+			table.insert(inPart[j[2]], pp)
+		end
+	end
+	for name, l in inPart do
+		if l.top then
+			for _, p in ipairs(l) do local s = line(rig, rig.parts[name], l.top, p, WHITE) if s then table.insert(set.bones, {bone = s, on = name}) end end
+			local tip = name == "Head" and Vector3.new(0, 0.55, 0) or name:find("Foot") and Vector3.new(l.top.X, -0.1, -0.5) or name:find("Hand") and Vector3.new(name:find("Left") and -0.2 or 0.2, -0.42, 0)
+			if tip then table.insert(set.bones, {bone = line(rig, rig.parts[name], l.top, tip, WHITE), on = name}) end
+		end
+	end
+	local root = rig.all.HumanoidRootPart
+	if root then
+		local c = adorn(rig, "ConeHandleAdornment", root, CFrame.new(0, 0, -0.9), PURPLE, 2) c.Height, c.Radius = 0.35, 0.09
+		local up = adorn(rig, "CylinderHandleAdornment", root, CFrame.Angles(math.pi / 2, 0, 0), PURPLE, 2) up.Height, up.Radius = 2, 0.012
+		local f = adorn(rig, "CylinderHandleAdornment", root, CFrame.new(0, 0, -0.45), PURPLE, 2) f.Height, f.Radius = 0.9, 0.012
+		set.root = {c, up, f}
+	end
+	return set
+end
+function M.update(rig, set, balls, bones)
+	for id, b in set.balls do
+		b.ball.Visible = (balls and rig:visible(b.on)) == true
+		if balls and not b.root then
+			local m = M.measure(rig, id)
+			b.ball.Color3 = (m and m.gap > C.jointTolerance) and RED or YELLOW
+		end
+	end
+	for _, b in set.bones do b.bone.Visible = (bones and rig:visible(b.on)) == true end
+	for _, r in set.root or {} do r.Visible = (balls and rig.showRoot ~= false) == true end
+end
+function M.measure(rig, id)
+	for _, j in C.joints do
+		if j[1] == id then
+			local pa, ch = rig.all[j[2]], rig.all[j[3]]
+			local a, b = at(pa, j[4]), at(ch, j[4])
+			if not (a and b) then return end
+			local wa, wb = pa.CFrame * a, ch.CFrame * b
+			local turn = pa.CFrame.Rotation:Inverse() * ch.CFrame.Rotation
+			local axis, ang = turn:ToAxisAngle()
+			local twist = math.deg(2 * math.atan2(axis.Y * math.sin(ang / 2), math.cos(ang / 2)))
+			twist = (twist + 180) % 360 - 180
+			return {id = id, turn = math.deg(ang), bend = math.deg(math.acos(math.clamp(turn.UpVector.Y, -1, 1))), twist = twist, parent = wa, child = wb, gap = (wa - wb).Magnitude, from = j[2], to = j[3]}
+		end
+	end
+end
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX8"><Properties><string name="Name">MeshPoints</string><ProtectedString name="Source"><![CDATA[-- Outer points of the Robloxian 2.0 parts in hundredths of a stud, from the character exported out of this place.
+-- Left side and middle; the right side is the mirror image. Heel, toe, hip and hand are within 0.015 studs of the mesh.
+return [[
+LowerTorso -83,-25,-13 -83,-25,18 -77,-2,16 -76,-25,35 -76,-2,-14 -70,-25,-34 -70,10,-14 -70,10,14 -69,0,31 -66,-5,-32 -62,11,28 -60,9,-31 -58,19,-1 -57,16,23 -56,15,-26 -38,-25,-44 -38,-25,50 -37,8,-44 -37,12,43 -35,16,-36 -34,18,35 -33,22,-19 -32,22,18 -32,24,-1 0,-25,-50 0,8,-49 0,16,-40 0,25,-1 32,24,-1 34,18,35 35,16,-36 37,8,-44 37,12,43 38,-25,-44 38,-25,50 54,19,-14 54,20,11 56,15,-26 57,16,23 60,9,-31 62,11,28 62,18,-6 62,18,5 66,-5,-32 69,0,31 70,-25,-34 70,10,-14 70,10,14 76,-25,35 76,-2,-14 77,-2,16 83,-25,-13 83,-25,18
+UpperTorso -100,14,-11 -100,26,-26 -100,26,38 -100,75,-26 -100,75,38 -100,84,-11 -100,84,22 -70,-77,-11 -62,-80,26 -61,-80,-26 -60,-85,0 -53,26,-50 -53,47,56 -50,81,-44 -50,81,52 -39,92,-26 -39,92,38 -37,-88,-21 -37,-82,39 -37,-75,-43 -37,-72,44 0,-92,0 0,-84,-42 0,-82,39 0,-76,-48 0,26,-56 0,81,-49 37,-82,39 37,-75,-43 37,-72,44 39,92,-26 39,92,38 50,81,-44 50,81,52 53,26,-50 53,47,56 61,-80,-26 62,-80,26 70,-80,-6 100,14,-11 100,26,-26 100,26,38 100,75,-26 100,75,38 100,84,-11 100,84,22
+Head -60,23,-6 -59,-36,-6 -51,-51,-5 -50,23,34 -49,51,15 -48,-42,32 -47,51,-20 -46,36,-36 -45,-42,-35 -35,-58,24 -33,42,47 -30,42,-49 -30,60,-3 -28,-58,-31 -26,-60,-3 -20,-48,-50 -16,-42,55 -12,58,40 -8,58,-40 0,-58,42 0,-30,-60 0,-24,60 0,42,58 6,-58,-41 10,33,-59 16,-42,55 19,-44,-52 26,51,-44 26,60,18 29,-51,42 30,51,42 34,36,48 35,-30,49 38,-58,-16 45,-42,-35 46,36,-36 49,-51,14 49,36,33 51,51,-5 57,-42,-6 58,-30,17 60,2,-6
+UpperArm -33,-42,-12 -33,-42,18 -25,24,-19 -25,24,14 -22,-51,4 -20,-48,-17 -20,-48,26 -18,5,-34 -12,40,-19 -12,40,14 -11,-42,-29 -11,-42,40 -8,-53,4 -4,-14,-39 -4,32,-39 -4,32,34 -3,13,-41 4,-49,-21 6,-42,-30 6,-42,41 14,-7,-39 15,-48,26 15,41,-39 15,41,34 18,-42,-24 18,-42,32 22,-47,-9 26,-42,18 29,-2,-34 29,-2,29 29,27,-37 29,44,-34 29,44,29 29,53,-19 29,53,14 33,-17,-19 33,-17,14
+LowerArm -41,-35,-21 -41,-35,21 -27,-37,-35 -27,-37,35 -18,31,-9 -18,31,20 -13,-39,-43 -13,-39,43 -13,39,-4 -12,39,15 -11,20,35 -7,31,-21 -4,40,-12 -4,40,26 -4,44,6 4,31,-27 4,31,42 8,46,6 9,-42,-43 9,-42,43 20,31,-27 21,31,43 21,41,-15 21,41,30 26,-44,-35 26,-44,35 31,40,-13 31,40,26 31,44,6 33,31,-22 33,31,34 36,-46,-21 36,-46,21 38,39,-4 38,39,15 41,31,-10 41,31,20
+Hand -38,-12,-30 -37,-17,27 -33,12,-28 -32,-33,-28 -32,12,28 -30,-37,25 -22,-7,-37 -19,-9,35 -18,-33,-34 -18,10,-37 -16,-46,-28 -16,-34,28 -14,-47,-7 -14,14,37 -14,47,2 -12,-46,22 -10,-46,-29 -9,46,-15 -9,46,20 -7,-46,21 -4,-42,19 -3,44,-27 -1,43,29 6,41,-28 6,41,32 9,19,37 10,8,37 10,13,-36 11,47,3 16,38,29 19,20,-34 21,23,32 22,-3,-35 24,14,32 24,35,24 29,27,25 31,0,-32 32,19,22 32,34,-10 37,5,-26 37,25,-12 38,24,0
+UpperLeg -33,46,-20 -33,46,24 -32,-52,-18 -32,-52,14 -26,-61,-2 -21,-42,-37 -20,-52,-35 -19,46,-35 -19,46,37 -19,66,-19 -19,66,22 -18,-58,-30 -18,-52,30 -17,-58,25 -16,-62,-16 -16,-62,12 -7,-52,-38 -7,-42,-41 -7,46,-39 -7,46,41 -7,66,-23 -6,-52,32 -5,-66,-2 5,-63,-18 6,-58,-32 6,-58,28 6,-52,-38 6,46,-39 6,46,41 6,66,-23 7,-42,-41 16,-64,-2 18,-58,-30 18,-58,25 19,-52,30 20,-52,-35 20,45,37 20,46,-35 20,66,-19 20,66,22 22,-42,-37 26,-61,-2 32,-52,-18 32,-52,14 33,46,-20 33,46,24
+LowerLeg -36,-27,-24 -36,-27,20 -33,-37,14 -33,-36,-17 -32,30,-21 -32,30,11 -31,-41,-1 -25,40,-11 -25,40,1 -21,-32,-38 -21,-27,-40 -21,-27,38 -20,-37,29 -20,-36,-31 -20,30,-38 -18,30,27 -17,40,-25 -16,40,15 -7,-32,-42 -7,-32,42 -7,-27,-44 -7,-27,44 -7,30,-41 -6,-45,-1 -6,35,25 -5,45,-5 5,45,-5 6,-37,35 6,-36,-37 6,30,-41 6,30,29 6,35,-36 7,-32,-42 7,-32,42 7,-27,-44 7,-27,44 17,40,15 18,40,-25 19,30,27 20,-37,29 20,30,-38 21,-36,-31 21,-32,35 21,-27,38 22,-32,-38 22,-27,-40 23,42,-5 25,40,1 31,-41,-1 32,30,-21 32,30,11 33,-37,14 33,-36,-17 35,-32,-21 36,-27,-24 36,-27,20
+Foot -40,-22,-16 -40,-22,36 -36,-22,-42 -36,22,-14 -36,22,29 -34,-4,-42 -23,-22,-56 -23,-22,53 -22,5,-56 -21,22,-31 -21,22,48 -8,-22,-60 -8,-22,60 -8,8,-60 -7,10,57 -7,22,-35 -7,22,54 7,-22,-60 7,-22,60 7,8,-60 7,10,57 7,22,54 21,22,48 22,22,-31 23,5,-56 24,-22,-56 24,-22,53 34,-4,-42 36,-22,-42 36,22,-14 36,22,29 40,-22,-16 40,-22,36
+]]
+]]></ProtectedString></Properties></Item></Item><Item class="LocalScript" referent="RBX10"><Properties><string name="Name">AnimationDebugClient</string><ProtectedString name="Source"><![CDATA[-- Animation debug panel. Studio only, everything is off when a session starts.
+-- Reads the character after the game has finished posing it and draws on top. Changes nothing in the movement scripts.
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then return end
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local dev = game:GetService("ReplicatedStorage"):WaitForChild("Development"):WaitForChild("AnimationDebug")
+local C = require(dev:WaitForChild("DebugConfig"))
+local Rig = require(dev:WaitForChild("DebugRig"))
+local plr = Players.LocalPlayer
+
+local on = {} -- colors, labels, directions, joints, contacts, skeleton, fp, info
+local LAYERS = {"colors", "labels", "directions", "joints", "contacts", "skeleton"}
+local body, arms -- debug rigs: the real character, the first person arm copies
+local hiddenAcc = false
+local picked = 1
+
+-- panel ---------------------------------------------------------------------
+local gui = Instance.new("ScreenGui")
+gui.Name, gui.ResetOnSpawn, gui.DisplayOrder = "DSAnimationDebug", false, 50
+local INK, LINE, TEXT, ON = Color3.fromRGB(16, 20, 28), Color3.fromRGB(58, 68, 84), Color3.fromRGB(226, 232, 240), Color3.fromRGB(255, 140, 36)
+local function button(parent, text, size, pos)
+	local b = Instance.new("TextButton")
+	b.Size, b.Position, b.Text, b.Font, b.TextSize = size, pos, text, Enum.Font.GothamMedium, 13
+	b.BackgroundColor3, b.TextColor3, b.BorderSizePixel, b.TextXAlignment, b.BackgroundTransparency = INK, TEXT, 0, Enum.TextXAlignment.Left, 0.1
+	local p = Instance.new("UIPadding") p.PaddingLeft, p.PaddingRight, p.Parent = UDim.new(0, 8), UDim.new(0, 8), b
+	b.Parent = parent
+	return b
+end
+local head = button(gui, "ANIM DEBUG  [" .. C.keys.panel .. "]", UDim2.fromOffset(150, 24), UDim2.fromOffset(10, 70))
+head.Font = Enum.Font.GothamBold
+local panel = Instance.new("Frame")
+panel.Position, panel.Size, panel.BackgroundColor3, panel.BackgroundTransparency, panel.BorderSizePixel, panel.Visible = UDim2.fromOffset(10, 98), UDim2.fromOffset(292, 254), INK, 0.1, 0, false
+local st = Instance.new("UIStroke") st.Color, st.Parent = LINE, panel
+panel.Parent = gui
+local title = Instance.new("TextLabel")
+title.Size, title.Position, title.BackgroundTransparency, title.Font, title.TextSize, title.TextColor3, title.TextXAlignment = UDim2.new(1, -16, 0, 26), UDim2.fromOffset(8, 0), 1, Enum.Font.GothamBold, 13, TEXT, Enum.TextXAlignment.Left
+title.Text, title.Parent = "DYING SEOULS: ANIMATION DEBUG", panel
+local rows = {}
+local free = Instance.new("TextButton") -- lets the mouse go while the panel is open in first person
+free.Size, free.BackgroundTransparency, free.Text, free.Modal, free.Parent = UDim2.fromOffset(1, 1), 1, "", true, panel
+local info = Instance.new("TextLabel")
+info.Position, info.Size, info.BackgroundColor3, info.BackgroundTransparency, info.BorderSizePixel, info.Visible = UDim2.fromOffset(10, 358), UDim2.fromOffset(292, 122), INK, 0.1, 0, false
+info.Font, info.TextSize, info.TextColor3, info.TextXAlignment, info.TextYAlignment, info.Parent = Enum.Font.RobotoMono, 12, TEXT, Enum.TextXAlignment.Left, Enum.TextYAlignment.Top, gui
+do local p = Instance.new("UIPadding") p.PaddingLeft, p.PaddingTop, p.Parent = UDim.new(0, 8), UDim.new(0, 6), info end
+local source = Instance.new("TextLabel")
+source.AnchorPoint, source.Position, source.Size, source.BackgroundColor3, source.BackgroundTransparency, source.Visible = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -56), UDim2.fromOffset(620, 22), INK, 0.1, false
+source.Font, source.TextSize, source.TextColor3, source.RichText, source.Parent = Enum.Font.GothamBold, 13, TEXT, true, gui
+
+local function show()
+	for id, r in rows do
+		if r.state then
+			r.state.Text = on[id] and "ON" or "OFF"
+			r.state.TextColor3 = on[id] and ON or Color3.fromRGB(130, 140, 155)
+		end
+	end
+	info.Visible = on.info == true
+	source.Visible = on.fp == true
+end
+
+-- layers --------------------------------------------------------------------
+local function any() for _, l in LAYERS do if on[l] then return true end end return false end
+local function accessories(hide)
+	local ch = plr.Character
+	if not ch then return end
+	local fp = plr.CameraMode == Enum.CameraMode.LockFirstPerson
+	for _, a in ch:GetChildren() do
+		local h = a:IsA("Accessory") and a:FindFirstChild("Handle")
+		-- in first person the camera script already hides these, so leave them alone
+		if h and not fp then h.LocalTransparencyModifier = hide and 1 or 0 end
+	end
+	hiddenAcc = hide
+end
+local function sync(rig)
+	for _, l in LAYERS do
+		-- the first person copies hang in front of the camera, so floor distance means nothing for them
+		local want = on[l] == true and not (l == "contacts" and rig.prefix == "FP")
+		if (rig.on[l] == true) ~= want then rig:set(l, want) end
+	end
+end
+local function clear()
+	if body then body:destroy() body = nil end
+	if arms then arms:destroy() arms = nil end
+	if hiddenAcc then accessories(false) end
+end
+local function set(id, v)
+	on[id] = v or nil
+	if not any() then clear() end
+	show()
+end
+local function restore()
+	table.clear(on)
+	clear()
+	show()
+end
+
+for i, r in {{"colors", "Character Colors"}, {"labels", "Body Labels"}, {"directions", "Direction Markings"}, {"joints", "Joint Markers"}, {"contacts", "Contact Markers"}, {"skeleton", "Skeleton"}, {"fp", "First-Person Debug"}, {"info", "Joint Info"}, {"restore", "Normal Appearance"}} do
+	local id = r[1]
+	local key = C.keys[id]
+	local b = button(panel, r[2] .. (key and "  [" .. key .. "]" or ""), UDim2.new(1, -16, 0, 22), UDim2.fromOffset(8, 28 + (i - 1) * 24.5))
+	local s = Instance.new("TextLabel")
+	s.AnchorPoint, s.Position, s.Size, s.BackgroundTransparency, s.Font, s.TextSize, s.TextXAlignment, s.Text, s.TextColor3 = Vector2.new(1, 0), UDim2.fromScale(1, 0), UDim2.new(0, 70, 1, 0), 1, Enum.Font.GothamBold, 13, Enum.TextXAlignment.Right, "RESTORE", TEXT
+	s.Parent = b
+	rows[id] = id == "restore" and {} or {state = s}
+	b.Activated:Connect(function() if id == "restore" then restore() else set(id, not on[id]) end end)
+end
+for _, d in {-1, 1} do
+	local b = button(info, d < 0 and "<" or ">", UDim2.fromOffset(24, 20), UDim2.new(1, d < 0 and -62 or -34, 0, -2))
+	b.Activated:Connect(function() picked = (picked - 1 + d) % #C.joints + 1 end)
+end
+head.Activated:Connect(function() panel.Visible = not panel.Visible end)
+UIS.InputBegan:Connect(function(k, busy)
+	if busy or k.UserInputType ~= Enum.UserInputType.Keyboard then return end
+	for id, key in C.keys do
+		if k.KeyCode.Name == key then
+			if id == "panel" then panel.Visible = not panel.Visible elseif id == "restore" then restore() else set(id, not on[id]) end
+		end
+	end
+end)
+gui.Parent = plr:WaitForChild("PlayerGui")
+show()
+-- tests can switch layers by setting the player attribute DSDebug, like "colors,labels,fp" ("" turns all off)
+plr:GetAttributeChangedSignal("DSDebug"):Connect(function()
+	restore()
+	for id in (plr:GetAttribute("DSDebug") or ""):gmatch("%a+") do set(id, true) end
+end)
+
+-- which system draws each arm right now
+local function seen(p, cam)
+	if not p or p.LocalTransparencyModifier > 0.5 then return false end
+	local v, inside = cam:WorldToViewportPoint(p.Position)
+	return inside and v.Z > 0
+end
+local function sources(ch, cam)
+	local copy = cam:FindFirstChild("FirstPersonArms")
+	local out = {}
+	for _, s in {"Left", "Right"} do
+		local f, r = false, false
+		for _, n in {"UpperArm", "LowerArm", "Hand"} do
+			f = f or (copy ~= nil and seen(copy:FindFirstChild(s .. n), cam))
+			r = r or seen(ch:FindFirstChild(s .. n), cam)
+		end
+		local t = f and r and '<font color="#FF4040">BOTH, double arm</font>' or f and "first person copy" or r and "real body" or "none"
+		table.insert(out, s:upper() .. " ARM: " .. t)
+	end
+	local feet = 0
+	for _, n in {"LeftFoot", "RightFoot"} do if seen(ch:FindFirstChild(n), cam) then feet += 1 end end
+	table.insert(out, "BOOTS IN VIEW: " .. feet .. " (real body)")
+	return table.concat(out, "    ")
+end
+
+RunService:BindToRenderStep("DSAnimationDebug", Enum.RenderPriority.Last.Value + 110, function(dt)
+	local ch, cam = plr.Character, workspace.CurrentCamera
+	if not ch or not ch:FindFirstChild("RightFoot") then return end
+	if on.fp then source.Text = sources(ch, cam) end
+	if on.info then
+		local m = Rig.modules.JointVisualizer.measure({all = ch}, C.joints[picked][1])
+		if m then
+			info.Text = string.format("%s   (%d of %d)\n%s > %s\nbend %.1f   twist %.1f   total %.1f deg\nparent end %.2f, %.2f, %.2f\nchild end  %.2f, %.2f, %.2f\ngap %.3f studs\nfrom rest, about the child's Y axis", m.id, picked, #C.joints, m.from, m.to, m.bend, m.twist, m.turn,
+				m.parent.X, m.parent.Y, m.parent.Z, m.child.X, m.child.Y, m.child.Z, m.gap)
+		end
+	end
+	if not any() then return end
+	if body and (body.model ~= ch or body.parts.RightFoot ~= ch:FindFirstChild("RightFoot")) then body:destroy() body = nil end
+	body = body or Rig.new(ch, {prefix = "TP", parent = cam})
+	sync(body)
+	body.showSource = on.fp == true
+	local fp = plr.CameraMode == Enum.CameraMode.LockFirstPerson
+	body.showRoot = not fp
+	if on.colors and not fp then accessories(true) elseif hiddenAcc and not on.colors then accessories(false) end
+	body:update(dt)
+	local copy = cam:FindFirstChild("FirstPersonArms")
+	if arms and arms.model ~= copy then arms:destroy() arms = nil end
+	if copy and copy:FindFirstChild("LeftHand") then
+		arms = arms or Rig.new(copy, {prefix = "FP", parent = cam, body = ch})
+		sync(arms)
+		arms.showSource = on.fp == true
+		arms:update(dt)
+	end
+end)
+]]></ProtectedString></Properties></Item></roblox>
