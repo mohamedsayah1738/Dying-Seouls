@@ -7,9 +7,9 @@ LV-02 hip 1.70 z 2.25 | LeftLeg:(62, 0.0) LeftArm:(43, 0.0) RightLeg:(101, 0.0) 
 LV-03 hip 1.88 z 1.72 | LeftLeg:(58, 0.0) LeftArm:(67, 0.0) RightLeg:(84, 0.0) RightArm:(44, 0.0)
    LeftUpperArm wall +0.16, LeftLowerArm wall +0.14, LeftHand wall +0.16, LeftFoot floor +0.005 patch z 1.86..1.92, RightFoot floor +0.066 patch z 1.06..1.08
    self [(-0.21, 'UpperTorso', 'RightUpperLeg'), (-0.1, 'UpperTorso', 'LeftUpperLeg')]  wrists L 56/43 R 5/0
-LV-04 hip 2.22 z 1.34 | LeftLeg:(28, 0.0) LeftArm:(107, 0.0) RightLeg:(121, 0.0) RightArm:(55, 0.0)
-   UpperTorso wall +0.21, LeftUpperArm wall +0.36, LeftLowerArm wall -0.03, LeftHand wall -0.00, RightLowerArm wall +0.39, RightHand wall +0.16, LeftFoot floor +0.005 patch z 1.97..1.98, RightUpperLeg wall +0.32, RightLowerLeg wall +0.29, RightFoot wall +0.39
-   self [(-0.29, 'UpperTorso', 'RightUpperLeg')]  wrists L 42/58 R 5/-0
+LV-04 hip 2.28 z 1.34 | LeftLeg:(19, 0.0) LeftArm:(102, 0.0) RightLeg:(121, 0.0) RightArm:(55, 0.0)
+   UpperTorso wall +0.25, LeftLowerArm wall +0.03, LeftHand wall -0.00, RightHand wall +0.34, LeftFoot floor +0.005 patch z 1.91..1.92, RightUpperLeg wall +0.34, RightLowerLeg wall +0.31
+   self [(-0.32, 'UpperTorso', 'RightUpperLeg')]  wrists L 41/65 R 5/-0
 LV-05A hip 3.58 z 0.55 | LeftLeg:(45, 0.0) LeftArm:(55, 0.0) RightLeg:(40, 0.0) RightArm:(67, 0.0)
    LowerTorso wall +0.38, LeftLowerArm wall +0.05, LeftHand wall -0.00, LeftUpperLeg wall +0.15, RightLowerLeg wall +0.34, RightFoot wall +0.14
    self [(-0.32, 'UpperTorso', 'RightUpperLeg'), (-0.09, 'UpperTorso', 'LeftUpperLeg')]  wrists L 44/-23 R 5/-0

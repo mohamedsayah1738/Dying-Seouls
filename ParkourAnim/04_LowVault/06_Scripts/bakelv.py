@@ -24,7 +24,9 @@ rest={n:(np.eye(3),np.array(Ci@restW[n].translation)) for n in JO}; key(0,rest,(
 VV={k:v[0] for k,v in LB().items()}
 BN="LowerTorso UpperTorso Head LeftUpperArm LeftLowerArm LeftHand LeftUpperLeg LeftLowerLeg LeftFoot RightUpperArm RightLowerArm RightHand RightUpperLeg RightLowerLeg RightFoot".split()
 VV["PROOF"]={n:(RR.from_rotvec(x[3:]).as_matrix(),x[:3]) for n,x in zip(BN,[np.array(q.split(),float) for q in open("/home/claude/lv/proof.txt").read().strip().split("|")])}
-KS=ORDER_+["PROOF"]
+from var import mirror
+for k in ORDER_: VV[k+"R"]=mirror(VV[k])
+KS=ORDER_+["PROOF"]+[k+"R" for k in ORDER_]
 for i,k in enumerate(KS):
   p=VV[k]["LowerTorso"][1]; key((i+1)*10,VV[k],(p[0],p[1]+.9,p[2])); s.timeline_markers.new(k,frame=(i+1)*10)
 for l in act.layers:
@@ -32,7 +34,7 @@ for l in act.layers:
     for bag in st.channelbags:
       for f in bag.fcurves:
         for kp in f.keyframe_points: kp.interpolation='CONSTANT'
-s.frame_start=0; s.frame_end=109
+s.frame_start=0; s.frame_end=199
 def mat(n,c,e=0):
   m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value=(*c,1); b.inputs["Roughness"].default_value=.9
   if e: b.inputs["Emission Color"].default_value=(*c,1); b.inputs["Emission Strength"].default_value=1
@@ -47,7 +49,7 @@ g=mat("PalmTarget",(.05,.8,.15),1); cube("PalmContact",(HX,-HZ,3.004),(.67,.58,.
 a=mat("Travel",(.6,.2,1),1); cube("TravelArrow",(3,0,.02),(.08,6,.02),a)
 s.frame_set(40); bpy.context.view_layer.update()
 import os; os.makedirs(os.path.dirname(OUT),exist_ok=True)
-t=bpy.data.texts.new("READ_ME_LowVault01"); t.write("Low Vault 01, nine still poses for review. LV-01 to LV-07B are at frames 10 to 90, PROOF is at frame 100. Nothing is animated.\nPROOF: left hand reach and right knee lift, to show left and right are correct. It is not part of the vault.\nThe barrier is 3 studs high and 1.4 deep. The lane runs along +Y. The green patch is where the palm goes.\nLV-01 and LV-07B are frames of the walk that is in the game, copied from a Studio log. The others are posed by hand.\n")
+t=bpy.data.texts.new("READ_ME_LowVault01"); t.write("Low Vault 01, nine still poses for review. LV-01 to LV-07B are at frames 10 to 90, PROOF is at frame 100. The same poses mirrored for the right foot are at frames 110 to 190. Nothing is animated.\nPROOF: left hand reach and right knee lift, to show left and right are correct. It is not part of the vault.\nThe barrier is 3 studs high and 1.4 deep. The lane runs along +Y. The green patch is where the palm goes.\nLV-01 and LV-07B are frames of the walk that is in the game, copied from a Studio log. The others are posed by hand.\n")
 # read the poses back out of Blender: this is what goes to Studio
 err=0
 for i,k in enumerate(KS):
@@ -62,6 +64,6 @@ for i,k in enumerate(KS):
   s.frame_set((i+1)*10); bpy.context.view_layer.update(); z=0 if k=="PROOF" else VV[k]["LowerTorso"][1][2]*.65-.25; y=2.8 if k=="PROOF" else 3.1
   for o in col.objects: o.hide_render=k=="PROOF"
   for nm,off in(("front",(-6.5,2.4,-10.5)),("rear",(6.5,2.9,11)),("side",(15,.7,0))):
-    if k=="PROOF" and nm=="side": continue
+    if k=="PROOF" and nm=="side" or k.endswith("R"): continue
     if k=="PROOF": off=(-1.5,1.4,-11) if nm=="front" else (1.5,1.4,11)
     camera(C.to_3x3()@Vector((off[0],y+off[1],z+off[2])),C.to_3x3()@Vector((0,y,z)),fov=33 if nm=="side" else 34); shot("/home/claude/lv/blr/%s_%s.png"%(k,nm),520,450,12)

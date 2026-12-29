@@ -8,7 +8,7 @@ tags: [dying-seouls, parkour, animation, tracker]
 > Rules: [[Parkour Animation — Master Execution Directive]] · Prompts: [[Dying Seouls — Claude movement prompts]] · Skill: [[Dying Seouls Animation Skill]] · Checks: [[Dying Seouls Movement Checks]] · [[Parkour Animation Development Standard]] · Labeled avatar: [[Character Animation — Rig Labeling and Debug Standard]]
 
 > [!note] Now · 2026-12-29
-> **01 Walking and low-speed vault** waits for Mohamed's pose decision. Nine still poses, five questions: [[Low Vault 01 — Reference, Poses and Testing]]. Not animated.
+> **01 Walking and low-speed vault** waits for Mohamed's pose decision. Nine still poses, version 2, he has not seen them yet. He said yes to everything else: [[Low Vault 01 — Reference, Poses and Testing]]. Not animated.
 > **Speed Vault 02** also still waits. ChatGPT reviews it first. Mohamed, 2026-12-29: "we're not going to confirm this yet because I need to have ChatGPT review the work". Not approved, not rejected.
 
 Statuses: Not started · Researching · Static poses in progress · Awaiting pose approval · Animating · Testing · Awaiting animation approval · Correction required · Approved candidate · Deferred · Blocked · Ready for integration review
@@ -29,7 +29,7 @@ Statuses: Not started · Researching · Static poses in progress · Awaiting pos
 
 | Movement | Stage | Candidate | Status | Visual approval | Remaining defects | Next action |
 |---|---|---|---|---|---|---|
-| **01 Walking and low-speed vault** | Stage 1 done, nine still poses | **lowvault01** | **Awaiting pose approval** | None yet | Forearm 0.03 in the edge in LV-04. The code gives no time for a push-off. [[Low Vault 01 — Reference, Poses and Testing]] | **Mohamed decides on the poses and the five questions** |
+| **01 Walking and low-speed vault** | Stage 1 done, nine still poses, version 2 | **lowvault01** | **Awaiting pose approval** | None yet | The code gives no time for a push-off, change allowed for stage 2. [[Low Vault 01 — Reference, Poses and Testing]] | **Mohamed looks at the poses and decides** |
 | 02 Safety vault | — | — | Not started | — | — | Should cover late presses, little floor behind and close walls |
 | 03 Higher and two-handed vault | — | — | Not started | — | — | Should cover 4 studs high |
 | 04 Ledge grabbing and catching | — | — | Not started | — | — | — |
@@ -85,3 +85,4 @@ For a new candidate write down: ID, date, stage, test copy path, Blender source,
 
 - 2026-12-29 — Tracker made. Speed Vault 02 delivered for review. (Claude)
 - 2026-12-29 — Mohamed leaves Speed Vault 02 open for ChatGPT's review and says to go on. Low Vault 01 stage 1 delivered, nine still poses, nothing animated. (Claude)
+- 2026-12-29 — Mohamed says yes to technique, posing by hand, own pace and the mirrored version. Poses not approved, he can't see them yet. Version 2: LV-04 fixed, right foot in front and three other barriers added. (Claude)

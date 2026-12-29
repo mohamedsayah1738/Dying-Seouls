@@ -23,9 +23,9 @@ L["LV-02"]=dict(hip=1.70,x=-.02,z=2.25,hips=dict(lean=8,yaw=-7,roll=2),chest=dic
 L["LV-03"]=dict(hip=1.88,x=.03,z=1.72,hips=dict(lean=8,yaw=-10,roll=5),chest=dict(lean=24,yaw=-22,roll=9),head=dict(lean=17,yaw=-2,roll=3),
  ll=dict(foot=(-.36,2.40),pitch=26,yaw=4,pole=(-.08,0,-1)),rl=dict(d1=(.16,-.50,-.85),d2=(.05,-.90,.42),flex=-12),
  la=dict(plant=.16,yaw=8,rock=(0,0,16),pole=(-1,.3,.2)),ra=dict(d1=(.36,-.90,.28),d2=(.20,-.86,-.46),flex=5))
-L["LV-04"]=dict(hip=2.22,x=.08,z=1.34,hips=dict(lean=6,yaw=-10,roll=8),chest=dict(lean=27,yaw=-20,roll=12),head=dict(lean=21,yaw=-2,roll=5),
- ll=dict(foot=(-.33,2.16),pitch=58,yaw=5,pole=(-.08,0,-1)),rl=dict(d1=(.24,.12,-.96),d2=(.12,-.88,.46),flex=0),
- la=dict(plant=.0,yaw=8,pole=(-1,1.2,.2)),ra=dict(d1=(.48,-.82,.36),d2=(.36,-.74,-.56),flex=5))
+L["LV-04"]=dict(hip=2.28,x=.08,z=1.34,hips=dict(lean=6,yaw=-12,roll=8),chest=dict(lean=22,yaw=-24,roll=12),head=dict(lean=18,yaw=-2,roll=5),
+ ll=dict(foot=(-.33,2.10),pitch=58,yaw=5,pole=(-.08,0,-1)),rl=dict(d1=(.24,.12,-.96),d2=(.12,-.88,.46),flex=0),
+ la=dict(plant=.0,yaw=8,pole=(-1,1.7,0)),ra=dict(d1=(.48,-.82,.36),d2=(.36,-.74,-.56),flex=5))
 L["LV-05A"]=dict(hip=3.58,x=.16,z=.55,hips=dict(lean=4,yaw=-8,roll=15),chest=dict(lean=35,yaw=-14,roll=18),head=dict(lean=24,yaw=-2,roll=7),
  ll=dict(d1=(.10,-.90,.22),d2=(.12,-.52,.85),flex=-32),rl=dict(d1=(.34,.34,-.88),d2=(.22,-.34,-.91),flex=8),
  la=dict(plant=.0,yaw=8,pole=(-.9,.25,.5)),ra=dict(d1=(.72,-.62,.22),d2=(.52,-.30,-.80),flex=5))
