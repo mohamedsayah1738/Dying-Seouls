@@ -1,0 +1,59 @@
+--- V2/MovementAnimations
++++ V3/MovementAnimations
+@@ -4,6 +4,7 @@
+ local remote=parkour:WaitForChild("MotionState")
+ local Jump03=require(parkour:WaitForChild("Jump03"))
+ local Slide03=require(parkour:WaitForChild("Slide03"))
++local Slide03V3=require(parkour:WaitForChild("Slide03V3"))
+ local localPlayer=game:GetService("Players").LocalPlayer
+ local jumpVelocity=math.sqrt(2*config.Gravity*config.JumpHeight)
+ return function(humanoid)
+@@ -15,7 +16,7 @@
+  local jump={kind=nil}
+  controller.jump=jump
+  local track=Jump03.new(character,humanoid,humanoid.RootPart or character:WaitForChild("HumanoidRootPart"),Jump03.links(character))
+- local out,outClock=nil,0
++ local out,outClock,outRate=nil,0,1
+  local root=character:WaitForChild("HumanoidRootPart")
+  local impactHard,impactRolled=nil,nil
+  local sprintInput=false
+@@ -122,7 +123,7 @@
+    leapTime,contactTime=nil,nil
+   else hardTime=nil end
+  end
+- function controller:update(dt,mode,ground,crouch,sprint,input,speed,vertical,direction,catch,vault,slideTime,pull,drop)
++ function controller:update(dt,mode,ground,crouch,sprint,input,speed,vertical,direction,catch,vault,slideTime,pull,drop,slideRate)
+   vaultExit=math.max(0,vaultExit-dt)
+   if mode=="Move" and (vault or pull) then vaultExit=.14 end
+   -- Count as airborne from the first jump frame. The floor sensor keeps reporting ground for a few
+@@ -143,7 +144,7 @@
+   elseif mode=="Move" and catch then
+    name,rate,fade="Ledge Catch",1.375/catch,.055
+   elseif mode=="Slide" then
+-   name,t,rate,fade="Slide",.9*(slideTime or 0)/config.SlideTime,parkour:GetAttribute("OldSlide") and 0 or 1,.06
++   name,t,rate,fade="Slide",.9*(slideTime or 0)/config.SlideTime,parkour:GetAttribute("OldSlide") and 0 or slideRate or 1,.06
+   elseif air then
+    landing=0
+    name,t,rate,fade="Jump and Land",.375*(1-math.clamp(vertical/jumpVelocity,-1,1)),0,.055
+@@ -202,7 +203,7 @@
+    else hardTime=nil end
+   end
+   if name=="Run" and last~="Run" and not t then
+-   if last=="Slide" then t=parkour:GetAttribute("OldSlide") and 14/30 or Slide03.runStart
++   if last=="Slide" then t=parkour:GetAttribute("OldSlide") and 14/30 or parkour:GetAttribute("SlideVersion")=="V2" and Slide03.runStart or Slide03V3.runStart
+    elseif last=="Vault" then t=13/30
+    elseif last=="Ledge Hold" then t=8/30
+    elseif last=="Jump and Land" then t=14/30 end
+@@ -224,10 +225,11 @@
+   local firstPerson=localPlayer.CameraMode==Enum.CameraMode.LockFirstPerson
+   if firstPerson then player:set(name,t,rate,fade) else player:set(showName,showTime,showRate,showFade) end
+   if out~=showName or showTime then outClock=showTime or 0 end
+-  if out~=showName or playing~=jump.kind or (showName and os.clock()>=sendTime) then
++  if out~=showName or playing~=jump.kind or (showName=="Slide" and showRate~=outRate) or (showName and os.clock()>=sendTime) then
+    remote:FireServer(showName or "",outClock,showRate,showName=="Vault" and character:GetAttribute("VaultContact") or nil)
+    sendTime=os.clock()+((showRate==0 or leapTime or code) and .06 or .4)
+   end
++  outRate=showRate -- others are told at once when the slide pose waits under something low, or goes on
+   outClock=(outClock+dt*showRate)%120
+   out=showName
+   elapsed=(elapsed+dt*rate)%120

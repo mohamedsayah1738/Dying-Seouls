@@ -25,3 +25,6 @@ Reviewed sampled full-body and transition frames of the 1× recording. The far v
 
 
 Follow-up — [Reverse view](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/FlowReview/Reverse.mp4). Sampled the vault at 20 fps from the hand side. The hand reaches the top and releases as the hips pass. Exact mesh penetration and foot clearance remain unverified.
+
+## Next vault study
+[[Vaulting — Reference and pose brief]] covers Last Sunrise and DL1 evidence, technique selection and the six-pose review for Claude. Planning only.

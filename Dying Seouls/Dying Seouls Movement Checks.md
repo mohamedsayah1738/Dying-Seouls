@@ -42,11 +42,25 @@ tags: [dying-seouls, animation, qa]
   - Restart the sprint on the step that matches the end pose. For Slide03 that is clip frame 26.43 of 30.
   - Test a wall close to the supporting hand. A hand 2 studs out goes through it.
   - Studio pictures come out white when its window is minimized.
+- Learned from Slide03 V3 (28 Dec, test copy, not approved yet):
+  - Turning off only the root box and adding a short box in its place lets the body under a beam while walls, posts and floors stay solid. Changing the collision group made the body lose the floor.
+  - Don't resize the root box. The Roblox camera reads its size.
+  - Check where a slide ends, not only where it passes. Going from lying back to crouching lifts the head unless the chest folds first and the chin goes down.
+  - A crouch that is lowered must not start its blend from an already lowered pose, or it goes down twice.
+  - A planted foot can slide sideways while its forward position is still. Measure the toe point in both directions.
+  - For outside cameras use third person. In first person the body turns to face the camera and the test is wrong.
+  - Tell other players when a pose waits, or their copy of the character stands up inside the ceiling.
 
 ## Vault, climb and mantle
 
 - Classify the move from observed supporting hands, foot use and obstacle dimensions. Distinguish speed, safety and two-hand vaults. Check approach stride → final planted foot → reach → loaded palm → hip clearance → release → landing step → return to running. For a safety vault verify the supporting foot. For two hands verify each contact separately. Preserve incoming momentum and real duration.
 - Separate a knee-high step, vault, direct climb and pull from hang in logs. For a mantle check grip, chest reaching the lip, center of mass passing over it, supported knee or foot, hand release and a stable stand. Test shallow and deep tops, low headroom, oblique approaches and blocked exits. Look for teleportation, floating palms and legs kicking above the torso.
+- Learned from [[Speed Vault 01 — Reference, Poses and Testing]]:
+  - Lower the body first, then place the hand. If the body is lowered afterwards, the hand sinks into the obstacle by the same amount.
+  - Check that the hips stop rising once the hand is off. If they still go up, nothing is lifting him.
+  - Check that the takeoff foot still pushes when the move starts. The root box can already be going up.
+  - Test on a solid barrier, and measure the real shoe and hand shape, not the joint.
+  - Stamina can run out after a few vaults in a row. Check that the state really says vault before measuring.
 
 ## Catch, hang, shuffle, release
 

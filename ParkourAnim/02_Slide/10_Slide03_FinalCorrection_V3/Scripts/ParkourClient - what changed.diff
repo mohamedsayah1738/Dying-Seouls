@@ -1,0 +1,176 @@
+--- V2/ParkourClient
++++ V3/ParkourClient
+@@ -16,6 +16,11 @@
+ -- first person sprint camera and arms (V5)
+ local fpv5 = require(ReplicatedStorage.Parkour:WaitForChild("FirstPersonV5")).new(character, humanoid, root)
+ local v5Weight = 0
++-- slide V3: room under low solid things. SlideVersion "V2" on ReplicatedStorage.Parkour turns all of it off
++local clearance = require(ReplicatedStorage.Parkour:WaitForChild("SlideClearance"))(character, humanoid, root)
++local function slideV3()
++	return not ReplicatedStorage.Parkour:GetAttribute("OldSlide") and ReplicatedStorage.Parkour:GetAttribute("SlideVersion") ~= "V2"
++end
+ local jumpFP = require(ReplicatedStorage.Parkour:WaitForChild("JumpFP")).new(character, humanoid, root, fpv5, movementAnimations.jump)
+ 
+ humanoid.UseJumpPower = false
+@@ -719,6 +724,9 @@
+ 
+ -- slide -------------------------------------------------------------------
+ local slide = nil
++local slideTail = nil -- V3: the get up still playing after the slide movement is over (only after waiting under something low)
++local slideSeen = nil
++local lowTilt = 0 -- V3: slide view tilt left over when the slide ends under something low
+ 
+ local function startSlide()
+ 	local dir = flat(root.AssemblyLinearVelocity)
+@@ -729,10 +737,20 @@
+ 	lastSlide = now()
+ 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+ 	humanoid.AutoRotate = false
+-	slide = { dir = dir, t = 0 }
++	slide = { dir = dir, t = 0, v3 = slideV3(), p = 0 }
++	slideTail = nil
++	if slide.v3 then
++		clearance:begin()
++	end
+ end
+ 
+ local function stopSlide()
++	if slide and slide.v3 then
++		clearance:finish(slide.dir)
++		if not clearance.low and slide.p < 0.88 and slide.t >= Config.SlideTime then
++			slideTail = { p = slide.p }
++		end
++	end
+ 	slide = nil
+ 	mode = "Normal"
+ 	-- drop any jump pressed during the slide so it doesn't fire the moment the slide ends
+@@ -821,6 +839,11 @@
+ 
+ UserInputService.JumpRequest:Connect(function()
+ 	if humanoid.Health <= 0 then
++		return
++	end
++	if clearance.low then
++		-- no room to jump under a low ceiling
++		humanoid.Jump = false
+ 		return
+ 	end
+ 	jumpPressedInSlide = mode == "Slide"
+@@ -972,6 +995,9 @@
+ 	if humanoid.Health <= 0 then
+ 		return
+ 	end
++
++	-- V3: a slide that ended under a low ceiling keeps the player crouched until there is room
++	local crouchHeld = clearance:check(crouchHeld) or crouchHeld
+ 
+ 	-- stamina
+ 	local sprinting = mode == "Normal" and not crouchHeld and sprintHeld and grounded() and stamina > 0
+@@ -1127,6 +1153,9 @@
+ 		end
+ 	elseif mode == "Slide" and slide then
+ 		slide.t += dt
++		if slide.v3 then
++			slide.p = clearance:pose(dt, 0.9 * slide.t / Config.SlideTime, slide.dir, humanoid.WalkSpeed)
++		end
+ 		local a = math.clamp(slide.t / Config.SlideTime, 0, 1)
+ 		local s = Config.SlideSpeed + (Config.SlideEndSpeed - Config.SlideSpeed) * a
+ 		local v = root.AssemblyLinearVelocity
+@@ -1135,6 +1164,7 @@
+ 		if a >= 1 or not grounded() then
+ 			stopSlide()
+ 			speed = math.min(s, Config.SlideEndSpeed)
++			crouchHeld = crouchHeld or clearance.low
+ 			sprinting = sprintHeld and not crouchHeld and fwd > 0.5 and stamina > 0 and grounded()
+ 		end
+ 	end
+@@ -1143,7 +1173,15 @@
+ 	local horizontalSpeed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+ 	local stepAir = stepProgress ~= nil and stepProgress < 0.92
+ 	local hopV = math.sqrt(2 * Config.Gravity * Config.JumpHeight)
+-	movementAnimations:update(dt, (mode == "Move" and stepping) and "Normal" or mode, (grounded() or stepping) and not stepAir, crouchHeld, sprinting or stepping or (skid ~= nil and skid.sprint), (skid or stepping) and 1 or md.Magnitude, stepping and math.max(speed, Config.Walk) or horizontalSpeed, stepAir and hopV * (1 - 2 * stepProgress) or velocity.Y, ledgeDirection, hangApproach, vaultProgress, slide and slide.t, pullProgress, peakY and peakY-root.Position.Y)
++	-- V3: finish the get up after waiting under something low
++	if slideTail then
++		slideTail.p += dt * 1.25
++		if slideTail.p >= 0.9 or mode ~= "Normal" or not grounded() or crouchHeld or humanoid:GetState() == Enum.HumanoidStateType.Jumping then
++			slideTail = nil
++		end
++	end
++	local slidePose = slide and (slide.v3 and slide.p * Config.SlideTime / 0.9 or slide.t) or slideTail and slideTail.p * Config.SlideTime / 0.9
++	movementAnimations:update(dt, slideTail and "Slide" or (mode == "Move" and stepping) and "Normal" or mode, (grounded() or stepping) and not stepAir, crouchHeld, sprinting or stepping or (skid ~= nil and skid.sprint), (skid or stepping) and 1 or md.Magnitude, stepping and math.max(speed, Config.Walk) or horizontalSpeed, stepAir and hopV * (1 - 2 * stepProgress) or velocity.Y, ledgeDirection, hangApproach, vaultProgress, slidePose, pullProgress, peakY and peakY-root.Position.Y, slide and slide.v3 and clearance:rate() or slideTail and 1.25 or nil)
+ end)
+ 
+ -- camera ------------------------------------------------------------------
+@@ -1207,6 +1245,9 @@
+ 			local a = math.clamp(slide.t / Config.SlideTime, 0, 1)
+ 			slideEyeY = slideEyeY or (eyeRel and eyeRel.Y or rel.Y)
+ 			local down = smooth01(a / 0.14) * (1 - smooth01((a - 0.8) / 0.2))
++			if slide.v3 and clearance.ceiling then
++				down = 1 -- something low overhead: the eyes stay down with the body instead of going up into it
++			end
+ 			-- stay out over the legs the whole slide; coming back over the body while it still
+ 			-- lies back put the camera inside the chest and arm at the end
+ 			rel = Vector3.new(0, slideEyeY + (SLIDE_EYE_Y - slideEyeY) * down, SLIDE_EYE_Z)
+@@ -1269,8 +1310,24 @@
+ 	if mode == "Slide" and slide and player.CameraMode == Enum.CameraMode.LockFirstPerson then
+ 		local a = math.clamp(slide.t / Config.SlideTime, 0, 1)
+ 		local down = smooth01(a / 0.14) * (1 - smooth01((a - 0.8) / 0.2))
++		if slide.v3 then
++			local free = down
++			lowTilt = clearance.ceiling and 1 or math.max(0, lowTilt - dt * 4)
++			if a > 0.5 then
++				down = math.max(down, lowTilt * smooth01(a / 0.14))
++			end
++			if down == free and not clearance.ceiling then
++				lowTilt = down
++			end
++		end
+ 		local tilt = CFrame.Angles(-SLIDE_PITCH * down, 0, -SLIDE_ROLL * down)
+ 		turn = turn and turn * tilt or tilt
++	elseif lowTilt > 0 then
++		lowTilt = math.max(0, lowTilt - dt * 4)
++		if player.CameraMode == Enum.CameraMode.LockFirstPerson then
++			local tilt = CFrame.Angles(-SLIDE_PITCH * smooth01(lowTilt), 0, -SLIDE_ROLL * smooth01(lowTilt))
++			turn = turn and turn * tilt or tilt
++		end
+ 	end
+ 	-- wall climb: look up at the edge as you jump to it, then level out as you pull over
+ 	if player.CameraMode == Enum.CameraMode.LockFirstPerson and climbUp ~= 0 then
+@@ -1319,7 +1376,37 @@
+ 	end
+ end)
+ 
++-- V3, own view only: from 0.6 s the chest comes up through the slide camera, which stays at its fixed spot.
++-- The chest and upper arms are hidden for that moment, like the head always is, so the legs stay in view.
++-- Same while crouched under a low ceiling after a slide.
++RunService:BindToRenderStep("SlideOwnView", Enum.RenderPriority.Camera.Value + 5, function()
++	if player.CameraMode ~= Enum.CameraMode.LockFirstPerson or not slideV3() then
++		return
++	end
++	local p = slide and slide.v3 and slide.p or slideTail and slideTail.p
++	if (p and p >= 0.6) or clearance.low then
++		slideSeen = now()
++	end
++	if slideSeen and now() - slideSeen < 0.15 then
++		-- looking well to the side or down at the body: the whole arms go, or the forearms would float on their own
++		local look = camera.CFrame.LookVector
++		local way = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
++		way = way.Magnitude > 1 and way.Unit or root.CFrame.LookVector
++		local flatLook = look * Vector3.new(1, 0, 1)
++		local away = look.Y < -0.5 or flatLook.Magnitude > 0.01 and flatLook.Unit:Dot(way) < 0.92
++		for _, n in away and { "UpperTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand" } or { "UpperTorso", "LeftUpperArm", "RightUpperArm" } do
++			local part = character:FindFirstChild(n)
++			if part then
++				part.LocalTransparencyModifier = 1
++			end
++		end
++	end
++end)
++
+ humanoid.Died:Connect(function()
++	clearance:reset()
++	slide, slideTail = nil, nil
++	RunService:UnbindFromRenderStep("SlideOwnView")
+ 	movementAnimations:stop()
+ 	moveToken += 1
+ 	RunService:UnbindFromRenderStep("ParkourCamera")

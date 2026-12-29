@@ -3,6 +3,8 @@
 
 **Status:** Mohamed approved the corrected poses for animation on 28 Dec. The animated candidate (Slide03) is finished in the test copy and waits for his visual approval. The main game and the original Movement Lab are not changed.
 
+**Newer:** Final V3 is at the bottom of this note, under Slide03 Final V3. It also waits for approval.
+
 Files: Documents\DyingSeouls\ParkourAnim\02_Slide\ (animated candidate in 09_Slide03_Animated_Candidate, pose review PDF in 02_PoseReview)
 
 ## Animated candidate (28 Dec 2026)
@@ -313,3 +315,79 @@ Nothing to undo in the game or the original lab. To go back to the first version
 ## Independent Slide03 Movement Lab review · 28 Dec 2026
 Tested both views in Play at Station 04. Recording saved in Documents\ChatGPT\DyingSeouls\Slide03_Independent_Lab_Review.mp4. Reviewed timestamped frames from normal-speed recordings, without continuous playback. Provisional 7/10 overall. First person 6.5, legs disappear early compared with Last Sunrise. Third person 8, good right hip and hand support, quick recovery. No owner approval recorded.
 Station 04 gate is non-colliding. Temporary solid beam runs at matching approach speed blocked at 3.3 studs and cleared at 4.05. Root top near 3.97 during slide. Investigate clearance separately. Play stopped, no place edits saved.
+
+## Slide03 Final V3, correction pass · 28 Dec 2026
+
+Only in the test copy in ParkourAnim/02_Slide/10_Slide03_FinalCorrection_V3. Not approved, not published, not in the main game or the original Movement Lab. V2 is unchanged in 05_TestPlace and in the Baseline folder.
+
+~~~text
+Date / editor / movement / stage / candidate / place
+  28 Dec 2026 / Claude / Slide / correction pass / Slide03 Final V3
+  10_Slide03_FinalCorrection_V3\DyingSeouls_MovementLab_Slide03_FinalCorrection_V3.rbxl
+Baseline / approval / rollback
+  Baseline: Slide03 V2. No approval yet. Rollback: P, SlideVersion V2, or the Baseline folder
+Reference
+  Last Sunrise 11-56-58 at 4.68 s and 56.39 s, 17-30-13 at 43.03 s (from behind). No retiming.
+Changed
+  New: SlideClearance, Slide03V3, Slide03V3Data, SolidBeams_TESTONLY.
+  Edited: ParkourClient (slide parts), PosePlayer, MovementAnimations, SlideCompareKey_TESTONLY
+Technical result
+  8.3 of 10, target 9 not reached
+First visible problem
+  0.93 to 1.08 s in first person: nothing on screen
+Owner decision
+  Pending
+Next step
+  Independent review by Mohamed and ChatGPT
+~~~
+
+Press P to switch V2 and V3. Press O for the solid test beams.
+
+### Causes, found before the fixes
+
+- Solid beams: the invisible root box kept its top at 3.97 studs. Head, chest and hips already went low enough.
+- Legs leaving early in first person: the feet were planted early and the body had been pushed back to hide the shirt, so the camera passed the legs at about 0.63 s.
+- Quick recovery: V2 rose from 0.57 to 0.77 s, before a foot had the weight.
+
+### What changed
+
+- During the slide the root box stops colliding and a 2.9 stud high box takes its place. Beams, posts, walls and floors stay solid. The root box comes back only when it fits and there is room to stand, and after dying.
+- Under a low ceiling the pose waits at its lowest point. If the slide ends there, the crouch goes down until the head fits, and jumping is blocked.
+- The body stays low until 0.63 s. Right foot plants at 0.66, hips rise from 0.73, the hand lets go at about 0.70, left foot plants at 0.735.
+- The planted right foot stays on one spot, up to 0.18 studs wider than the approved pose. The other key poses keep their shape.
+- Needs a decision: the slide camera stays down under a low ceiling. The chest and upper arms are hidden in the own view from 0.6 s, and the hands too when looking aside.
+
+### Measured
+
+| | V2 | V3 |
+|---|---|---|
+| Slide time | 0.88 to 0.90 s | 0.88 to 0.90 s |
+| Distance | 14.3 to 14.6 | 14.3 to 14.7 |
+| Solid beam, 3.3 studs | stopped | passes |
+| Lowest beam passed | not under 3.3 | 2.9. Stopped at 2.5 |
+| Last leg view, first person | about 0.62 s | about 0.77 s |
+| Right hand above the floor | up to 0.038 | up to 0.017 |
+| Right foot slip while planted | 0.16 to 0.18 | 0.05 to 0.08 (target 0.03) |
+| Left foot slip while planted | 0.03 to 0.05 | 0.01 to 0.05 |
+
+### Open
+
+- Score by Claude: 8.3 of 10, target 9. Checked from frames, not in motion.
+- First person is empty from about 0.93 to 1.08 s, until the protected sprint arms come back.
+- Hair goes 0.15 to 0.6 into beams lower than 3.6. It is not solid.
+- Feet slide 0.4 to 0.8 while turning during the get up. V2 did too.
+- Not tested: a real second player, more than 60 frames a second, a person playing.
+
+![[Slide03 V3 - frame sheet.jpg]]
+
+![[Slide03 V3 - First person comparison.mp4]]
+
+![[Slide03 V3 - Solid obstacles.mp4]]
+
+### Rollback
+
+Set SlideVersion to V2 on ReplicatedStorage.Parkour, or open the file in the Baseline folder.
+
+## Codex independent review · Slide03_FinalCorrection_V3 · 28 Dec 2026
+Isolated V3 Lab, P switch, scripted W + Shift then C after 1470 ms. Same 3.3 solid beam, V2 stopped 0.4 studs before entry and V3 crossed. On the 22-stud tunnel V3 camera remained low (~2.0–2.2 studs during crouch) and root collision was back at depth 24.2. Stopped Play without saving place changes.
+Reviewed timestamped samples from Video 1, Video 2 and the look-around run. No continuous visual pass. Keep low camera and local torso/upper-arm masking. Review full arm hide threshold (dot < 0.92, about 23 degrees off travel or look.Y below -0.5) for pops on ordinary turns. Reported 0.4–0.8 stud turn slip, hair clipping and remote view still open. Prefer V3 for Lab. Owner approval pending.

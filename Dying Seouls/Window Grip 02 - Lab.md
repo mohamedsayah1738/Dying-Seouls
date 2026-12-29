@@ -1,0 +1,4 @@
+# Window Grip 02
+Isolated Studio review only. No production approval. The owner approved moving forward from Hands01 with the R15 2.0 reach. WindowStudy/WindowGrip02.rbxlx is a separate copy. Open Seochon_Window_Lab.rbxlx for rollback.
+E opens or closes, V changes view. Left hand outside, right inside. The avatar aligns to the pull and takes a side step over the four-stud travel. The hand follows the pull using a fixed grip offset and procedural arm IK. Fingers are rigid. Pulled the curtain clear of the inside handle.
+Single-client simulated E cycles at bay 02 from both sides. Peak hand-center offset error under 0.001 stud while moving. This measures tracking only. Confirmed vault through the opened sash. Separate staged cameras and matching inputs in WindowGrip02.mp4, street then interior, plus ContactSlow.mp4 at one third speed. Sampled frames only. Human feel, multiplayer, full parkour controller and V5 first person remain unverified. No published change.

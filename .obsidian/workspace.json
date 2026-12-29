@@ -74,7 +74,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -170,7 +171,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "87cb776518036b14",
+  "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
     "Dying Seouls/References/Images/Hands and arms/Hand style options.png",
     "Dying Seouls/References/Images/Hands and arms/Last Sunrise hand close.png",

@@ -1,0 +1,155 @@
+--- V2/PosePlayer
++++ V3/PosePlayer
+@@ -5,6 +5,7 @@
+ local makeSprint=require(script.Parent:WaitForChild("Sprint09"))
+ local Jump03=require(script.Parent:WaitForChild("Jump03"))
+ local Slide03=require(script.Parent:WaitForChild("Slide03"))
++local Slide03V3=require(script.Parent:WaitForChild("Slide03V3"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -58,20 +59,33 @@
+  -- Slide 03: slideFrom is what was playing when the slide began, slideOut counts the hand over after it
+  local slider,slideFrom,slideOut
+  local slideTilt,slideYaw,slideDir=0,0,nil
++ local sliders={}
++ local slideMod,slideEnd=Slide03,nil
++ -- lowExit: the slide ended under something low, so the crouch after it ducks further (V3)
++ local lowExit,duck,lowTop=false,0,nil
++ local unduck -- the crouch before it was lowered, so a change of clip does not lower it twice
+  function player:set(name,t,s,duration)
+   if active~=name then
+    if name=="Slide" then
+     slideOut,slideTilt,slideYaw,slideDir=nil,0,0,nil
+     slideFrom=not script.Parent:GetAttribute("OldSlide") and {name=active,clock=clock,rate=rate,age=0,pose=table.clone(last)} or nil
++    slideMod=script.Parent:GetAttribute("SlideVersion")=="V2" and Slide03 or Slide03V3
++    slider,slideEnd=sliders[slideMod],nil
+    elseif name=="Jump and Land" or name=="Vault" or string.find(name or "","Ledge") then slideFrom,slideOut=nil,nil
+    elseif slideFrom then
+-    slideOut=slider and clock>.85 and 0 or nil
++    slideOut=slider and (clock>.85 or slideMod==Slide03V3 and clock>.3) and 0 or nil
++    slideEnd=clock
+     slideFrom=nil
+-   end
++    lowExit=slideMod==Slide03V3 and string.find(name or "","Crouch")~=nil
++    lowTop,unduck=nil,nil
++    if lowExit then duration=.01 end -- the slide's own hand over does the blending
++   end
++   local up=lowExit and duck>.05 and not string.find(name or "","Crouch")
++   if not string.find(name or "","Crouch") then lowExit,duck=false,0 end
+    active=name
+-   from=table.clone(last)
++   from=table.clone(lowExit and unduck or last)
+    blend=0
+-   fade=duration or .09
++   fade=up and .28 or duration or .09 -- coming up from the low crouch takes a moment
+    clock=0
+    if slideOut==0 then blend=1 end
+   end
+@@ -448,9 +462,74 @@
+   end
+  end
+  -- the whole slide comes from Slide03, so nothing else poses the body while it plays
++ -- Own view only, V3. The body gets up closer to the slide camera, which would show the back end of the left forearm:
++ -- the elbow goes back a little for that moment. After the slide the arm goes down out of the picture before the sprint arms come in.
++ local SLIDE_ARM_DOWN={LeftUpperArm=CFrame.Angles(-.75,0,-.1),LeftLowerArm=CFrame.Angles(.35,0,0),LeftHand=CFrame.identity}
++ local function ownView()
++  local me=game:GetService("Players").LocalPlayer
++  return me and me.Character==character and me.CameraMode==Enum.CameraMode.LockFirstPerson
++ end
++ -- After a slide that ended under a low ceiling: the crouch goes down until the head fits.
++ -- The hips drop, the chest folds forward and the feet stay where they are.
++ local DUCK_DROP,DUCK_BEND,DUCK_TILT,DUCK_HEAD=.33,.95,.22,.66
++ local DUCK_ARMS={LeftUpperArm=CFrame.Angles(-.25,0,-.13),LeftLowerArm=CFrame.Angles(1.9,0,0),RightUpperArm=CFrame.Angles(-.35,0,.13),RightLowerArm=CFrame.Angles(1.95,0,0)}
++ local function duckTurn(n,k)
++  if n=="LowerTorso" then return CFrame.new(0,-DUCK_DROP*k,0)*CFrame.Angles(-DUCK_TILT*k,0,0)
++  elseif n=="UpperTorso" then return CFrame.Angles((DUCK_TILT-DUCK_BEND)*k,0,0) end
++  return CFrame.Angles(DUCK_HEAD*k,0,0)
++ end
++ local function headTop(k)
++  local w=root.CFrame
++  for _,n in {"LowerTorso","UpperTorso","Head"} do
++   local l=links[n]
++   if not l or not last[n] then return end
++   w=w*l[1]*duckTurn(n,k)*last[n]*l[2]
++  end
++  local s=links.Head[3].Size*.5
++  return w.Y+math.abs(w.RightVector.Y)*s.X+math.abs(w.UpVector.Y)*s.Y+math.abs(w.LookVector.Y)*s.Z,w.Position
++ end
++ local function duckPose(dt)
++  local top,head=headTop(0)
++  if not top then return end
++  local feet=root.Position.Y-humanoid.HipHeight-root.Size.Y*.5
++  ikParams.FilterDescendantsInstances={character}
++  local low
++  local look=(root.CFrame.LookVector*Vector3.new(1,0,1)).Unit
++  -- right after the slide the head is still behind where the crouch has it
++  for _,z in slideOut and {-2.3,-1.6,-1,-.5,0,.6,1.2} or {-.7,0,.6,1.2} do
++   local p=Vector3.new(head.X,feet+1,head.Z)+look*z
++   local hit=workspace:Raycast(p,Vector3.yAxis*3.7,ikParams)
++   if hit then low=math.min(low or math.huge,hit.Position.Y) end
++  end
++  if low then lowTop=low-feet end
++  local want=0
++  if low and top>low-.15 then
++   local a,b=0,1
++   for _=1,7 do local m=(a+b)*.5 if headTop(m)>low-.15 then a=m else b=m end end
++   want=b
++  end
++  unduck=table.clone(last)
++  duck=want>duck and want or duck+(want-duck)*math.min(1,dt*6)
++  if duck<.01 then return end
++  local before={}
++  for _,side in {"Left","Right"} do
++   local b=chain({"LowerTorso",side.."UpperLeg",side.."LowerLeg",side.."Foot"})
++   if not b then return end
++   before[side]=b[side.."Foot"].Rotation*last[side.."Foot"].Rotation+b[side.."Foot"].Position
++  end
++  for _,n in {"LowerTorso","UpperTorso","Head"} do last[n]=duckTurn(n,duck)*last[n] end
++  for n,cf in DUCK_ARMS do last[n]=last[n]:Lerp(cf,duck) end
++  for side,ankle in before do
++   local b=chain({"LowerTorso",side.."UpperLeg",side.."LowerLeg",side.."Foot"})
++   legIK(side,ankle.Position-b[side.."Foot"].Position)
++   -- the foot keeps the angle it had before the duck
++   b=chain({"LowerTorso",side.."UpperLeg",side.."LowerLeg",side.."Foot"})
++   last[side.."Foot"]=b[side.."Foot"].Rotation:Inverse()*ankle.Rotation
++  end
++ end
+  local SLIDE_ARM_LOW={LeftUpperArm=CFrame.Angles(.1,0,-.12),LeftLowerArm=CFrame.Angles(.45,0,0),LeftHand=CFrame.identity}
+  local function slidePose(dt)
+-  slider=slider or Slide03.new(character,humanoid,root,links)
++  if not slider then slider=slideMod.new(character,humanoid,root,links) sliders[slideMod]=slider end
+   footAnchor=nil
+   clock+=dt*rate
+   slideFrom.age+=dt
+@@ -492,7 +571,11 @@
+   -- legs go back out gradually once the wall is gone
+   if slideFrom.wall then wall=math.min(wall or 9,slideFrom.wall+8*dt) end
+   slideFrom.wall=wall and wall<4 and wall or nil
++  local elbow=slideMod==Slide03V3 and clock>.55 and ownView() and smooth((clock-.55)/.13)*(1-smooth((clock-.78)/.1)) or 0
+   for n,cf in slider:enter(clock,before,moved.Magnitude,slideFrom.wall,slideTilt,slideYaw) do
++   if elbow>0 then
++    if n=="LeftUpperArm" then cf*=CFrame.Angles(-.65*elbow,0,0) elseif n=="LeftLowerArm" then cf*=CFrame.Angles(.5*elbow,0,0) end
++   end
+    last[n]=cf
+    local j=joints[n]
+    if j and j.Parent then j.Transform=cf end
+@@ -564,7 +647,17 @@
+    end
+   end
+   footIK(dt)
+-  if slideOut then
++  if lowExit then duckPose(dt) end
++  if slideOut and slideMod==Slide03V3 then
++   slideOut+=dt
++   local time=active=="Run" and slideMod.LEAVE or lowTop and .45 or .24
++   if lowTop and slideOut<time then for n,cf in slider:under(slideOut/time,last,slideTilt,slideYaw,slideEnd,lowTop) do last[n]=cf end
++   elseif slideOut<time then for n,cf in slider:leave(slideOut,time,last,slideTilt,slideYaw,slideEnd) do last[n]=cf end end
++   if active=="Run" and slideOut<.45 and ownView() then
++    local w=.45*smooth((slideOut-.03)/.07)*smooth((.45-slideOut)/.1)
++    for n,cf in SLIDE_ARM_DOWN do last[n]=last[n]:Lerp(cf,w) end
++   elseif slideOut>=time then slideOut=nil end
++  elseif slideOut then
+    slideOut+=dt
+    local time=active=="Run" and Slide03.LEAVE or .24
+    if slideOut<time then for n,cf in slider:leave(slideOut,time,last,slideTilt,slideYaw) do last[n]=cf end end
