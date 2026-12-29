@@ -11,6 +11,8 @@ tags: [dying-seouls, parkour, vaulting, research]
 
 > [!note] 2026-12-28 · stage 1 done
 > Reference, diagnosis of the current vault and six still poses: [[Speed Vault 01 — Reference, Poses and Testing]]. Paused and not accepted. ChatGPT reviews it next.
+> 2026-12-29: correction pass done and approved for animation development. [[Speed Vault 01 — Correction Pass]]
+> 2026-12-29: animated in the test copy, waiting for Mohamed's review. [[Speed Vault 01 — Animation]]
 
 ## What makes the first vault convincing
 

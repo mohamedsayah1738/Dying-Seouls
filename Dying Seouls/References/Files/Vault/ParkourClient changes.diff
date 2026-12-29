@@ -1,0 +1,178 @@
+--- before/ParkourClient
++++ after/ParkourClient
+@@ -22,6 +22,8 @@
+ 	return not ReplicatedStorage.Parkour:GetAttribute("OldSlide") and ReplicatedStorage.Parkour:GetAttribute("SlideVersion") ~= "V2"
+ end
+ local jumpFP = require(ReplicatedStorage.Parkour:WaitForChild("JumpFP")).new(character, humanoid, root, fpv5, movementAnimations.jump)
++-- Speed Vault 01: legs and hand in first person. "OldVault" on ReplicatedStorage.Parkour turns all of the new vault off
++local vaultFP = require(ReplicatedStorage.Parkour:WaitForChild("VaultFP")).new(character, humanoid, root, fpv5, movementAnimations.speedVault, movementAnimations.links)
+ 
+ humanoid.UseJumpPower = false
+ humanoid.JumpHeight = Config.JumpHeight
+@@ -412,13 +414,24 @@
+ 						pullProgress = 0.45 + math.min(t, pt[2])
+ 					end
+ 				end
+-				if pt[3] then
++				if pt[4] and t >= pt[2] then
++					-- the last bit of the vault path and the first bit of the run share this frame: together they
++					-- cover one frame of ground, not two (physics still moves the body by its speed after this)
++					held = faceCF(pt[1] + pt[5] * (t - pt[2] - dt), dir)
++					vaultProgress = 1
++				elseif pt[3] then
+ 					if stepping then
+ 						stepProgress = a
+ 					else
+ 						vaultProgress = a
+ 					end
+-					held = faceCF(from:Lerp(pt[1], a) + pt[3]*(4*a*(1-a)), dir)
++					local go = from:Lerp(pt[1], a)
++					if pt[4] then
++						-- speed vault: over the ground at its own pace, up and down as before
++						local f = from:Lerp(pt[1], pt[4](t))
++						go = Vector3.new(f.X, go.Y, f.Z)
++					end
++					held = faceCF(go + pt[3]*(4*a*(1-a)), dir)
+ 				else
+ 					a = a * a * (3 - 2 * a)
+ 					held = faceCF(from:Lerp(pt[1], a), dir)
+@@ -434,9 +447,131 @@
+ 	end)
+ end
+ 
++-- Speed Vault 01: a vault at sprint speed keeps its speed. Nothing here ever goes faster than the run that came in.
++local VAULT_KEEP = 0.955 -- share of the incoming speed the vault tries to hold
++local VAULT_FURTHER = 1.75 -- most it may land further away to do that, only where there is room
++local VAULT_SETTLE = 0.12 -- seconds in which the speed eases down to what the distance allows
++
++-- the same spot, further away: same floor, room to stand, nothing in between
++local function furtherLanding(ledge, land, want)
++	while want > 0.2 do
++		local p = land + ledge.dir * want
++		local g = cast(p + UP * 1.5, -UP * 3)
++		if g and g.Normal.Y > 0.6 and math.abs(g.Position.Y - land.Y) < 0.35 and hasRoom(g.Position, 5) and clearPath(ledge, g.Position) then
++			local free = true
++			for _, h in ipairs({ 0.7, 2.2, 3.8, 4.9 }) do
++				if cast(land + UP * h, ledge.dir * (want + 0.8)) then
++					free = false
++					break
++				end
++			end
++			if free then
++				return g.Position, want
++			end
++		end
++		want -= 0.25
++	end
++	return land, 0
++end
++
++-- what the speed vault motion needs to know. nil when the hand or the legs have no room: then the old vault plays
++local function speedVaultInfo(ledge, from, finish, dir)
++	local front = Vector3.new(ledge.wall.X, ledge.topY, ledge.wall.Z)
++	local right = dir:Cross(UP)
++	local depth = 0
++	for x = 0.05, Config.VaultDepthMax + 1, 0.05 do
++		local r = cast(front + dir * x + UP * 0.5, -UP)
++		if not r or math.abs(r.Position.Y - ledge.topY) > 0.2 then
++			break
++		end
++		depth = x
++	end
++	if depth < 0.2 then
++		return nil
++	end
++	local z0, z1 = (front - from):Dot(dir), (front - finish):Dot(dir)
++	if z0 < 0.9 or z1 > -depth - 0.8 then
++		return nil
++	end
++	-- the body can drift sideways on an angled run, so the hand goes where the body is while it leans on it
++	local f = math.clamp((z0 - 0.3) / (z0 - z1), 0, 1)
++	local side = (from - front):Dot(right) + (finish - from):Dot(right) * f
++	local back = math.min(0.66 + math.min(0.45 * math.max(0, depth - 1.4), 0.8), depth * 0.5 + 0.1)
++	local contact
++	for _, x in ipairs({ 1.36, 1.2, 1.05 }) do
++		local p = front + right * (side - x) + dir * back
++		local r = cast(p + UP * 0.6, -UP * 1.2)
++		if r and math.abs(r.Position.Y - ledge.topY) < 0.12 then
++			contact = r.Position
++			break
++		end
++	end
++	if not contact then
++		return nil
++	end
++	local floor = cast(from, -UP * (rootHeight() + 4))
++	local over = front + right * side + dir * depth * 0.5
++	for _, h in ipairs({ 0.6, 1.5 }) do
++		if cast(over + UP * h, right * 2.4) or cast(over + UP * (h + 1), -right * 1.7) then
++			return nil
++		end
++	end
++	return { front = front, dir = dir, top = ledge.topY, depth = depth, z0 = z0, finish = finish, floor0 = floor and floor.Position.Y or from.Y - rootHeight(), floor1 = finish.Y - rootHeight(), contact = contact, turn = root.CFrame.Rotation }
++end
++
++local function doSpeedVault(ledge, land, keep)
++	local rh = rootHeight()
++	local from = root.Position
++	local flatten = Vector3.new(1, 0, 1)
++	local function lengthTo(p)
++		return ((p - from) * flatten).Magnitude
++	end
++	local shortest, ease = 0.62, VAULT_SETTLE
++	local need = VAULT_KEEP * keep * (shortest - ease / 3) + keep * ease / 3
++	local miss = need - lengthTo(land)
++	if miss > 0 then
++		land = furtherLanding(ledge, land, math.min(miss, VAULT_FURTHER))
++	end
++	local finish = land + UP * rh
++	local info = speedVaultInfo(ledge, from, finish, ledge.dir)
++	if not info then
++		return false
++	end
++	local distance = lengthTo(land)
++	local duration = math.clamp(distance / keep, shortest, 0.9)
++	-- pace: comes in at the running speed, eases to the pace the distance allows, never speeds up again
++	local pace = math.min(keep, (distance - keep * ease / 3) / (duration - ease / 3))
++	local function progress(t)
++		t = math.min(t, duration)
++		return (pace * t + (keep - pace) * ease / 3 * (1 - (1 - math.min(t / ease, 1)) ^ 3)) / distance
++	end
++	local exit = ((finish - from) * flatten).Unit * pace
++	local height = ledge.top.Y + rh - 0.34 - (from.Y + finish.Y) * 0.5
++	info.speed, info.time = pace, duration
++	info.foot, info.down, info.plant = movementAnimations:takeoff((info.z0 - 1) / keep * 0.4)
++	-- pressed a little too early: the jump has already begun and both feet are off the ground
++	info.rise = math.max(0, from.Y - rh - info.floor0)
++	info.air = info.rise > 0.12
++	character:SetAttribute("VaultContact", info.contact)
++	character:SetAttribute("VaultStats", string.format("in %.1f pace %.1f start %.2f land %.2f depth %.2f high %.2f foot %s %s", keep, pace, info.z0, -(info.front - finish):Dot(ledge.dir), info.depth, info.top - info.floor0, info.foot, info.air and "in the air" or info.down and "down" or string.format("in %.3f", info.plant)))
++	movementAnimations:beginVault(info)
++	vaultProgress = 0
++	playPath({ { finish, duration, UP * height, progress, exit } }, ledge.dir, function()
++		vaultProgress = nil
++		dipVel = -5
++		endMove(exit)
++		speed = math.min(speed, pace)
++	end)
++	return true
++end
++
+ local function doVault(ledge, land)
+  local rh = rootHeight()
+  local keep = math.max(speed, Config.Walk)
++ if keep > Config.Walk + 2 and sprintHeld and grounded() and not ReplicatedStorage.Parkour:GetAttribute("OldVault") and doSpeedVault(ledge, land, keep) then
++  return
++ end
++ movementAnimations:beginVault(nil)
+  local from, finish = root.Position, land + UP * rh
+  local delta = finish-from
+  local distance = Vector3.new(delta.X,0,delta.Z).Magnitude
+@@ -1415,6 +1550,7 @@
+ 	undoRoll()
+ 	fpv5:destroy()
+ 	jumpFP:destroy()
++	vaultFP:destroy()
+ 	ContextActionService:UnbindAction("ParkourSprint")
+ 	ContextActionService:UnbindAction("ParkourCrouch")
+ end)

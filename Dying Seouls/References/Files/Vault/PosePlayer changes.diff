@@ -1,0 +1,86 @@
+--- before/PosePlayer
++++ after/PosePlayer
+@@ -6,6 +6,7 @@
+ local Jump03=require(script.Parent:WaitForChild("Jump03"))
+ local Slide03=require(script.Parent:WaitForChild("Slide03"))
+ local Slide03V3=require(script.Parent:WaitForChild("Slide03V3"))
++local SpeedVault=require(script.Parent:WaitForChild("SpeedVault01"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -63,8 +64,18 @@
+  local slideMod,slideEnd=Slide03,nil
+  -- lowExit: the slide ended under something low, so the crouch after it ducks further (V3)
+  local lowExit,duck,lowTop=false,0,nil
++ -- Speed Vault 01: times of 10 and up on the Vault channel. vaultOut: the way from the landing into the run
++ local vaulter,vaultInfo,vaultFrom,vaultOut
++ function player:vault(info) vaultInfo=info vaultFrom=nil vaultOut=nil end
+  local unduck -- the crouch before it was lowered, so a change of clip does not lower it twice
+  function player:set(name,t,s,duration)
++  if name=="Vault" and t and t>=10 then
++   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=t>=20 and "Right" or "Left"} vaultOut=nil end
++  elseif vaultFrom then
++   vaultOut=(name=="Run" or name=="Walk") and vaultFrom.begun and 0 or nil
++   vaultFrom=nil
++   if vaultOut then duration=.001 end
++  elseif active~=name then vaultOut=nil end
+   if active~=name then
+    if name=="Slide" then
+     slideOut,slideTilt,slideYaw,slideDir=nil,0,0,nil
+@@ -581,12 +592,43 @@
+    if j and j.Parent then j.Transform=cf end
+   end
+  end
++ -- where the body will be after this physics step. While a move holds it, its speed is zero and it is there already
++ local function here(dt) return root.CFrame+root.AssemblyLinearVelocity*dt end
++ local function vaultPose(dt)
++  if not vaulter then vaulter=SpeedVault.new(character,humanoid,root,links) end
++  footAnchor=nil
++  local f=vaultFrom
++  if not f.begun then
++   local info=vaultInfo or SpeedVault.watch(character,humanoid,root,f.foot)
++   if not info then return false end
++   f.begun=true
++   info.before=function(age)
++    if f.name=="Run" then
++     if not sprint then sprint=makeSprint(character,humanoid,root,links,read("Run")) end
++     if sprint then return sprint:sample(f.clock+age*f.rate,f.rate,1/60,0) end
++    end
++    return f.pose
++   end
++   vaulter:begin(info)
++  end
++  local t=vaulter:pose(here(dt),clock%10,nil,dt)
++  if sprint then sprint:off() end
++  blend=1
++  for n,cf in t do
++   last[n]=cf
++   local j=joints[n]
++   if j and j.Parent then j.Transform=cf end
++  end
++  clock+=dt*rate
++  return true
++ end
+  local conn=RunService.PreSimulation:Connect(function(dt)
+   if not character.Parent or humanoid.Health<=0 then return end
+   if not joints.LeftFoot or not joints.LowerTorso then refresh() end
+   if active=="Jump and Land" and clip and clock>=10 then jumpPose(dt) return end
+   if jumper and jumper.state.kind then jumper:reset() end
+   if active=="Slide" and slideFrom then slidePose(dt) return end
++  if active=="Vault" and vaultFrom and vaultPose(dt) then return end
+   blend=math.min(1,blend+dt/math.max(.001,fade))
+   local a,b,alpha
+   if clip then
+@@ -669,6 +711,12 @@
+    elseif slideOut>=time then slideOut=nil end
+   end
+   if active=="Vault" and not runningPose then plant(clock/.8) end
++  if vaultOut then
++   vaultOut+=dt
++   local t,_,done=vaulter:pose(here(dt),1,last,dt)
++   for n,cf in t do last[n]=cf end
++   if done or vaultOut>.3 then vaultOut=nil end
++  end
+   -- Big drop (fall phase of the roll/hard-land clip): legs come forward and bend to brace,
+   -- like DL1, so in first person you see your legs and feet below you on the way down.
+   if active=="Jump and Land" and clock and clock>=4 and clock<4.5 then

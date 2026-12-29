@@ -17,3 +17,8 @@ Studio preview revised across all three states. Preserved white door wear, added
 ## Side panel variant
 The owner meant the broad blue side faces. Added three diagonal claw gouges on the hinge side and flaked paint along both side panels. Kept the earlier detailing. Studio Bench.rbxlx and Seochon_Scratched.blend are local review copies. Reserve this distinctive pattern for selected cabinets.
 ![[Cabinet01SideWear.jpg]]
+
+## Knock to release · reference only
+[TheRealCheatCC · Dying Light Story Mission 01 — Awakening · 12:15](https://www.youtube.com/watch?v=Yin2-Q13Kv0&t=735s), 2015 first-person footage. Public visual reference only. Sampled player frames, muted 1x replay, no continuous visual assessment. Exact build, recording fps, mirroring and edit history unknown.
+At roughly 12:16.2 the left fist enters high on the left, travels down toward the knob area by 12:16.38 and rebounds out by 12:16.5. Door swings right on right hinges and interior is exposed by 12:16.8. Separate open hand reaches for gauze around 12:17.8. Contact surface obscured. No sustained handle pull.
+Proposed adaptation for our left hinges and right latch — right fist, short downward outside-edge knock by the latch, retract immediately out of the door arc. Leftward swing to the existing 118 degree stop. Preserve the teal finish, wear and hardware. Test door sweep, hand clearance and visible contact in both perspectives. No animation or game changes yet.

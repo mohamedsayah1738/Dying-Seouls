@@ -17,3 +17,6 @@ In Awakening, the player searches separate rooms for supplies. [Room guide](http
 Use two ivory slashes beside usable latches to identify the object class. Show a short contextual action in reach. Opening reveals physical items. Take what fits and leave the rest visible. Remove pickup prompts when empty. Keep the case open while depleted. Decide shared vs personal loot before specifying multiplayer state or restocking. Verify Korean text before final production.
 
 Further candidates for later review include pull-out kitchen drawers for batteries, shop till drawers for cash and service pouches on alley repair carts for fasteners. Keep drawer travel and standing space clear of doors. Confirm player readability from the entrance, while moving and in low light before extending the set.
+
+## Interaction direction going forward
+Owner wants Dying Light 1 as the feel reference for searchable interactions. Use an original physical action that fits each mechanism, visible contact before the object responds, brief follow-through, then a separate pickup. Cabinet gets a short fist knock, floor toolbox a boot strike, relief crate two deliberate latch releases and a lid lift. Preserve open and looted states. Check first and third person together. See [[Searchables - Cabinet 01 review]].

@@ -61,6 +61,21 @@ tags: [dying-seouls, animation, qa]
   - Check that the takeoff foot still pushes when the move starts. The root box can already be going up.
   - Test on a solid barrier, and measure the real shoe and hand shape, not the joint.
   - Stamina can run out after a few vaults in a row. Check that the state really says vault before measuring.
+- Learned from [[Speed Vault 01 — Correction Pass]]:
+  - Check the way between two poses, not only the poses. Two clean poses can still blend through the obstacle.
+  - Measure the whole shoe. Heel and toe alone miss the middle.
+  - Roblox reports speed 0 while a script moves the body. Work the speed out from how far he moved.
+  - Test early, normal and late presses. A fixed landing spot with a fixed time makes late presses slower.
+  - Look at the free arm in first person too. A good arm from outside can look like a hook from the player's eyes.
+  - In the test place K turns the sleeves on. Keep them off for pictures.
+- Learned from [[Speed Vault 01 — Animation]]:
+  - Run the motion on the distance to the obstacle, not on a clock. Then the hand and shoes still fit when he presses early or late.
+  - While the takeoff foot pushes, keep the pose at floor height even if the root box already rises. Otherwise the foot leaves without a push.
+  - Pick the takeoff foot from the running cycle. If no foot is down, use the one that comes down next.
+  - A press before he is in reach starts the normal jump first. Test that too.
+  - In first person check the frame right after a move ends, and test diagonals. An arm can flash for one frame or look cut off at the elbow.
+  - High barriers need the elbow over the edge before the hand comes down. Measure the forearm, not only the hand.
+  - When cutting recordings into comparisons, count frames. Jumping to a frame number is off by several frames in Studio recordings.
 
 ## Catch, hang, shuffle, release
 

@@ -4,6 +4,12 @@ tags: [dying-seouls, parkour, vaulting, animation]
 ---
 # Speed Vault 01 — Reference, Poses and Testing
 
+> [!note] 2026-12-29 · it is animated now
+> See [[Speed Vault 01 — Animation]]. Waiting for Mohamed's review.
+
+> [!note] 2026-12-29 · V05 and V06 were corrected
+> The new poses, the speed diagnosis and the first-person options are in [[Speed Vault 01 — Correction Pass]]. Everything below is the state of 2026-12-28 and stays as the record.
+
 > [!important] Paused, not accepted. Next: ChatGPT reviews it
 > Six still poses only. Nothing is animated. Nothing is in the main game. The original Movement Lab was not touched.
 
