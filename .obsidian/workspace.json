@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dying Seouls/Speed Vault 01 — Reference, Poses and Testing.md",
+                "file": "Dying Seouls/Map.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Speed Vault 01 — Reference, Poses and Testing"
+              "title": "Map"
             }
           }
         ]
@@ -177,6 +177,16 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "ParkourAnim/03_SpeedVault/05_TestPlace/DyingSeouls_MovementLab_SpeedVault02_Test.rbxl.lock",
+    "ParkourAnim/03_SpeedVault/05_TestPlace/DyingSeouls_MovementLab_SpeedVault02_Test.rbxl",
+    "Dying Seouls/Map Fill Plan.md",
+    "Dying Seouls/Map.md",
+    "Parkour/Mechanics.md",
+    "Dying Seouls/Menus and Settings.md",
+    "Dying Seouls/Mart-Patina-review.jpg",
+    "Dying Seouls/Mart-Labels.jpg",
+    "Dying Seouls/Map Handoff - 2026-12-15.md",
+    "Dying Seouls/Speed Vault 01 — Reference, Poses and Testing.md",
     "Dying Seouls/References/Images/Hands and arms/Our hand for comparison.png",
     "Dying Seouls/References/Images/Hands and arms/Hand style options.png",
     "Dying Seouls/References/Images/Hands and arms/Last Sunrise hand close.png",
@@ -185,10 +195,7 @@
     "Dying Seouls/References/Images/Camera/Camera inside hair.png",
     "Dying Seouls/References/Images/Camera/Last Sunrise looking down.png",
     "Dying Seouls/References/Images/Concept art/Hanok interiors concept.png",
-    "Dying Seouls/References/Images/Concept art/District map numbered.png",
-    "Dying Seouls/References/Images/Concept art/District map first version.png",
     "Dying Seouls/West climb review - Studio 160.md",
-    "Dying Seouls/References/Images/Weapons and arms/Swing follow-through compared with DL1.png",
     "Dying Seouls/References/Images/Weapons and arms",
     "Dying Seouls/References/Images/Seochon map",
     "Dying Seouls/References/Images/Old map",
@@ -198,7 +205,6 @@
     "Dying Seouls/References/Images/Concept art",
     "Dying Seouls/References/Images/Camera",
     "Dying Seouls/References/Images/Blender street",
-    "Dying Seouls/References/Images",
     "Dying Seouls/References/Feedback Screenshots.md",
     "Dying Seouls/References/Reference Images.md",
     "Dying Seouls/References/Reference Videos.md",
@@ -211,20 +217,14 @@
     "Dying Seouls/Pilot support repairs - 2026-12-16.md",
     "Dying Seouls/Parkour support audit - 2026-12-16.md",
     "Dying Seouls/Pilot - Tongin Market loop.md",
-    "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Dying Seouls/Character Customization.md",
     "Dying Seouls/Collaborator Work.md",
     "Dying Seouls/DL1 Movement Numbers.md",
     "Dying Seouls/DL1 Reference.md",
     "Dying Seouls/Early Ideas.md",
-    "Dying Seouls/Menus and Settings.md",
-    "Parkour/Mechanics.md",
     "2026-04-15.md",
-    "Repos.md",
-    "I'm wanted by the millitary.md",
     "Untitled.canvas",
     "Untitled 1.canvas",
-    "Dying Seouls.canvas",
-    "Dying Seouls/Research 2.md"
+    "Dying Seouls.canvas"
   ]
 }
