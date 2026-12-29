@@ -8,7 +8,8 @@ tags: [dying-seouls, parkour, animation, tracker]
 > Rules: [[Parkour Animation — Master Execution Directive]] · Prompts: [[Dying Seouls — Claude movement prompts]] · Skill: [[Dying Seouls Animation Skill]] · Checks: [[Dying Seouls Movement Checks]] · [[Parkour Animation Development Standard]] · Labeled avatar: [[Character Animation — Rig Labeling and Debug Standard]]
 
 > [!note] Now · 2026-12-29
-> Speed Vault 02 waits for the visual decision of Mohamed and ChatGPT. Nothing else is running. Next in order, only after Mohamed says so: **01 Walking and low-speed vault, stage 1, pose review.**
+> **01 Walking and low-speed vault** waits for Mohamed's pose decision. Nine still poses, five questions: [[Low Vault 01 — Reference, Poses and Testing]]. Not animated.
+> **Speed Vault 02** also still waits. ChatGPT reviews it first. Mohamed, 2026-12-29: "we're not going to confirm this yet because I need to have ChatGPT review the work". Not approved, not rejected.
 
 Statuses: Not started · Researching · Static poses in progress · Awaiting pose approval · Animating · Testing · Awaiting animation approval · Correction required · Approved candidate · Deferred · Blocked · Ready for integration review
 
@@ -22,13 +23,13 @@ Statuses: Not started · Researching · Static poses in progress · Awaiting pos
 | 12 stud heavy landing | Finished for now | heavyLanding | Approved candidate | Preferred candidate, Mohamed, 2026-12-24 | [[Jump and Landing - Final Polish List]] | Protected |
 | Slide | Animated, final correction done | Slide03 V3 | Awaiting animation approval | Poses approved 2026-12-28. No approval of the animation in the notes | In [[Sliding — Reference, Animation and Testing]] | Mohamed decides. Protected |
 | Speed vault, first version | Animated | speedvault01 | Awaiting animation approval | Poses 8.5 of 10, animation about 8.1 of 10, not accepted as final | [[Speed Vault 01 — Animation]] | Kept as version A and rollback |
-| **Speed vault, final correction** | Final correction pass done | **speedvault02** | **Awaiting animation approval** | None yet | Less lean than Last Sunrise, left hand into a close wall, needs floor behind. [[Speed Vault 02 — Final Correction Pass]] | **Mohamed and ChatGPT watch the videos and decide** |
+| **Speed vault, final correction** | Final correction pass done | **speedvault02** | **Awaiting animation approval** | None yet | Less lean than Last Sunrise, left hand into a close wall, needs floor behind. [[Speed Vault 02 — Final Correction Pass]] | **ChatGPT reviews the videos, then Mohamed decides** |
 
 ## Development order
 
 | Movement | Stage | Candidate | Status | Visual approval | Remaining defects | Next action |
 |---|---|---|---|---|---|---|
-| 01 Walking and low-speed vault | — | — | Not started | — | — | Next. Stage 1 when Mohamed says so |
+| **01 Walking and low-speed vault** | Stage 1 done, nine still poses | **lowvault01** | **Awaiting pose approval** | None yet | Forearm 0.03 in the edge in LV-04. The code gives no time for a push-off. [[Low Vault 01 — Reference, Poses and Testing]] | **Mohamed decides on the poses and the five questions** |
 | 02 Safety vault | — | — | Not started | — | — | Should cover late presses, little floor behind and close walls |
 | 03 Higher and two-handed vault | — | — | Not started | — | — | Should cover 4 studs high |
 | 04 Ledge grabbing and catching | — | — | Not started | — | — | — |
@@ -64,6 +65,7 @@ Unclear answers never mean integrate or publish.
 
 | Candidate | Full record |
 |---|---|
+| lowvault01 | [[Low Vault 01 — Reference, Poses and Testing]] |
 | speedvault02 | [[Speed Vault 02 — Final Correction Pass]] |
 | speedvault01 | [[Speed Vault 01 — Animation]], poses in [[Speed Vault 01 — Correction Pass]] |
 | Slide03 V3 | [[Sliding — Reference, Animation and Testing]] |
@@ -82,3 +84,4 @@ For a new candidate write down: ID, date, stage, test copy path, Blender source,
 ## Log
 
 - 2026-12-29 — Tracker made. Speed Vault 02 delivered for review. (Claude)
+- 2026-12-29 — Mohamed leaves Speed Vault 02 open for ChatGPT's review and says to go on. Low Vault 01 stage 1 delivered, nine still poses, nothing animated. (Claude)

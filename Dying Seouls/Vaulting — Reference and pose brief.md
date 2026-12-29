@@ -14,6 +14,7 @@ tags: [dying-seouls, parkour, vaulting, research]
 > 2026-12-29: correction pass done and approved for animation development. [[Speed Vault 01 — Correction Pass]]
 > 2026-12-29: animated in the test copy, waiting for Mohamed's review. [[Speed Vault 01 — Animation]]
 > 2026-12-29: final correction pass, both versions compared, waiting for the decision. [[Speed Vault 02 — Final Correction Pass]] · [[Parkour Animation — Master Development Tracker]]
+> 2026-12-29: walking and low-speed vault, nine still poses, waiting for Mohamed's pose decision. [[Low Vault 01 — Reference, Poses and Testing]]
 
 ## What makes the first vault convincing
 

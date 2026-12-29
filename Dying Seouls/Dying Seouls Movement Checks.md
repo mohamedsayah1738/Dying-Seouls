@@ -89,6 +89,12 @@ tags: [dying-seouls, animation, qa]
   - The free arm can already be inside the barrier in the sprint before a diagonal vault.
   - Compare how far the back tips next to Last Sunrise. Measure ours, judge theirs by eye, and say so.
   - Other Studio windows in Play can pull the test down to a few frames a second. Check the frame rate before trusting a run.
+- Learned from [[Low Vault 01 — Reference, Poses and Testing]]:
+  - Check speed and lift in the code before posing. If the body leaves the floor in the first frame, no pose can show a push-off.
+  - Take the first and last pose from frames of the real walk. Then the poses in between have something to match.
+  - Look at a planted arm from the front too. From the side a folded elbow can look fine.
+  - Hide the neighbour figures when filming a row of poses. Their hands get into the picture.
+  - Test place figures far from the player may not be loaded. Load them before filming.
 
 ## Catch, hang, shuffle, release
 
