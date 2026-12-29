@@ -11,12 +11,17 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Dying Seouls/References/Images/Hands and arms/Our hand for comparison.png"
+                "file": "Dying Seouls/Speed Vault 01 — Reference, Poses and Testing.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-image",
-              "title": "Our hand for comparison"
+              "icon": "lucide-file",
+              "title": "Speed Vault 01 — Reference, Poses and Testing"
             }
           }
         ]
@@ -74,8 +79,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -173,6 +177,7 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/References/Images/Hands and arms/Our hand for comparison.png",
     "Dying Seouls/References/Images/Hands and arms/Hand style options.png",
     "Dying Seouls/References/Images/Hands and arms/Last Sunrise hand close.png",
     "Dying Seouls/References/Images/Camera/Looking down 2.png",
@@ -184,7 +189,6 @@
     "Dying Seouls/References/Images/Concept art/District map first version.png",
     "Dying Seouls/West climb review - Studio 160.md",
     "Dying Seouls/References/Images/Weapons and arms/Swing follow-through compared with DL1.png",
-    "Dying Seouls/References/Images/Weapons and arms/Swing contact compared with DL1.png",
     "Dying Seouls/References/Images/Weapons and arms",
     "Dying Seouls/References/Images/Seochon map",
     "Dying Seouls/References/Images/Old map",
