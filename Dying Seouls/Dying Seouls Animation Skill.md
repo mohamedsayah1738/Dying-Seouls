@@ -5,6 +5,10 @@ tags: [dying-seouls, animation, skill]
 ---
 # Dying Seouls Animation Skill
 
+> [!important] Labeled working avatar · v2
+> Use the labeled Robloxian 2.0 R15 from setup through every technical demo. Character-left blue and right orange, explicit text at knees, feet, elbows and other joints, visible FRONT and contact markings. Require labeled proof before posing and a labeled 1× diagnostic for motion. Pair it with a clean check of the same rig. The regular dressed avatar alone cannot satisfy this review. Keep overlays out of gameplay and exports. See [[Character Animation — Rig Labeling and Debug Standard]] and [[Dying Seouls — Claude movement prompts]].
+
+
 > [!important] Standing workflow for Astra and Claude
 > Apply to every movement, starting with the next requested task. One agent edits a candidate at a time. A second reviewer uses a read-only copy. The owner decides visual acceptance and integration separately.
 

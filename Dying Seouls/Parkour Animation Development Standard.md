@@ -5,6 +5,10 @@ tags: [dying-seouls, parkour, animation, standard]
 ---
 # Parkour Animation Development Standard
 
+> [!important] Labeled working avatar · v2
+> Use the labeled Robloxian 2.0 R15 from setup through every technical demo. Character-left blue and right orange, explicit text at knees, feet, elbows and other joints, visible FRONT and contact markings. Require labeled proof before posing and a labeled 1× diagnostic for motion. Pair it with a clean check of the same rig. The regular dressed avatar alone cannot satisfy this review. Keep overlays out of gameplay and exports. See [[Character Animation — Rig Labeling and Debug Standard]] and [[Dying Seouls — Claude movement prompts]].
+
+
 Permanent rules from Mohamed, 23 Dec 2026. Read this before any parkour animation work. The text below is his directive, unchanged (only heading marks added). See also [[Working Rules]], [[Animation Plan]], [[Parkour System]].
 
 ---

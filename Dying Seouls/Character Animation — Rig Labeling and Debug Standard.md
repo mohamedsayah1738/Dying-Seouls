@@ -5,6 +5,16 @@
 
 **Rule:** every animation job uses this, for player, zombies, weapons and first person. Mohamed should not have to ask for it. Reference video: https://www.tiktok.com/@renzoku_dev/video/7722861733089512743
 
+## Labeled working avatar by default · movement library v2
+
+For animation creation, correction and technical demos, use the labeled Robloxian 2.0 review rig from the first pose onward. This supersedes the earlier optional demo and labels-off startup guidance for working sessions. The plain dressed avatar alone is insufficient. Keep the actual R15 dimensions, native joint names, hierarchy and mesh. Hide obscuring clothing, hair and accessories locally for the diagnostic view. Never replace the player's live avatar.
+
+Use ~/Documents/DyingSeouls/ParkourAnim/00_AnimationDebug/DS_Robloxian20_AnimationDebug.blend and AnimationDebug.rbxmx. Follow Character Animation — Rig Labeling and Debug Standard. Reuse the existing debug layer. Check the current binding map before touching keys. In the isolated working copy, enable the review preset on entry and after Play or respawn. If the shipped layer starts off, explicitly turn it on before each review. No changes to global Studio preferences. An audit may toggle an existing display but must never install or edit one.
+
+Always use character-left blue, character-right orange, neutral center, with text readable in grayscale. Mark HEAD, CHEST, PELVIS, ROOT, local FRONT and travel direction. Label both sides from shoulder, upper arm, elbow, forearm, wrist and hand through hip, thigh, knee, shin, ankle and foot. Use explicit L-KNEE, R-KNEE, L-FOOT and R-FOOT tags. Locate joints at actual pivots. Tag PALM, THUMB side, HEEL, SOLE and TOE. Distinguish FP and TP limbs. Stagger callouts or split views so tags never mask critical contact. If a joint is only a dot, add readable L/R callouts in the isolated review layer. No new bones for labels.
+
+Before posing, verify a left-hand reach and right-knee lift in front and rear views. Supply a legible labeled proof in Blender and Studio for new work. Include a labeled normal-speed technical demo for animated work, then a separate clean comparison of the same motion with the diagnostic overlay disabled. Check the actual window capture because quick capture can omit labels. No diagnostics in clean footage, exports, replication, collision, ray tests or gameplay. Return the working view to labels on. If unavailable, report missing proof and do not substitute the unmarked avatar for technical sign-off.
+
 ## Colors
 Left and right are always the character's own, from any camera angle. Blue is left, orange is right, grey is the middle.
 
@@ -62,7 +72,7 @@ Skeleton and First-Person Debug are buttons in the panel.
 
 Why not the suggested keys: F7 and F8 start test sessions in Studio, F9 is the console, and Shift is sprint, so Shift + F6 would fire while running.
 
-- Studio only. Everything is off when a session starts.
+- Studio only. The original layer starts off. Turn on the labeled preset before working and verify it after respawn.
 - Still figures: DebugRig.new(model, {parent = workspace}), then rig:set("colors", true) and rig:update().
 - Taking pictures: Studio's quick capture leaves out name tags, joint balls and contact numbers. Photograph the Studio window instead.
 
@@ -92,7 +102,7 @@ File: ParkourAnim\00_AnimationDebug\DS_Robloxian20_AnimationDebug.blend. 1 unit 
 9. Test first and third person.
 10. Show normal-speed footage for approval.
 
-The normal look decides. Labels never excuse a bad animation. Final footage has one labeled comparison when it helps and one clean one.
+Require both a labeled technical demo and a separate clean check of the same rig. Check physical mesh contact with markers hidden. The owner decides visual approval.
 
 ## Tests (27 Dec)
 - 73 scripts in the original lab, 73 identical in the test copy. Only the debug files and the slide pose files are new.

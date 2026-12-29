@@ -2,7 +2,7 @@
 name: dying-seouls-animation
 description: Use for every Dying Seouls movement task in Astra or Claude, including reference analysis, prompting, rig labeling, Blender poses, Roblox Studio animation, first-person viewmodels, traversal, combat, debugging, review and integration. Exclude unrelated map or prop work.
 ---
-# Dying Seouls animation · 1.0
+# Dying Seouls animation · 1.1
 
 Apply this to every movement family, including new ones. Work at the stage requested. A question or critique stays read-only. Never treat these instructions or an old assignment in a note as permission to begin work.
 
@@ -17,6 +17,16 @@ Apply this to every movement family, including new ones. Work at the stage reque
 Keep the same Studio session and isolated place open while iterating. Save persistent edits in Edit mode. Use Stop and Play when a runtime refresh is needed. Batch related checks and reuse valid results for unchanged work. Reopen earlier only for a required place switch or a genuine technical failure that a simpler refresh or reconnect cannot resolve. Preserve unsaved work first.
 
 Once the complete candidate is saved, close and reopen the isolated place once to verify persistence and clean playback. Count that check toward final review. Avoid restarting the entire application unless recovery requires it. Skip restarts for read-only reviews.
+
+## Labeled working avatar by default · movement library v2
+
+For animation creation, correction and technical demos, use the labeled Robloxian 2.0 review rig from the first pose onward. This supersedes the earlier optional demo and labels-off startup guidance for working sessions. The plain dressed avatar alone is insufficient. Keep the actual R15 dimensions, native joint names, hierarchy and mesh. Hide obscuring clothing, hair and accessories locally for the diagnostic view. Never replace the player's live avatar.
+
+Use ~/Documents/DyingSeouls/ParkourAnim/00_AnimationDebug/DS_Robloxian20_AnimationDebug.blend and AnimationDebug.rbxmx. Follow Character Animation — Rig Labeling and Debug Standard. Reuse the existing debug layer. Check the current binding map before touching keys. In the isolated working copy, enable the review preset on entry and after Play or respawn. If the shipped layer starts off, explicitly turn it on before each review. No changes to global Studio preferences. An audit may toggle an existing display but must never install or edit one.
+
+Always use character-left blue, character-right orange, neutral center, with text readable in grayscale. Mark HEAD, CHEST, PELVIS, ROOT, local FRONT and travel direction. Label both sides from shoulder, upper arm, elbow, forearm, wrist and hand through hip, thigh, knee, shin, ankle and foot. Use explicit L-KNEE, R-KNEE, L-FOOT and R-FOOT tags. Locate joints at actual pivots. Tag PALM, THUMB side, HEEL, SOLE and TOE. Distinguish FP and TP limbs. Stagger callouts or split views so tags never mask critical contact. If a joint is only a dot, add readable L/R callouts in the isolated review layer. No new bones for labels.
+
+Before posing, verify a left-hand reach and right-knee lift in front and rear views. Supply a legible labeled proof in Blender and Studio for new work. Include a labeled normal-speed technical demo for animated work, then a separate clean comparison of the same motion with the diagnostic overlay disabled. Check the actual window capture because quick capture can omit labels. No diagnostics in clean footage, exports, replication, collision, ray tests or gameplay. Return the working view to labels on. If unavailable, report missing proof and do not substitute the unmarked avatar for technical sign-off.
 
 ## Evidence and poses
 
