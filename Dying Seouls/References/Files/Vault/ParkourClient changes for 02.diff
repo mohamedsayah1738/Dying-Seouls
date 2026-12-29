@@ -1,0 +1,123 @@
+--- base/StarterPlayer.StarterCharacterScripts.ParkourClient.lua	2026-12-29 14:51:24.286661164 -0600
++++ new/ParkourClient.lua	2026-12-29 15:02:36.215054969 -0600
+@@ -24,6 +24,7 @@
+ local jumpFP = require(ReplicatedStorage.Parkour:WaitForChild("JumpFP")).new(character, humanoid, root, fpv5, movementAnimations.jump)
+ -- Speed Vault 01: legs and hand in first person. "OldVault" on ReplicatedStorage.Parkour turns all of the new vault off
+ local vaultFP = require(ReplicatedStorage.Parkour:WaitForChild("VaultFP")).new(character, humanoid, root, fpv5, movementAnimations.speedVault, movementAnimations.links)
++local vaultFP2 = require(ReplicatedStorage.Parkour:WaitForChild("VaultFP2")).new(character, humanoid, root, fpv5, movementAnimations.speedVault2, movementAnimations.links)
+ 
+ humanoid.UseJumpPower = false
+ humanoid.JumpHeight = Config.JumpHeight
+@@ -429,7 +430,7 @@
+ 					if pt[4] then
+ 						-- speed vault: over the ground at its own pace, up and down as before
+ 						local f = from:Lerp(pt[1], pt[4](t))
+-						go = Vector3.new(f.X, go.Y, f.Z)
++						go = Vector3.new(f.X, pt[6] and pt[6](t) or go.Y, f.Z)
+ 					end
+ 					held = faceCF(go + pt[3]*(4*a*(1-a)), dir)
+ 				else
+@@ -565,10 +566,94 @@
+ 	return true
+ end
+ 
++-- Speed Vault 02 (attribute SpeedVaultVersion = "02" on ReplicatedStorage.Parkour, test copy only).
++-- The landing foot touches after about 0.63 s and he takes the weight until 0.72 s, moving on over the floor all the time.
++-- A press closer to the barrier has less way to go, so it takes less time instead of losing speed.
++local VAULT2_TOUCH, VAULT2_TIME = 0.63, 0.72
++local VAULT2_RISE = 0.18 -- least time from the press until the hips are over the front edge
++local VAULT2_LOAD = 0.08 -- seconds in which the body gathers before it goes up
++local function doSpeedVault2(ledge, land, keep)
++	local rh = rootHeight()
++	local from = root.Position
++	local flatten = Vector3.new(1, 0, 1)
++	local function lengthTo(p)
++		return ((p - from) * flatten).Magnitude
++	end
++	local ease = VAULT_SETTLE
++	local need = VAULT_KEEP * keep * (VAULT2_TOUCH - ease / 3) + keep * ease / 3
++	local miss = need - lengthTo(land)
++	local further = 0
++	if miss > 0 then
++		land, further = furtherLanding(ledge, land, math.min(miss, VAULT_FURTHER))
++	end
++	local finish = land + UP * rh
++	local info = speedVaultInfo(ledge, from, finish, ledge.dir)
++	if not info then
++		return false
++	end
++	local distance = lengthTo(land)
++	local settle = keep * ease / 3
++	local natural = (distance - settle) / (VAULT2_TOUCH - ease / 3) -- pace that touches down on time
++	local pace = math.min(keep, math.max(VAULT_KEEP * keep, natural))
++	-- pressed late: the body still needs time to get up, so the pace gives way as little as that allows
++	pace = math.min(pace, math.max((info.z0 + 0.3) / VAULT2_RISE, natural))
++	local touch = (distance - settle) / pace + ease / 3
++	local way = ((finish - from) * flatten).Unit
++	-- taking the weight: on along the floor, only where the floor goes on and nothing stands there
++	local roll = math.clamp(VAULT2_TIME - touch, 0.09, 0.11)
++	local on = finish + way * pace * roll
++	local g = cast(on - UP * (rh - 1.5), -UP * 3)
++	local free = g and g.Normal.Y > 0.6 and math.abs(g.Position.Y - land.Y) < 0.2 and hasRoom(g.Position, 5)
++	for _, h in ipairs({ 0.7, 2.2, 3.8, 4.9 }) do
++		free = free and not cast(land + UP * h, way * (pace * roll + 0.8))
++	end
++	if not free then
++		roll, on = 0, finish
++	end
++	local duration = touch + roll
++	local total = lengthTo(on)
++	local dipped = false
++	local function progress(t)
++		if t >= touch and not dipped then
++			dipped = true
++			dipVel = -5 -- the same small dip in the view as before, as the foot lands
++		end
++		t = math.min(t, duration)
++		return (pace * t + (keep - pace) * ease / 3 * (1 - (1 - math.min(t / ease, 1)) ^ 3)) / total
++	end
++	local exit = way * pace
++	local height = ledge.top.Y + rh - 0.34 - (from.Y + finish.Y) * 0.5
++	local arc = touch + (roll > 0 and 0.03 or 0) - VAULT2_LOAD / 2
++	local function rise(t)
++		local u = t < VAULT2_LOAD and t * t / (2 * VAULT2_LOAD) or t - VAULT2_LOAD / 2
++		local a = math.min(u / arc, 1)
++		return from.Y + (finish.Y - from.Y) * a + height * 4 * a * (1 - a)
++	end
++	info.v2 = true
++	info.speed, info.time, info.contactTime = pace, duration, touch
++	info.zEnd = (info.front - on):Dot(ledge.dir)
++	info.foot, info.down, info.plant = movementAnimations:takeoff((info.z0 - 1) / keep * 0.4)
++	info.rise = math.max(0, from.Y - rh - info.floor0)
++	info.air = info.rise > 0.12
++	character:SetAttribute("VaultContact", info.contact)
++	character:SetAttribute("VaultStats", string.format("SV02 in %.1f pace %.1f start %.2f land %.2f further %.2f touch %.3f time %.3f way %.2f depth %.2f high %.2f foot %s %s", keep, pace, info.z0, -(info.front - finish):Dot(ledge.dir), further, touch, duration, total, info.depth, info.top - info.floor0, info.foot, info.air and "in the air" or info.down and "down" or string.format("in %.3f", info.plant)))
++	movementAnimations:beginVault(info)
++	vaultProgress = 0
++	playPath({ { on, duration, Vector3.zero, progress, exit, rise } }, ledge.dir, function()
++		vaultProgress = nil
++		if not dipped then
++			dipVel = -5
++		end
++		endMove(exit)
++		speed = math.min(speed, pace)
++	end)
++	return true
++end
++
+ local function doVault(ledge, land)
+  local rh = rootHeight()
+  local keep = math.max(speed, Config.Walk)
+- if keep > Config.Walk + 2 and sprintHeld and grounded() and not ReplicatedStorage.Parkour:GetAttribute("OldVault") and doSpeedVault(ledge, land, keep) then
++ if keep > Config.Walk + 2 and sprintHeld and grounded() and not ReplicatedStorage.Parkour:GetAttribute("OldVault") and (ReplicatedStorage.Parkour:GetAttribute("SpeedVaultVersion") == "02" and doSpeedVault2 or doSpeedVault)(ledge, land, keep) then
+   return
+  end
+  movementAnimations:beginVault(nil)
+@@ -1551,6 +1636,7 @@
+ 	fpv5:destroy()
+ 	jumpFP:destroy()
+ 	vaultFP:destroy()
++	vaultFP2:destroy()
+ 	ContextActionService:UnbindAction("ParkourSprint")
+ 	ContextActionService:UnbindAction("ParkourCrouch")
+ end)

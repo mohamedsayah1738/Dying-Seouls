@@ -1,0 +1,6 @@
+Speed Vault 02, 29 December 2026. Isolated test copy only.
+Test copy: ..\05_TestPlace\DyingSeouls_MovementLab_SpeedVault02_Test.rbxl
+Rollback:  ..\05_TestPlace\DyingSeouls_MovementLab_SpeedVault01_Animated.rbxl (unchanged)
+Switch in Play: F. A = Speed Vault 01, B = Speed Vault 02.
+Full record in Obsidian: Speed Vault 02 - Final Correction Pass
+TMP_VH.lua is the test tool used for measuring. It is not in the saved copy.

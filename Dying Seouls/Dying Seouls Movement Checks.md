@@ -80,6 +80,15 @@ tags: [dying-seouls, animation, qa]
   - In first person check the frame right after a move ends, and test diagonals. An arm can flash for one frame or look cut off at the elbow.
   - High barriers need the elbow over the edge before the hand comes down. Measure the forearm, not only the hand.
   - When cutting recordings into comparisons, count frames. Jumping to a frame number is off by several frames in Studio recordings.
+- Learned from [[Speed Vault 02 — Final Correction Pass]]:
+  - A longer time at the same speed needs a longer way. Work out the available distance first, then the time.
+  - On a late press take less time, not less speed. Keep a shortest time for getting the hips over the edge.
+  - Time on the floor counts too. Taking the weight while running on costs no speed.
+  - Keep a hand low in first person after the legs leave. That cut the empty screen from about 0.45 to 0.2 s.
+  - Test a wall beside him and little floor behind. The free arm and the chest go into them even when the feet fit.
+  - The free arm can already be inside the barrier in the sprint before a diagonal vault.
+  - Compare how far the back tips next to Last Sunrise. Measure ours, judge theirs by eye, and say so.
+  - Other Studio windows in Play can pull the test down to a few frames a second. Check the frame rate before trusting a run.
 
 ## Catch, hang, shuffle, release
 

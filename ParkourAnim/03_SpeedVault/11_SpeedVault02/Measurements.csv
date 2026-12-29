@@ -1,0 +1,39 @@
+case,version,start_studs,speed_in,speed_over,loss_percent,time_s,way_studs,source
+normal left foot,02,3.10,13.5,12.9,4,0.720,9.31,Studio
+normal left foot,01,3.11,13.5,12.9,4,0.62,,Studio
+normal right foot,02,3.17,13.5,12.9,4,0.720,9.31,Studio
+normal right foot,01,3.16,13.5,12.9,4,0.62,,Studio
+early,02,3.34,13.5,12.9,4,0.720,9.31,Studio
+early,01,3.32,13.5,12.9,4,0.62,,Studio
+slightly late,02,2.65,13.5,12.9,4,0.697,9.01,Studio
+slightly late,01,2.66,13.5,12.2,10,0.62,,Studio
+late,02,1.98,13.5,12.7,6,0.654,8.33,Studio
+late,01,1.98,13.5,11.0,19,0.62,,Studio
+very late,02,1.77,13.5,11.5,15,0.688,7.98,Studio
+very late,01,1.76,13.5,10.6,21,0.62,,Studio
+too close,02,1.52,13.5,10.1,25,0.720,7.43,Studio
+too close,01,1.53,13.5,10.2,24,0.62,,Studio
+diagonal 25 left,02,3.12,13.5,12.9,4,0.720,9.31,Studio
+diagonal 25 left,01,2.92,13.5,12.8,5,0.62,,Studio
+diagonal 25 right,02,2.92,13.5,12.9,4,0.720,9.31,Studio
+diagonal 25 right,01,2.93,13.5,12.8,5,0.62,,Studio
+diagonal 40 left,02,2.64,13.5,12.9,4,0.699,9.04,Studio
+diagonal 40 left,01,2.65,13.5,12.2,10,0.62,,Studio
+diagonal 40 right,02,2.64,13.5,12.9,4,0.699,9.04,Studio
+diagonal 40 right,01,2.66,13.5,12.2,10,0.62,,Studio
+2 high,02,3.12,13.5,12.9,4,0.720,9.31,Studio
+2 high,01,3.05,13.5,12.9,4,0.62,,Studio
+4 high,02,3.11,13.5,12.9,4,0.720,9.31,Studio
+4 high,01,3.10,13.5,12.9,4,0.62,,Studio
+0.5 deep,02,3.10,13.5,12.9,4,0.694,8.97,Studio
+0.5 deep,01,3.10,13.5,12.1,10,0.62,,Studio
+3 deep,02,3.11,13.5,13.2,2,0.720,9.50,Studio
+3 deep,01,3.10,13.5,13.4,1,0.62,,Studio
+4 studs of floor behind,02,3.10,13.5,12.9,4,0.584,7.55,Studio
+4 studs of floor behind,01,3.09,13.5,12.0,11,0.62,,Studio
+floor 1 higher,02,3.10,13.5,12.9,4,0.720,9.31,Studio
+floor 1 lower,02,3.11,13.5,12.9,4,0.720,9.31,Studio
+lab barrier,02,3.27,13.5,12.9,4,0.720,9.31,Studio after reopening
+lab barrier,01,3.33,13.5,12.9,4,0.62,,Studio after reopening
+about 30 frames a second,02,3.30,13.5,12.9,4,0.720,9.31,Studio slowed down on purpose
+about 20 frames a second,02,3.08,13.5,12.9,4,0.720,9.31,Studio slowed down on purpose

@@ -7,6 +7,9 @@ tags: [dying-seouls, parkour, vaulting, animation]
 > [!important] 2026-12-29 · waiting for Mohamed's review at normal speed
 > The vault is animated and works in the isolated Movement Lab copy. It is not in the main game and nothing was published. Mohamed graded the still poses 8.5 out of 10. The animation has no grade yet.
 
+> [!note] 2026-12-29, later · a slower version is next to it
+> Final correction pass with a side-by-side comparison: [[Speed Vault 02 — Final Correction Pass]]. This version stays as it is, as version A and as the rollback.
+
 [[Speed Vault 01 — Correction Pass]] (poses) · [[Speed Vault 01 — Reference, Poses and Testing]] (stage 1) · [[Vaulting — Reference and pose brief]] · [[Dying Seouls Movement Checks]]
 
 ## Watch

@@ -1,0 +1,43 @@
+--- base/ReplicatedStorage.Parkour.PosePlayer.lua	2026-12-29 14:51:24.286959575 -0600
++++ new/PosePlayer.lua	2026-12-29 15:02:36.215539707 -0600
+@@ -7,6 +7,7 @@
+ local Slide03=require(script.Parent:WaitForChild("Slide03"))
+ local Slide03V3=require(script.Parent:WaitForChild("Slide03V3"))
+ local SpeedVault=require(script.Parent:WaitForChild("SpeedVault01"))
++local SpeedVault2=require(script.Parent:WaitForChild("SpeedVault02"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -64,13 +65,14 @@
+  local slideMod,slideEnd=Slide03,nil
+  -- lowExit: the slide ended under something low, so the crouch after it ducks further (V3)
+  local lowExit,duck,lowTop=false,0,nil
+- -- Speed Vault 01: times of 10 and up on the Vault channel. vaultOut: the way from the landing into the run
++ -- Speed Vault 01: times of 10 and up on the Vault channel, Speed Vault 02: 30 and up. vaultOut: the way from the landing into the run
+  local vaulter,vaultInfo,vaultFrom,vaultOut
++ local vaulters={}
+  function player:vault(info) vaultInfo=info vaultFrom=nil vaultOut=nil end
+  local unduck -- the crouch before it was lowered, so a change of clip does not lower it twice
+  function player:set(name,t,s,duration)
+   if name=="Vault" and t and t>=10 then
+-   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=t>=20 and "Right" or "Left"} vaultOut=nil end
++   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=(t>=40 or t>=20 and t<30) and "Right" or "Left",two=t>=30} vaultOut=nil end
+   elseif vaultFrom then
+    vaultOut=(name=="Run" or name=="Walk") and vaultFrom.begun and 0 or nil
+    vaultFrom=nil
+@@ -595,11 +597,13 @@
+  -- where the body will be after this physics step. While a move holds it, its speed is zero and it is there already
+  local function here(dt) return root.CFrame+root.AssemblyLinearVelocity*dt end
+  local function vaultPose(dt)
+-  if not vaulter then vaulter=SpeedVault.new(character,humanoid,root,links) end
+   footAnchor=nil
+   local f=vaultFrom
++  local kind=f.two and SpeedVault2 or SpeedVault
++  if not vaulters[kind] then vaulters[kind]=kind.new(character,humanoid,root,links) end
++  vaulter=vaulters[kind]
+   if not f.begun then
+-   local info=vaultInfo or SpeedVault.watch(character,humanoid,root,f.foot)
++   local info=vaultInfo or kind.watch(character,humanoid,root,f.foot)
+    if not info then return false end
+    f.begun=true
+    info.before=function(age)
