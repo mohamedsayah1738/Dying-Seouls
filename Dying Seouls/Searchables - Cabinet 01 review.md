@@ -28,3 +28,6 @@ Proposed adaptation for our left hinges and right latch — right fist, short do
 
 K01 ready → K02 raise → K03 right hand at steel pull → K04 recoil at 14° → K05 clear at 118°. Mirrored the reference knock for our left hinges. Exact striking surface is an interpretation. Stationary feet throughout. No pickup or animation.
 Blender mesh checks found only the intended hand contact at K03. Checked door clearance against fixed K04 and K05 at one-degree intervals across their respective arcs. Transitions and gameplay camera remain unverified. Studio opened the isolated file according to its log. Studio and desktop connectors were unavailable for live Play verification. In Play use R for orientation, 1–5 for poses, Q for review labels and V for views. Check the contact and recoil in Studio before proceeding. Await owner pose decision. No shared place changes.
+
+## CabinetKnock02 · Neutral wrist, Blender stills only
+Owner rejected K02 of CabinetKnock01 for the snapped hand appearance. Do not implement that version. Keep the standard standing hand shape and hit with its lower edge. [New stills](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/Cabinet01/Heel02/NeutralReview.html) use the ready pose forearm twist setting throughout. Fixed pose checks show right hand to pull contact only at K03. No motion, Studio edits or integration. Pending visual review.
