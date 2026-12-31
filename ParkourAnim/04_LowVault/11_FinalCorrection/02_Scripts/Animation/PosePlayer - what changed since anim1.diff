@@ -1,0 +1,58 @@
+--- anim1/PosePlayer
++++ final1/PosePlayer
+@@ -9,6 +9,7 @@
+ local SpeedVault=require(script.Parent:WaitForChild("SpeedVault01"))
+ local SpeedVault2=require(script.Parent:WaitForChild("SpeedVault02"))
+ local LowVault=require(script.Parent:WaitForChild("LowVault01"))
++local LowVaultFinal=require(script.Parent:WaitForChild("LowVault01Final"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -73,12 +74,12 @@
+  local unduck -- the crouch before it was lowered, so a change of clip does not lower it twice
+  function player:set(name,t,s,duration)
+   if name=="Vault" and t and t>=10 then
+-   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=(t>=60 or t>=40 and t<50 or t>=20 and t<30) and "Right" or "Left",two=t>=30 and t<50,low=t>=50} vaultOut=nil end
++   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=(t>=80 or t>=60 and t<70 or t>=40 and t<50 or t>=20 and t<30) and "Right" or "Left",two=t>=30 and t<50,low=t>=50,final=t>=70} vaultOut=nil end
+   elseif vaultFrom then
+    vaultOut=(name=="Run" or name=="Walk" or vaultFrom.low and name==nil) and vaultFrom.begun and 0 or nil
+    vaultFrom=nil
+    if vaultOut then duration=.001 end
+-  elseif active~=name then vaultOut=nil end
++  elseif active~=name and not (vaultOut and name==nil and vaulter==vaulters[LowVaultFinal]) then vaultOut=nil end -- low vault final: when he stops right after it the foot still stays down
+   if active~=name then
+    if name=="Slide" then
+     slideOut,slideTilt,slideYaw,slideDir=nil,0,0,nil
+@@ -597,10 +598,22 @@
+  end
+  -- where the body will be after this physics step. While a move holds it, its speed is zero and it is there already
+  local function here(dt) return root.CFrame+root.AssemblyLinearVelocity*dt end
++ -- low vault final: after an angled landing he turns towards where he walks, the foot that is down has to know about it
++ local function turned(dt)
++  local cf=here(dt)
++  local me=game:GetService("Players").LocalPlayer
++  local to,look=humanoid.MoveDirection,cf.LookVector
++  if not me or me.Character~=character then return cf end
++  if to.Magnitude<.1 then return root.CFrame+root.AssemblyLinearVelocity*dt*.17 end -- no key: he stands almost at once
++  if me.CameraMode==Enum.CameraMode.LockFirstPerson or not humanoid.AutoRotate then return cf end
++  local a=math.atan2(-to.X,-to.Z)-math.atan2(-look.X,-look.Z)
++  a=(a+math.pi)%(2*math.pi)-math.pi
++  return cf*CFrame.Angles(0,a*(1-math.exp(-8.84*dt)),0)
++ end
+  local function vaultPose(dt)
+   footAnchor=nil
+   local f=vaultFrom
+-  local kind=f.low and LowVault or f.two and SpeedVault2 or SpeedVault
++  local kind=f.final and LowVaultFinal or f.low and LowVault or f.two and SpeedVault2 or SpeedVault
+   if not vaulters[kind] then vaulters[kind]=kind.new(character,humanoid,root,links) end
+   vaulter=vaulters[kind]
+   if not f.begun then
+@@ -719,7 +732,7 @@
+   if active=="Vault" and not runningPose then plant(clock/.8) end
+   if vaultOut then
+    vaultOut+=dt
+-   local t,_,done=vaulter:pose(here(dt),1,last,dt)
++   local t,_,done=vaulter:pose(vaulter==vaulters[LowVaultFinal] and turned(dt) or here(dt),1,last,dt)
+    for n,cf in t do last[n]=cf end
+    if done or vaultOut>.3 then vaultOut=nil end
+   end

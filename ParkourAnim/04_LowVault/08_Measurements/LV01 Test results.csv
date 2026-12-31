@@ -1,0 +1,39 @@
+﻿test,what happened,result,note
+"Barrier 3 high, 1.4 deep","Low Vault 01, both feet",pass,"measured, 6 runs"
+Lab barrier 3.15 high,Low Vault 01,pass,forearm grazes 0.02
+1.5 high,Low Vault 01,minor,pushing thigh 0.07 into the edge for a moment
+2 high,Low Vault 01,pass,measured
+4 high,earlier vault plays,by design,"belongs to movement 03, looks as before"
+0.5 deep,Low Vault 01,pass,measured
+3 deep,"Low Vault 01, hand lets go at 0.98 s and passes over the top",minor,forearm 0.05 into the edge at 0.27 s
+"Thin rail, 0.25 deep",Low Vault 01,pass,speed dips to 1.9 before the hand is on
+"Too little floor behind, wall 2.5 away","earlier vault plays, he ends against the wall",by design,"safety vault, movement 02"
+Wall directly behind,"no vault, a jump",as before,
+Left foot and right foot first,chosen from the foot that really stands,pass,planted toe moves 0.001
+Normal walk,Low Vault 01,pass,
+"From standing, just started",Low Vault 01,pass,"keyboard walking has only one speed, 4.8"
+Just below 6.8,sprint pressed 15 ms before: Low Vault 01 at 4.8,pass,no key timing gave a speed between 4.8 and 6.8
+At and above 6.8,"6.8, 9.0 and 11.5: Speed Vault 02",pass,switch point not changed
+"Early press, over 3.2 away",normal jump,as before,reach of the ledge check not changed
+"Normal press, 2.5 to 3.0","Low Vault 01, slowest 3.5",pass,
+Press at 1.8 to 2.4,"Low Vault 01, slowest 1.4 to 3.1",minor,he slows down to fit the step in
+"Late press, 1.45",slowest 0.4,fail on contact,thigh 0.17 and shin 0.12 into the front for a moment
+"Very late press, 1.1","almost stops, then goes over",fail on contact,chest 0.14 and thigh 0.12 into the front for a moment
+"15, 25 and 40 degrees, both ways",Low Vault 01,pass,"40 measured, 15 and 25 looked at"
+Into walking,no jump in speed or stride,pass,
+Into stopping,stands,pass,
+Into sprinting,runs from the landing step,pass,
+Keys released in the crossing,"finishes, then stands",pass,
+Turn after landing,turns at once,pass,
+Three in a row,all three Low Vault 01,pass,third and first person
+Into a jump,jumps,pass,
+Into Speed Vault 02,works,pass,
+"View changed in the crossing, both ways",works,pass,"hair showed for some frames, fixed. The fix itself was not filmed again"
+"Looking 20, 45 and 60 down","arms, hips and legs connected",pass,"60 filmed before the hair fix, nothing else changed"
+Looking 50 left and right in the crossing,works,pass,
+Low stamina 0.16 and empty,"same vault, no stamina used",pass,
+"Death in the crossing, then respawn","no error, next vaults normal",pass,
+60 frames a second,normal,pass,
+30 frames a second,same path and time,fail on contact,"palm sinks 0.05, forearm 0.05, landing foot shifts 0.08"
+Above 60 frames a second,not tested,not tested,Studio ran at 60
+"Second player, real map, controller, wall beside the lane",not tested,not tested,

@@ -7,8 +7,9 @@ tags: [dying-seouls, parkour, animation, tracker]
 > [!important] Read this first in every new session
 > Rules: [[Parkour Animation — Master Execution Directive]] · Prompts: [[Dying Seouls — Claude movement prompts]] · Skill: [[Dying Seouls Animation Skill]] · Checks: [[Dying Seouls Movement Checks]] · [[Parkour Animation Development Standard]] · Labeled avatar: [[Character Animation — Rig Labeling and Debug Standard]]
 
-> [!note] Now · 2026-12-29
-> **01 Walking and low-speed vault** waits for Mohamed's pose decision. Nine still poses, version 2, he has not seen them yet. He said yes to everything else: [[Low Vault 01 — Reference, Poses and Testing]]. Not animated.
+> [!note] Now · 2026-12-30
+> **02 Safety vault**, ten still poses, safetyvault02-poses1, wait for Mohamed's pose decision: [[Safety Vault 02 — Reference, Poses and Testing]]. Nothing is animated.
+> **01 Walking and low-speed vault** has its final corrections, lowvault01-final1, and waits for the final visual review by ChatGPT and Mohamed: [[Low Vault 01 — Reference, Poses and Testing]]. Only in the isolated copy.
 > **Speed Vault 02** also still waits. ChatGPT reviews it first. Mohamed, 2026-12-29: "we're not going to confirm this yet because I need to have ChatGPT review the work". Not approved, not rejected.
 
 Statuses: Not started · Researching · Static poses in progress · Awaiting pose approval · Animating · Testing · Awaiting animation approval · Correction required · Approved candidate · Deferred · Blocked · Ready for integration review
@@ -29,8 +30,8 @@ Statuses: Not started · Researching · Static poses in progress · Awaiting pos
 
 | Movement | Stage | Candidate | Status | Visual approval | Remaining defects | Next action |
 |---|---|---|---|---|---|---|
-| **01 Walking and low-speed vault** | Stage 1 done, nine still poses, version 2 | **lowvault01** | **Awaiting pose approval** | None yet | The code gives no time for a push-off, change allowed for stage 2. [[Low Vault 01 — Reference, Poses and Testing]] | **Mohamed looks at the poses and decides** |
-| 02 Safety vault | — | — | Not started | — | — | Should cover late presses, little floor behind and close walls |
+| **01 Walking and low-speed vault** | Final correction pass done, both feet | **lowvault01-final1** | **Awaiting animation approval** (final visual review) | None yet. The base animation was accepted for this pass, 2026-12-30 | Pressed closer than 1.4 studs he still goes up to 0.09 into the front for a few frames, a wall right beside the lane gets a hand. [[Low Vault 01 — Reference, Poses and Testing]] | **ChatGPT and Mohamed review the videos, then Mohamed decides** |
+| **02 Safety vault** | Stage 1, ten still poses, both hands | **safetyvault02-poses1** | **Awaiting pose approval** | None yet | Barrier is chest high for this move, chest and thighs overlap up to 0.36, almost nothing of him on screen in first person. [[Safety Vault 02 — Reference, Poses and Testing]] | **Mohamed decides: poses, animating by hand, first person.** Should cover late presses, little floor behind and close walls |
 | 03 Higher and two-handed vault | — | — | Not started | — | — | Should cover 4 studs high |
 | 04 Ledge grabbing and catching | — | — | Not started | — | — | — |
 | 05 Hanging idle and wall bracing | — | — | Not started | Existing hang: "preserve", 2026-12-13 | — | — |
@@ -65,7 +66,10 @@ Unclear answers never mean integrate or publish.
 
 | Candidate | Full record |
 |---|---|
-| lowvault01 | [[Low Vault 01 — Reference, Poses and Testing]] |
+| safetyvault02-poses1 | [[Safety Vault 02 — Reference, Poses and Testing]] |
+| lowvault01-final1 | [[Low Vault 01 — Reference, Poses and Testing]] |
+| lowvault01-anim1 | Same note, stage 2. Version A and rollback |
+| lowvault01, still poses | Same note, stage 1 |
 | speedvault02 | [[Speed Vault 02 — Final Correction Pass]] |
 | speedvault01 | [[Speed Vault 01 — Animation]], poses in [[Speed Vault 01 — Correction Pass]] |
 | Slide03 V3 | [[Sliding — Reference, Animation and Testing]] |
@@ -86,3 +90,6 @@ For a new candidate write down: ID, date, stage, test copy path, Blender source,
 - 2026-12-29 — Tracker made. Speed Vault 02 delivered for review. (Claude)
 - 2026-12-29 — Mohamed leaves Speed Vault 02 open for ChatGPT's review and says to go on. Low Vault 01 stage 1 delivered, nine still poses, nothing animated. (Claude)
 - 2026-12-29 — Mohamed says yes to technique, posing by hand, own pace and the mirrored version. Poses not approved, he can't see them yet. Version 2: LV-04 fixed, right foot in front and three other barriers added. (Claude)
+- 2026-12-30 — Mohamed allows the animation of the nine version 2 poses, isolated copy only. Low Vault 01 stage 2 delivered as lowvault01-anim1, awaiting animation review. Next movement not started. (Claude)
+- 2026-12-30 — Mohamed sends the final correction pass for Low Vault 01: late press, contact at 30 frames, hip hitch, trailing foot. Delivered as lowvault01-final1, isolated copy only, awaiting final visual review. Movement 02 not started. (Claude)
+- 2026-12-30 — Mohamed sends the Safety Vault 02 directive, stage 1 only. Ten still poses delivered as safetyvault02-poses1, isolated copy only, nothing animated, awaiting pose approval. (Claude)

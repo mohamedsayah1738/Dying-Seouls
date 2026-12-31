@@ -1,0 +1,65 @@
+{
+  "rig": "DS_Rig",
+  "collections": [
+    "01_OriginalCharacter"
+  ],
+  "meshes": [
+    "Head",
+    "UpperTorso",
+    "LowerTorso",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot"
+  ],
+  "box": "Barrier_3x1.4",
+  "pairs": [
+    [
+      "LeftLowerLeg",
+      "RightUpperLeg"
+    ],
+    [
+      "LeftFoot",
+      "RightUpperLeg"
+    ],
+    [
+      "RightLowerLeg",
+      "LeftUpperLeg"
+    ],
+    [
+      "RightFoot",
+      "LeftUpperLeg"
+    ]
+  ],
+  "takes": [
+    {
+      "id": "left",
+      "frames": [
+        1,
+        135
+      ]
+    },
+    {
+      "id": "right",
+      "frames": [
+        201,
+        335
+      ]
+    },
+    {
+      "id": "late-left",
+      "frames": [
+        501,
+        624
+      ]
+    }
+  ]
+}

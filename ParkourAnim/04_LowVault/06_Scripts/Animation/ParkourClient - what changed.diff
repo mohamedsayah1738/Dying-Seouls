@@ -1,0 +1,140 @@
+--- ../sv02/Scripts/ParkourClient.lua	2026-12-29 16:20:29.000000000 -0600
++++ new/ParkourClient.lua	2026-12-30 01:26:33.814565295 -0600
+@@ -25,6 +25,9 @@
+ -- Speed Vault 01: legs and hand in first person. "OldVault" on ReplicatedStorage.Parkour turns all of the new vault off
+ local vaultFP = require(ReplicatedStorage.Parkour:WaitForChild("VaultFP")).new(character, humanoid, root, fpv5, movementAnimations.speedVault, movementAnimations.links)
+ local vaultFP2 = require(ReplicatedStorage.Parkour:WaitForChild("VaultFP2")).new(character, humanoid, root, fpv5, movementAnimations.speedVault2, movementAnimations.links)
++-- Low Vault 01: the vault at walking speed. LowVaultVersion "old" on ReplicatedStorage.Parkour brings the earlier one back
++local LowVault = require(ReplicatedStorage.Parkour:WaitForChild("LowVault01"))
++local lowVaultFP = require(ReplicatedStorage.Parkour:WaitForChild("LowVaultFP")).new(character, humanoid, root, movementAnimations.lowVault, movementAnimations.links)
+ 
+ humanoid.UseJumpPower = false
+ humanoid.JumpHeight = Config.JumpHeight
+@@ -420,6 +423,9 @@
+ 					-- cover one frame of ground, not two (physics still moves the body by its speed after this)
+ 					held = faceCF(pt[1] + pt[5] * (t - pt[2] - dt), dir)
+ 					vaultProgress = 1
++				elseif pt[7] then
++					-- low vault: its plan knows the whole way
++					held = faceCF(pt[7](t), dir)
+ 				elseif pt[3] then
+ 					if stepping then
+ 						stepProgress = a
+@@ -650,12 +656,109 @@
+ 	return true
+ end
+ 
++-- Low Vault 01. Only at walking speed, on the ground, with room for the arms and the last step.
++-- The way, the height and the pace come from the barrier and from the foot that is on the ground.
++local function doLowVault(ledge, land)
++	local rh = rootHeight()
++	local from = root.Position
++	local floor = cast(from, -UP * (rh + 2))
++	if not floor or from.Y - rh - floor.Position.Y > 0.35 then
++		return false
++	end
++	local dir = ledge.dir
++	local right = dir:Cross(UP)
++	local front = Vector3.new(ledge.wall.X, ledge.topY, ledge.wall.Z)
++	local depth = 0
++	for x = 0.05, Config.VaultDepthMax + 1, 0.05 do
++		local r = cast(front + dir * x + UP * 0.5, -UP)
++		if not r or math.abs(r.Position.Y - ledge.topY) > 0.2 then
++			break
++		end
++		depth = x
++	end
++	for _, x in ipairs({ 0.04, 0.03, 0.02, 0.01 }) do -- the last bit to the back edge
++		local r = cast(front + dir * (depth + x) + UP * 0.5, -UP)
++		if r and math.abs(r.Position.Y - ledge.topY) <= 0.2 then
++			depth += x
++			break
++		end
++	end
++	if depth < 0.1 then
++		return false
++	end
++	local flatten = Vector3.new(1, 0, 1)
++	local toes = {}
++	for _, s in ipairs({ "Left", "Right" }) do
++		local foot = character:FindFirstChild(s .. "Foot")
++		if not foot then
++			return false
++		end
++		toes[s] = foot.CFrame * Vector3.new(0, -foot.Size.Y * 0.5, -foot.Size.Z * 0.5)
++	end
++	local plan = LowVault.plan({
++		front = front, dir = dir, top = ledge.topY, depth = depth, from = from,
++		floor0 = floor.Position.Y, floor1 = land.Y, stand = rh,
++		velocity = root.AssemblyLinearVelocity * flatten,
++		walking = movementAnimations:walkFrame(), toes = toes, turn = root.CFrame.Rotation,
++		contact = function(x, back)
++			local side = (from - front):Dot(right)
++			local r = cast(front + right * x + dir * back + UP * 0.6, -UP * 1.2)
++			if r and math.abs(r.Position.Y - ledge.topY) < 0.12 and math.abs(x - side) < 3 then
++				return r.Position
++			end
++		end,
++	})
++	if not plan then
++		return false
++	end
++	-- room for the arms over the top
++	local over = front * flatten + right * plan.lat + dir * depth * 0.5 + UP * ledge.topY
++	for _, h in ipairs({ 0.9, 1.9 }) do
++		if cast(over + UP * h, right * 1.6) or cast(over + UP * h, -right * 1.6) then
++			return false
++		end
++	end
++	-- the last step may be a little further than the spot that was checked
++	local more = ((plan.finish - land) * flatten):Dot(dir)
++	if more > 0.1 then
++		local _, got = furtherLanding(ledge, land, more + 0.2)
++		if got < more - 0.1 then
++			return false
++		end
++	end
++	character:SetAttribute("VaultContact", plan.contact)
++	character:SetAttribute("VaultStats", string.format("LV01 in %.1f start %.2f foot %s %s toe %.2f time %.3f depth %.2f high %.2f push %.3f touch %.3f let %.3f land %.3f", plan.v0, plan.z0, plan.foot, plan.down and "down" or string.format("in %.3f", plan.plant), plan.toe, plan.time, depth, ledge.topY - floor.Position.Y, plan.events.push, plan.events.touch, plan.events.let, plan.events.land))
++	plan.age = 0
++	movementAnimations:beginVault(plan)
++	vaultProgress = 0
++	local dipped = false
++	local function step(t)
++		plan.age = t
++		vaultProgress = plan.look(t)
++		if t >= plan.events.land and not dipped then
++			dipped = true
++			dipVel = -5 -- the same small dip in the view as before, as the foot lands
++		end
++		return plan.pos(t)
++	end
++	playPath({ { plan.finish, plan.time, Vector3.zero, true, plan.exit, nil, step } }, dir, function()
++		vaultProgress = nil
++		plan.age = nil
++		endMove(plan.exit)
++		speed = math.min(speed, LowVault.PACE)
++	end)
++	return true
++end
++
+ local function doVault(ledge, land)
+  local rh = rootHeight()
+  local keep = math.max(speed, Config.Walk)
+  if keep > Config.Walk + 2 and sprintHeld and grounded() and not ReplicatedStorage.Parkour:GetAttribute("OldVault") and (ReplicatedStorage.Parkour:GetAttribute("SpeedVaultVersion") == "02" and doSpeedVault2 or doSpeedVault)(ledge, land, keep) then
+   return
+  end
++ if keep <= Config.Walk + 2 and ReplicatedStorage.Parkour:GetAttribute("LowVaultVersion") ~= "old" and doLowVault(ledge, land) then
++  return
++ end
+  movementAnimations:beginVault(nil)
+  local from, finish = root.Position, land + UP * rh
+  local delta = finish-from
+@@ -1637,6 +1740,7 @@
+ 	jumpFP:destroy()
+ 	vaultFP:destroy()
+ 	vaultFP2:destroy()
++	lowVaultFP:destroy()
+ 	ContextActionService:UnbindAction("ParkourSprint")
+ 	ContextActionService:UnbindAction("ParkourCrouch")
+ end)

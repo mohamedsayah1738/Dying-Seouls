@@ -1,0 +1,125 @@
+﻿pair,version,run,seconds,pelvis height,pelvis vertical speed,speed over the ground,lowest point of pushing shoe,toe planted,hand on the barrier
+"LEFT foot, 60 frames a second",A  before,S2801,0.1833,1.85,2.129,4.442,-0.0096,1,0
+"LEFT foot, 60 frames a second",A  before,S2801,0.2,1.8674,1.041,4.386,-0.0099,1,0
+"LEFT foot, 60 frames a second",A  before,S2801,0.2167,1.8835,0.966,4.357,-0.0099,1,0
+"LEFT foot, 60 frames a second",A  before,S2801,0.2333,1.8975,0.842,4.324,-0.0097,1,0
+"LEFT foot, 60 frames a second",A  before,S2801,0.25,1.9123,0.884,4.24,-0.0097,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.2667,1.9315,1.153,4.123,-0.0098,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.2833,1.9547,1.395,4.03,-0.0097,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.3,1.9772,1.351,3.918,-0.0098,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.3167,2.002,1.484,3.83,-0.0096,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.3333,2.027,1.508,3.795,-0.0098,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.35,1.9221,-6.287,3.684,-0.0097,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.3667,2.2018,16.753,3.655,0.0967,1,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.3833,2.3743,10.389,3.618,0.2437,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.4,2.5372,9.756,3.567,0.3849,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.4167,2.7,9.749,3.509,0.5236,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.4333,2.8841,11.091,3.5,0.6802,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.45,3.0775,11.577,3.509,0.8348,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.4667,3.2375,9.583,3.509,0.9536,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.4833,3.3372,6.002,3.53,1.0544,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.5,3.4086,4.279,3.509,1.1647,0,1
+"LEFT foot, 60 frames a second",A  before,S2801,0.5167,3.4683,3.575,3.538,1.279,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.1833,1.8632,2.129,4.442,0.0036,1,0
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.2,1.8806,1.041,4.386,0.0033,1,0
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.2167,1.8991,1.112,4.357,0.0034,1,0
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.2333,1.9278,1.725,4.324,0.0036,1,0
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.25,1.9684,2.434,4.24,0.0033,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.2708,2.0326,3.088,4.108,0.0035,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.2833,2.0753,3.411,4.023,0.0036,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.3042,2.1413,3.16,3.902,0.0035,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.3208,2.1743,1.988,3.824,0.0034,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.3375,2.2095,2.109,3.743,0.0037,1,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.35,2.2551,3.642,3.711,0.0422,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.3667,2.363,6.461,3.655,0.1431,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.3833,2.5061,8.624,3.618,0.2869,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.4,2.6305,7.446,3.567,0.4179,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.4208,2.7861,7.48,3.521,0.5787,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.4333,2.909,9.838,3.477,0.6949,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.45,3.0907,10.875,3.509,0.848,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.4667,3.2507,9.583,3.509,0.9668,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.4833,3.3503,6.002,3.53,1.0676,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.5,3.4218,4.279,3.509,1.1779,0,1
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,0.5167,3.4815,3.575,3.538,1.2922,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.1833,1.8197,2.579,4.471,-0.0097,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.2,1.8257,0.356,4.415,-0.0097,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.2167,1.8424,1.0,4.386,-0.0097,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.2333,1.8558,0.811,4.353,-0.0096,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.25,1.8677,0.712,4.298,-0.0098,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.2667,1.882,0.856,4.21,-0.0098,1,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.2833,1.9013,1.16,4.147,-0.0095,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3,1.923,1.299,3.976,-0.0099,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3167,1.9626,2.373,3.889,-0.0088,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3333,1.8379,-7.511,3.853,-0.0098,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3542,2.0532,10.302,3.738,-0.0091,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3708,2.1748,7.322,3.706,0.048,1,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.3875,2.3369,9.709,3.626,0.157,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.4,2.4778,11.268,3.594,0.2706,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.4208,2.6524,8.398,3.568,0.4328,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.4333,2.7655,9.046,3.516,0.55,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.45,2.9236,9.469,3.479,0.7047,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.4667,3.1018,10.669,3.509,0.8525,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.4833,3.2524,9.07,3.5,0.9686,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.5,3.3516,5.942,3.538,1.0698,0,1
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.5167,3.4185,4.006,3.509,1.1812,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.1833,1.844,2.417,4.471,0.0035,1,0
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2,1.8726,1.713,4.415,0.0034,1,0
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2167,1.8882,0.935,4.357,0.0033,1,0
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2333,1.9084,1.213,4.353,0.0033,1,0
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2542,1.9547,2.217,4.275,0.0037,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2708,2.0037,2.954,4.177,0.0035,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.2833,2.0444,3.254,4.023,0.0033,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.3,2.0998,3.314,3.976,0.0033,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.3167,2.1496,2.985,3.859,0.0034,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.3333,2.1811,1.898,3.853,0.0037,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.35,2.2173,2.164,3.713,0.0267,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.3667,2.3037,5.173,3.684,0.103,1,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.3833,2.4287,7.532,3.647,0.2195,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.4,2.5651,8.169,3.567,0.3522,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.4167,2.6867,7.278,3.538,0.4751,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.4333,2.8125,7.582,3.53,0.6074,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.45,2.9954,10.952,3.479,0.7701,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.4667,3.1664,10.238,3.509,0.9032,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.4833,3.2964,7.832,3.53,1.0128,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.5,3.3855,5.336,3.509,1.1175,0,1
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.5167,3.4515,3.949,3.538,1.2301,0,1
+"LEFT foot, 30 frames a second",A  before,T01,0.2,1.8489,0.938,4.355,-0.044,1,0
+"LEFT foot, 30 frames a second",A  before,T01,0.2333,1.8792,0.909,4.252,-0.0441,1,1
+"LEFT foot, 30 frames a second",A  before,T01,0.2667,1.923,1.313,4.02,-0.0438,1,1
+"LEFT foot, 30 frames a second",A  before,T01,0.3,1.9721,1.476,3.842,-0.0439,1,1
+"LEFT foot, 30 frames a second",A  before,T01,0.3333,1.9316,-1.217,3.724,-0.0437,1,1
+"LEFT foot, 30 frames a second",A  before,T01,0.3667,2.3932,13.822,3.596,0.2674,1,1
+"LEFT foot, 30 frames a second",A  before,T01,0.3958,2.6874,10.108,3.54,0.5229,0,1
+"LEFT foot, 30 frames a second",A  before,T01,0.4333,3.0993,10.985,3.503,0.8382,0,1
+"LEFT foot, 30 frames a second",A  before,T01,0.4667,3.3348,7.052,3.523,1.0648,0,1
+"LEFT foot, 30 frames a second",A  before,T01,0.5,3.4576,3.688,3.548,1.2931,0,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.2,1.8745,1.936,4.414,0.0033,1,0
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.2333,1.9121,1.13,4.34,0.0034,1,0
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.2708,2.0101,2.613,4.219,0.0034,1,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.3042,2.1198,3.284,3.962,0.0034,1,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.3375,2.1946,2.246,3.827,0.0037,1,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.3708,2.3435,4.471,3.71,0.1364,1,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.4042,2.611,8.008,3.567,0.4167,0,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.4375,2.8793,8.058,3.519,0.6767,0,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.4708,3.2291,10.506,3.519,0.9492,0,1
+"LEFT foot, 30 frames a second",B  corrected,Tfinal,0.5042,3.411,5.444,3.509,1.1599,0,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.2,1.8333,1.48,4.414,-0.0437,1,0
+"RIGHT foot, 30 frames a second",A  before,TR01,0.2333,1.8619,0.858,4.326,-0.0439,1,0
+"RIGHT foot, 30 frames a second",A  before,TR01,0.2667,1.8969,1.048,4.167,-0.0439,1,0
+"RIGHT foot, 30 frames a second",A  before,TR01,0.3,1.9421,1.358,3.959,-0.0439,1,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.3333,1.9967,1.641,3.798,-0.0437,1,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.3667,2.17,5.189,3.684,0.0801,1,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.4,2.4767,9.208,3.578,0.3654,0,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.4333,2.839,10.882,3.505,0.6632,0,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.4667,3.2133,11.204,3.509,0.9294,0,1
+"RIGHT foot, 30 frames a second",A  before,TR01,0.5,3.381,5.038,3.519,1.1416,0,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.2042,1.8861,1.379,4.386,0.0034,1,0
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.2375,1.941,1.65,4.311,0.0036,1,0
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.2708,2.0385,2.929,4.15,0.0036,1,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.3042,2.1462,3.224,3.933,0.0035,1,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.3375,2.2129,2.003,3.783,0.0034,1,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.3708,2.4131,6.012,3.666,0.2018,1,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.4042,2.6729,7.779,3.567,0.4815,0,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.4375,2.9746,9.058,3.505,0.7586,0,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.4708,3.2855,9.336,3.519,1.0018,0,1
+"RIGHT foot, 30 frames a second",B  corrected,TRfinal,0.5,3.4284,4.895,3.512,1.189,0,1

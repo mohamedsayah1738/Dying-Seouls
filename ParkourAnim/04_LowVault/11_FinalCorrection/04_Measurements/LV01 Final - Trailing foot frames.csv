@@ -1,0 +1,5 @@
+﻿pair,version,run,first frame over 0.05 (s),deepest frame (s),deepest overlap,last frame over 0.05 (s),frames over 0.05
+"LEFT foot, 60 frames a second",A  before,S2801,0.750,0.950,0.321,1.017,17
+"LEFT foot, 60 frames a second",B  corrected,L2.8 final,-,0.900,0.041,-,0
+"RIGHT foot, 60 frames a second",A  before,R2.8 01,0.771,0.967,0.336,1.017,16
+"RIGHT foot, 60 frames a second",B  corrected,R2.8 final,0.933,0.933,0.055,0.933,1

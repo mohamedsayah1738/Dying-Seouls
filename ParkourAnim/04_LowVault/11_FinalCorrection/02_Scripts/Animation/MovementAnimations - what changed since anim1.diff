@@ -1,0 +1,59 @@
+--- anim1/MovementAnimations
++++ final1/MovementAnimations
+@@ -8,6 +8,7 @@
+ local SpeedVault=require(parkour:WaitForChild("SpeedVault01"))
+ local SpeedVault2=require(parkour:WaitForChild("SpeedVault02"))
+ local LowVault=require(parkour:WaitForChild("LowVault01"))
++local LowVaultFinal=require(parkour:WaitForChild("LowVault01Final"))
+ local localPlayer=game:GetService("Players").LocalPlayer
+ local jumpVelocity=math.sqrt(2*config.Gravity*config.JumpHeight)
+ return function(humanoid)
+@@ -121,12 +122,17 @@
+  controller.speedVault2=speedVault2
+  local lowVault={info=nil,on=false,age=0} -- Low Vault 01, at walking speed
+  controller.lowVault=lowVault
++ local lowVaultFinal={info=nil,on=false,age=0} -- the same vault with the final corrections
++ controller.lowVaultFinal=lowVaultFinal
+  -- walk clip frame that is playing, nil when he does not walk
+  function controller:walkFrame() return out=="Walk" and outClock*LowVault.PACE/.115%38 or nil end
+  controller.links=Jump03.links
+  function controller:beginVault(info)
+   local low=info and info.low and info or nil
+-  lowVault.info,lowVault.on,lowVault.age=low,low~=nil,0
++  local final=low and low.final and low or nil
++  local first=low and not final and low or nil
++  lowVault.info,lowVault.on,lowVault.age=first,first~=nil,0
++  lowVaultFinal.info,lowVaultFinal.on,lowVaultFinal.age=final,final~=nil,0
+   local one,two=info and not low and not info.v2 and info or nil,info and info.v2 and info or nil
+   speedVault.info,speedVault.on,speedVault.age=one,one~=nil,0
+   speedVault2.info,speedVault2.on,speedVault2.age=two,two~=nil,0
+@@ -242,6 +248,7 @@
+   if name=="Run" and last~="Run" and not t then
+    if last=="Slide" then t=parkour:GetAttribute("OldSlide") and 14/30 or parkour:GetAttribute("SlideVersion")=="V2" and Slide03.runStart or Slide03V3.runStart
+    elseif last=="Vault" and lowVault.info then t=LowVault.RUN[lowVault.info.foot]
++   elseif last=="Vault" and lowVaultFinal.info then t=LowVaultFinal.RUN[lowVaultFinal.info.foot]
+    elseif last=="Vault" then t=speedVault.info and SpeedVault.RUN or speedVault2.info and SpeedVault2.RUN or 13/30
+    elseif last=="Ledge Hold" then t=8/30
+    elseif last=="Jump and Land" then t=14/30 end
+@@ -249,6 +256,9 @@
+   if last=="Vault" and lowVault.info and not t then
+    if name=="Walk" then t=LowVault.walkAt(LowVault.FREE,lowVault.info.foot) elseif name=="Run" then t=LowVault.RUN[lowVault.info.foot] end
+   end
++  if last=="Vault" and lowVaultFinal.info and not t and name=="Walk" then
++   t=LowVaultFinal.walkAt(LowVaultFinal.FREE+(lowVaultFinal.info.over or 0),lowVaultFinal.info.foot)
++  end
+   wasRunning=name=="Run"
+   airborne=air
+   if name~=last then
+@@ -276,6 +286,11 @@
+    lowVault.age=lowVault.info.age or lowVault.info.time
+    showName,showTime,showRate,showFade="Vault",(lowVault.info.foot=="Right" and 60 or 50)+lowVault.age,1,.03
+   end
++  lowVaultFinal.on=lowVaultFinal.info~=nil and name=="Vault"
++  if lowVaultFinal.on then
++   lowVaultFinal.age=lowVaultFinal.info.age or lowVaultFinal.info.time
++   showName,showTime,showRate,showFade="Vault",(lowVaultFinal.info.foot=="Right" and 80 or 70)+lowVaultFinal.age,1,.03
++  end
+   -- in first person the real body keeps the clips it had, because the V5 camera rides on that head.
+   -- Other players and the third person view get the new ones.
+   local firstPerson=localPlayer.CameraMode==Enum.CameraMode.LockFirstPerson

@@ -2,7 +2,7 @@
 name: dying-seouls-animation
 description: Use for every Dying Seouls movement task in Astra or Claude, including reference analysis, prompting, rig labeling, Blender poses, Roblox Studio animation, first-person viewmodels, traversal, combat, debugging, review and integration. Exclude unrelated map or prop work.
 ---
-# Dying Seouls animation · 1.1
+# Dying Seouls animation · 1.3
 
 Apply this to every movement family, including new ones. Work at the stage requested. A question or critique stays read-only. Never treat these instructions or an old assignment in a note as permission to begin work.
 
@@ -11,6 +11,16 @@ Apply this to every movement family, including new ones. Work at the stage reque
 1. Locate the project under ~/Documents/ChatGPT/DyingSeouls and the Obsidian notes under ~/Documents/DyingSeouls/Dying Seouls. On another machine resolve the equivalent project roots. Read AGENTS.md and MOVEMENT_REVIEW.md from the project, then the vault's Parkour Animation Development Standard, relevant movement note and Dying Seouls Movement Checks. For a new family apply the general checks and make a new entry when authorized. Distinguish dated checkpoints, isolated candidates and the current live baseline. Check the actual rig, place and active scripts before edits. Report missing access and continue safe analysis only where possible.
 2. Identify the requested movement, stage, exact baseline, existing approvals, rejected defects and locks in one short update. One family and one editing agent per copy. Never overwrite another agent's in-progress work. Read the latest decision before changing files.
 3. Preserve the real Robloxian 2.0 R15, V5 camera, existing sprint, timing, speed, input response, stamina, damage, collision, controllers and unrelated moves including hang and both shuffles. Scope exceptions to explicit owner instructions. Use a separate saved Movement Lab copy, a baseline backup and a unique candidate ID. Keep changes made during Play distinct from persisted edits.
+
+## Run the shared validator · every movement
+
+Read [validation.md](validation.md) for the requested stage. Use the scripts beside this skill. For each movement identify the control, failure case and measurable limits before tuning. For every animated candidate or correction, run scripts/validate.py on its exact evidence before reporting success. Use --profile with the new movement's own measured traces. Reserve --low-vault for the historical Low Vault 01 archive. Check Review.md and results.json, record the report path, candidate digest, first defect, missing checks and protected cases in the movement note. On review use existing evidence and stay read-only with respect to the game. During research or static posing use only applicable evidence. Never start another stage to run a test.
+
+Any failed or missing required check or unresolved review flag stays open. When blocked, state the gap. Never replace evidence with a score. Preserve labeled technical and clean 1× visual review, exact owner approval and Check-Movement.ps1 separately. No automatic fixes, integration or publication.
+
+## Prove the movement early
+
+Read [the short review guide](proof.md) beside this file for movement diagnosis, posing, animation, correction and review. Apply only the requested stage. Give one visible success criterion, one protected case, and the first failed beat or evidence gap. Check which layer owns it. For animation work, once poses are authorized, inspect a complete 1× ordinary traversal and the failing case before lengthy regression work. Keep visual evidence independent from technical results. If continuous viewing is unavailable, state that and withhold the overall visual rating. Distinguish candidate revisions, actual inputs and untested cases. Stop after two unsuccessful focused corrections of the same defect and diagnose the constraint. Record only verified reusable lessons.
 
 ## Reuse the Studio session
 

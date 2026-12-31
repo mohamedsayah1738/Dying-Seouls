@@ -1,0 +1,22 @@
+Case,How,What should happen,Status
+ordinary,"Walk in, Space at about 2.7, straight, left hand, 60 frames","Safety vault, all supports hold",waits for the animation
+late,"Walk in, Space at about 1.4",The hardest close start. Vaults cleanly or refuses,waits for the animation
+early,Space at more than 3.4,Plain jump as today,waits for the animation
+very-close,"Standing at the barrier, closer than 0.6",Vault from standing or today's fallback,waits for the animation
+left-foot,"Left foot pushes, left hand",Safety vault,waits for the animation
+right-foot,"Right foot pushes, right hand","Mirrored safety vault, thumb the right way round",waits for the animation
+angle-left,25 degrees from the left,Supports stay on the top,waits for the animation
+angle-right,25 degrees from the right,Supports stay on the top,waits for the animation
+high-2,"2 high, 1.4 deep",Safety vault,waits for the animation
+deep-3,"3 high, 3 deep",To decide: more steps or refuse,waits for the animation
+rail,"3 high, 0.5 deep",Refuse: the sole has no room,waits for the animation
+wall-beside,Wall next to the free arm,Arm stays out of the wall or refuse,waits for the animation
+short-landing,Little floor behind,"Safety vault if the last step fits, or refuse",waits for the animation
+blocked-landing,Wall right behind,"Refuse, jump as today",waits for the animation
+walk-on,Keeps walking,Walk goes on from the left foot,waits for the animation
+hold-sprint,Shift held while landing,"Runs on, landing foot stays",waits for the animation
+release,W let go in SV05,Finishes and stands,waits for the animation
+three-in-row,Three barriers,Same each time,waits for the animation
+switch-view,"First to third person in SV05, and back",No left over limbs,waits for the animation
+no-stamina,Stamina 0,As today,waits for the animation
+fps-30,Ordinary case at 30 frames,Same limits,waits for the animation

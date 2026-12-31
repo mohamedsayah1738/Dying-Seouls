@@ -14,6 +14,15 @@ tags: [dying-seouls, animation, skill]
 
 [[Dying Seouls Movement Checks]] · [[Parkour Animation Development Standard]] · [[Animation Research - 25 TikToks]] · [[Animation Research - Reference prompt kit]]
 
+> [!important] Animation validator · skill 1.3
+> For every animated candidate run the shared validator on its own evidence. Use the control and the failure case first. Report technical gaps separately from 1× visual judgment. The historical Low Vault command is only for that archive. See [[Skills/dying-seouls-animation/validation|Validator instructions]] · [[Animation validation — Low Vault 01 evidence|Low Vault results]]
+
+## Visual review
+
+[[Claude animation research - findings and tests|Research, sources and evaluation]] · [[Low Vault 01 - Claude review exercise|Copy the read-only test]] · [[Skills/dying-seouls-animation/proof|Review guide]] · [9.6-second review](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/AnimationQuality/LowVault01-review-1x.mp4)
+
+Use one ordinary case and the first visible failure. Identify the responsible layer and show an early 1× comparison before scaling up testing. Existing approvals and movement stages remain in force. A sampled review leaves the visual decision open.
+
 ## Start a fresh chat
 
 > Use dying-seouls-animation for this movement. Read the current movement note, identify the approved baseline and protected settings, and tell me the first visible failure with a timestamp. Work only at the stage I request. Show what is known, what is inferred and what is missing. Keep the shared game untouched unless I explicitly authorize that exact candidate.
@@ -41,3 +50,9 @@ For corrections give the failed event and view, desired visible change and behav
 ## Shared instructions
 
 ![[Dying Seouls/Skills/dying-seouls-animation/SKILL]]
+
+## Applied research · Low Vault 01
+
+[[Claude animation research - public demos and Low Vault evidence|Developer talks, creator prompts, forums and measured findings]] · [1× video and frame controls](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/AnimationQuality/Low%20Vault%20-%20review%20desk.html) · [Independent Claude test](file:///C:/Users/digit/Documents/ChatGPT/DyingSeouls/AnimationQuality/Claude%20-%20first%20review%20test.txt)
+
+Use the test before sharing the findings if you want an independent diagnosis. This study grants no authorization to edit or integrate a movement.

@@ -1,0 +1,17 @@
+LOW VAULT 01, ANIMATED CANDIDATE lowvault01-anim1
+Awaiting animation review. Not in the main game, nothing published.
+
+TRY IT
+Open 05_TestPlace\DyingSeouls_MovementLab_LowVault01_Animated.rbxl and press Play.
+2 goes to the vault. Walk (W, no Shift) and press Space 2.5 to 3 studs before it.
+N switches: A earlier walking vault, B Low Vault 01. V changes the view. L opens the labels.
+
+GO BACK
+Quick, while playing: press N, so it says A.
+For good: close the Animated place and open DyingSeouls_MovementLab_LowVault01_Test.rbxl from the same folder. It was not touched
+(md5 1f4ac1fbf5ad7a1ef4f495c049d39853). Delete the Animated file if you do not want it. Nothing else has to be undone.
+
+WHAT IS NEW IN THE PLACE
+New: LowVault01, LowVault01Data and LowVaultFP in ReplicatedStorage.Parkour, LowVaultKey_TESTONLY in StarterPlayerScripts.
+Changed by adding lines: ParkourClient, MovementAnimations, PosePlayer. The .diff files in 06_Scripts\Animation show every line.
+The other 102 scripts are the same as in the rollback.

@@ -1,0 +1,39 @@
+--- ../sv02/Scripts/PosePlayer.lua	2026-12-29 16:20:29.000000000 -0600
++++ new/PosePlayer.lua	2026-12-30 01:26:33.815125625 -0600
+@@ -8,6 +8,7 @@
+ local Slide03V3=require(script.Parent:WaitForChild("Slide03V3"))
+ local SpeedVault=require(script.Parent:WaitForChild("SpeedVault01"))
+ local SpeedVault2=require(script.Parent:WaitForChild("SpeedVault02"))
++local LowVault=require(script.Parent:WaitForChild("LowVault01"))
+ 
+ local function read(name)
+  if cache[name] then return cache[name] end
+@@ -72,9 +73,9 @@
+  local unduck -- the crouch before it was lowered, so a change of clip does not lower it twice
+  function player:set(name,t,s,duration)
+   if name=="Vault" and t and t>=10 then
+-   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=(t>=40 or t>=20 and t<30) and "Right" or "Left",two=t>=30} vaultOut=nil end
++   if not vaultFrom then vaultFrom={name=active,clock=clock,rate=rate,pose=table.clone(last),age=t%10,foot=(t>=60 or t>=40 and t<50 or t>=20 and t<30) and "Right" or "Left",two=t>=30 and t<50,low=t>=50} vaultOut=nil end
+   elseif vaultFrom then
+-   vaultOut=(name=="Run" or name=="Walk") and vaultFrom.begun and 0 or nil
++   vaultOut=(name=="Run" or name=="Walk" or vaultFrom.low and name==nil) and vaultFrom.begun and 0 or nil
+    vaultFrom=nil
+    if vaultOut then duration=.001 end
+   elseif active~=name then vaultOut=nil end
+@@ -599,7 +600,7 @@
+  local function vaultPose(dt)
+   footAnchor=nil
+   local f=vaultFrom
+-  local kind=f.two and SpeedVault2 or SpeedVault
++  local kind=f.low and LowVault or f.two and SpeedVault2 or SpeedVault
+   if not vaulters[kind] then vaulters[kind]=kind.new(character,humanoid,root,links) end
+   vaulter=vaulters[kind]
+   if not f.begun then
+@@ -611,6 +612,7 @@
+      if not sprint then sprint=makeSprint(character,humanoid,root,links,read("Run")) end
+      if sprint then return sprint:sample(f.clock+age*f.rate,f.rate,1/60,0) end
+     end
++    if f.low and f.name=="Walk" then return walk02(character,humanoid,root,links,read("Walk"),f.clock+age*f.rate) or f.pose end
+     return f.pose
+    end
+    vaulter:begin(info)

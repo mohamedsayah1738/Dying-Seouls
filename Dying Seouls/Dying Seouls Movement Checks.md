@@ -4,6 +4,9 @@ tags: [dying-seouls, animation, qa]
 ---
 # Movement checks by family
 
+> [!important] Animation validator · skill 1.3
+> For every animated candidate run the shared validator on its own evidence. Use the control and the failure case first. Report technical gaps separately from 1× visual judgment. The historical Low Vault command is only for that archive. See [[Skills/dying-seouls-animation/validation|Validator instructions]] · [[Animation validation — Low Vault 01 evidence|Low Vault results]]
+
 > [!important] Labeled working avatar · v2
 > Use the labeled Robloxian 2.0 R15 from setup through every technical demo. Character-left blue and right orange, explicit text at knees, feet, elbows and other joints, visible FRONT and contact markings. Require labeled proof before posing and a labeled 1× diagnostic for motion. Pair it with a clean check of the same rig. The regular dressed avatar alone cannot satisfy this review. Keep overlays out of gameplay and exports. See [[Character Animation — Rig Labeling and Debug Standard]] and [[Dying Seouls — Claude movement prompts]].
 
@@ -95,6 +98,12 @@ tags: [dying-seouls, animation, qa]
   - Look at a planted arm from the front too. From the side a folded elbow can look fine.
   - Hide the neighbour figures when filming a row of poses. Their hands get into the picture.
   - Test place figures far from the player may not be loaded. Load them before filming.
+- Learned from [[Safety Vault 02 — Reference, Poses and Testing]], still poses only:
+  - In a safety vault the top shoe leaves before the hand. Check that order against full footage first.
+  - Look from above with the upper body hidden. That shows whether the leg really has room between hand and shoe.
+  - Measure the sole against the depth of the top. A 1.2 sole does not fit on a rail.
+  - Compare barrier height with hip height, for the footage and for our body. A box at hip height and one at chest height are different moves.
+  - In first person the head can be past both supports. Then nothing shows without a forced look down.
 
 ## Catch, hang, shuffle, release
 

@@ -1,0 +1,32 @@
+--- anim1/LowVaultFP
++++ final1/LowVaultFPFinal
+@@ -1,9 +1,9 @@
+--- First person for Low Vault 01. Client only, drawn from copies of the real arms and legs. The V5 camera is only read.
++-- First person for Low Vault 01 with the final corrections. Client only, drawn from copies of the real arms and legs. The V5 camera is only read.
+ -- The supporting hand is on the same spot of the barrier as in third person. Its shoulder and the other limbs hang from the eye.
+ -- The real body is hidden meanwhile, in this player's own view only. Others see the normal body.
+ local Players=game:GetService("Players")
+ local RunService=game:GetService("RunService")
+-local LowVault=require(script.Parent:WaitForChild("LowVault01"))
++local LowVault=require(script.Parent:WaitForChild("LowVault01Final"))
+ local sm=LowVault.smooth
+ local M={}
+ M.__index=M
+@@ -22,7 +22,7 @@
+ function M.new(character,humanoid,root,state,links)
+  local self=setmetatable({},M)
+  self.character,self.humanoid,self.root,self.state,self.linksOf=character,humanoid,root,state,links
+- self.id="LowVaultFirstPerson"
++ self.id="LowVaultFirstPersonFinal"
+  RunService:BindToRenderStep(self.id,Enum.RenderPriority.Last.Value+62,function(dt) self:draw(dt) end)
+  return self
+ end
+@@ -30,7 +30,7 @@
+ function M:build()
+  local c=self.character
+  local model=Instance.new("Model")
+- model.Name="FirstPersonLowVault"
++ model.Name="FirstPersonLowVaultFinal"
+  local h=Instance.new("Humanoid")
+  h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+  h.RigType=Enum.HumanoidRigType.R15 -- clothes only draw on R15 limbs with this set

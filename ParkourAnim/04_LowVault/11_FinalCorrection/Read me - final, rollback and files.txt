@@ -1,0 +1,29 @@
+LOW VAULT 01, FINAL CORRECTIONS lowvault01-final1
+Awaiting final visual review. Not in the main game, nothing published.
+
+TRY IT
+Open 04_LowVault\05_TestPlace\DyingSeouls_MovementLab_LowVault01_Final.rbxl and press Play.
+2 goes to the vault. Walk (W, no Shift) and press Space 1.4 to 3 studs before it.
+N switches: A the animated vault from before, B the final corrections. It starts on B.
+V changes the view. The labeled avatar is on when you start. Z turns it off for the clean look, L opens all its switches.
+
+GO BACK
+Quick, while playing: press N, so it says A.
+For good: close the Final place and open DyingSeouls_MovementLab_LowVault01_Animated.rbxl in the same folder. It was not touched
+(md5 d544ef2219fefbc37e279af381cafa0b). Delete the Final file if you do not want it. Nothing else has to be undone.
+Only the scripts: put ParkourClient, MovementAnimations, PosePlayer and LowVaultKey_TESTONLY back from 04_LowVault\06_Scripts\Animation
+and delete LowVault01Final, LowVault01FinalData and LowVaultFPFinal.
+
+WHAT IS NEW IN THE PLACE (md5 051b8731a90e5e0bb7e14650b61a9bcf)
+New: LowVault01Final, LowVault01FinalData, LowVaultFPFinal in ReplicatedStorage.Parkour.
+Changed: ParkourClient, MovementAnimations, PosePlayer, LowVaultKey_TESTONLY. The .diff files in 02_Scripts\Animation show every line.
+The other 105 scripts are the same as in the Animated place, LowVault01, SpeedVault01 and SpeedVault02 too.
+
+FILES
+Low Vault 01 - Final correction review.pdf   the report
+01_Blender       the vault on the labeled avatar. Frames 1 to 135 left foot, 201 to 335 right foot, 400 left and right check, from 501 a late press
+02_Scripts       the scripts in the place, what changed, and the test and build tools
+03_Recordings    the six videos, 06 in first and third person
+04_Measurements  every run, before and after, test results, protected movements, plots
+05_Sheets        frames side by side
+06_Labeled       labeled avatar and the left and right check

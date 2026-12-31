@@ -1,0 +1,600 @@
+{
+  "movement": "Safety Vault 02",
+  "candidate": "safetyvault02-poses1",
+  "created": "2026-12-31T02:24:22.423908+00:00",
+  "inputs": {
+    "/mnt/user-data/uploads/Documents--DyingSeouls/Dying Seouls/Skills/dying-seouls-animation/scripts/validate.py": "f7b0ec34b344d3e6bc7e401fe503d80b39c3f663e505cef16ec3185540e0f93d",
+    "/mnt/user-data/outputs/safety/09_Validation/safetyvault02_profile.json": "79736b4e807a55a70b9f921f23e0700dd8135b75ee2b2e5f1717abeabb26b6a6",
+    "/mnt/user-data/outputs/safety/05_TestPlace/DyingSeouls_MovementLab_SafetyVault02_Test.rbxl": "9b295079fce1d6669ed22a74923b154b9d8a5a007129299a52946629ad3728ed",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Mixamo_Run_Preview_-_Robloxian_2_0_Animate.lua": "49eab7530cfc33b8af13b995ae1fa87f482a489b6d108ec2410d12dd19b720f0",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_CameraModeToggle.lua": "6f3603126f93b52100b533c9232d1a62543393fc11ff9e07e134f7eba33a70ae",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_ParkourObservers.lua": "62e6f8a7e8e655bc7d47c41f92efde6985344219f84564cec6838aafdcf8511e",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_AnimTestCam.lua": "6d5312bf5cd40e42a45bd3fef3ad17d28231c54a97765a490dc6438af7a439e6",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_SeochonOptics.lua": "ed2c909e6634a57c2feb56c590aefcfca10a28909b5754840f30bfc093516c5e",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_ArmsV6Toggle.lua": "ac3e366272d237d32c42e011bca8aa276a8fbac4ee1f5a63660eec3a491aba22",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_V6dTestTools_TESTONLY.lua": "fc8d1ff9469524f09f83845cfc5391c3b9f8b82c7d4cbe00c68d53b1bd6c49ed",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_LabNavigation.lua": "0e710e21ebad06ae9b6991b05be412a9267cd43dfda889a3cac6908a9ff00d0a",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_AnimationDebugClient.lua": "78dce3e90008c216f400a41dbf2ea96dd52fa93a34b554814c8c8eb91d18a45b",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_SlideCompareKey_TESTONLY.lua": "029814f8cca018e71db9f141b6c1cf48c7bebf60ffa94d08bf6683b495bd8523",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_VaultPoseKey_TESTONLY.lua": "57505b47b2e22c91bd4f441356beb14d505c65f5cd2c3d79bd9e640b172c5935",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_VaultCompareKey_TESTONLY.lua": "b7e479c90df788d4f0e7b88de5a0813fbd063713c52fd6c1c0cd23f84c2b2e65",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterCharacterScripts_ParkourClient.lua": "1d6ff59bdb4ef1b5a9459224d26b108c77faa91343256e90a1166be868e837cd",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterCharacterScripts_FirstPersonBody.lua": "c29d2680fb6f549674bc97891ff30b96b01c4ec50cdf78c5bb7469350087e6b8",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterCharacterScripts_Animate.lua": "18df8ccb6bc4100caf3ac78a6e344162e1563e53bebb1ac4e8baa8ad2b4cc7cd",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterPlayerScripts_LowVaultKey_TESTONLY.lua": "ee6115822941fcbada3105beae8b4fc0185c82e07bc4a0212224a0ce84f8d3f5",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/StarterCharacterScripts_MovementAnimations.lua": "62c315d46d803ebd2f98caaf1efd793ce212bc90f311b03f09dfc9ebcf83ff5a",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Config.lua": "875a98af1708621d00a319af33d4b88db6aa3592c85adc3cff422db78acc7df4",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_PosePlayer.lua": "d5cb81d579eaec718d8733acbdfa59f80d60f1edb59cbe5e9c8e3f4fab00e190",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Sprint09.lua": "4f0a77b1359d1c08db86381f879da4d42bc12b8d2eb22cf3bd1a95e63eb6414d",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Walk02.lua": "478fb76bc69e073c4b3c5332332df11089f2a9dfa95722c2d392263b0336bf12",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Jump02.lua": "2b3f23291057e6f7ceed46c0751ef8d49bbd87092a9de31bb1f7e89412b89fb5",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Traversal02.lua": "46b4a6011ff7e0a7da8aacfe03ea5c671ee4fa8a3f92ed737de55b80e9646aa6",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_FirstPersonV5.lua": "4a2be635dfe1d348838c236db8fbe4fa8647bf356987b9a61f05f5d415f2ef66",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_FPArmMeshes.lua": "5f892c921ab52a1e1eac5ab1454fc4eb56b1396a165bcb7b9566a3263f58ed93",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_JumpPoses.lua": "4e968d2fa17b17830a595aafcfacddcd8146c60368e922f78b40a35b73396a4f",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_JumpPoseData.lua": "48b2251751f29dfcbddde9b955da1556e0e1aceeaa52724fbac6a5630a8ba416",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Jump03.lua": "c2ce6f7495e775a79ce39192834bef9a58a6d81653b5ed7e09b02b7f42af4ea7",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_JumpFP.lua": "bfc3e4117d1b5be8aced75163e13eb858410f8930958b6211858324afc983faa",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Slide03.lua": "3c32767d713ef711589250fa7ad701b45e9d893004b9ad37e83b4dd227ad5a21",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Slide03Data.lua": "ca38434a56f7456f629c838d1ab3cdf42aaf08e8cd2293c8c51f0688e7a3b871",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Slide03V3.lua": "c094368c8c984bba3764813d0e28f7a47cec94808a40ab7b9f441a92f43ea070",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_Slide03V3Data.lua": "fff46f0f8ad93fe601987d4c829b930d211126f9c55333612c6f5798c2693f4d",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_SlideClearance.lua": "1f0b235a6555f11d9e1f0041cafc5a73038002ebd6ebacf7a71774d59792cc91",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_SpeedVault01.lua": "2fe43d6c5266901f57e135e8650c9bd8d9f9f9e058f1f8f1b6b3ac0d1962ee4d",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_SpeedVault01Data.lua": "346754aebbb2fadc25ef9c3e631cf2fbc0f83e1a9afd3a176dd04f1e4c687aaf",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_VaultFP.lua": "6d18ff2c4dc7a6a82f6032f56964b2b08f3f174c01f52410b48b02dc054cd5d3",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_SpeedVault02.lua": "9901c23181ad4cdd4b826adcb223aab5e4e9c1c56919f32ec7fc98dbf641f6ae",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_SpeedVault02Data.lua": "a3c00a88e3b27f1faafea858a91672f0eb8dc63c0c7bfb37b5ad3d8c7f7d0448",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_VaultFP2.lua": "045a15b4b14a96b5fa70b0a6dd07e3dcd8fdb7c0f48102492595ec7d2a1a6403",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/AnimTestTools.lua": "4d67c4930cbc631131bde6be184e4e6465d87f454061d7613b2a38f72fe0c984",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/SeochonLighting.lua": "69d4c598ce0ded562c771f02e9f704ec88f405b182140559efbc493865d12250",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/JumpTest_TESTONLY.lua": "51f15226463341be4ea6121facc8ba96dd7bf6e74d2cf2d15502852f4b95f2e5",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_DebugConfig.lua": "ac9d3edb0ee7aadd4660d041c7608d6b65925a8db249a6c0b4ce63789e5edfaf",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_BodyColors.lua": "a4d8d24d07b414683af2542f649c5fc9ba7579856a4621f912caef73b4540ebe",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_BodyLabels.lua": "187ae8d4ce15fc96ddc3d84d229422a8e8852716dd6ddb678ed4829a6a43ce89",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_DirectionMarkers.lua": "38a5063d5eb967f00e3bc65e568068f8a4a98a7004f952c802d42a7cd49caa31",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_JointVisualizer.lua": "5c9b9420db3045806a0cd9192d45dbb3ebcd38adf33b95291316ba588cf3ab9f",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_ContactVisualizer.lua": "92b9494f4ac5de99db81b3b06fd8eca8a709b03ffe9eb907f2626f0718f9a0aa",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_DebugRig.lua": "bc7bbdde1611518f27971f6b8bbebd5c4873acdb554ac2f9123153bbca2de9dd",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_AnimationDebug_MeshPoints.lua": "718e8ff62f04f8234128bcac7c0edeed98929c2d9667dcf0996ad293529c4a87",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_VaultPoseData.lua": "55ae6cfa907a515aa729f20479993c8c365d00b78c06c239be5e0200bb9102d3",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_VaultPoseData2.lua": "caccc144ba12eff1025dca4f654671303f381a86fb5a904d0c8593172ea6c08a",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Development_LowVaultPoseData.lua": "fb20ecf5f92fb8eff9f83a6e1943535884cac93f1e4bc132143383c5ad6ed578",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVault01.lua": "bd900c7a2d737efd2254d199e8669f8c99074c5f8ff89b8d410309342e293df4",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVault01Data.lua": "25600795078bdf4533ca58644da2ae253d60d9e9b387c324a685c98ec67be7d2",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVaultFP.lua": "05537cc81fa59273729b4f3a89643b2a3d5f0dd43e203dd4eba0e2d6ef1bfbca",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVault01Final.lua": "971e9bb1ee91ce870565d1a569a796438681198e886c5156ce15b03ca2971d8a",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVault01FinalData.lua": "0cf9969910e28afe8afb1e9237c2183e0f8382240307a7b4625086b797f8d72f",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Parkour_LowVaultFPFinal.lua": "128857137124760fb80544f24c0f3e46a2b42f206cb57469f4a81c7451d14543",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Pilot_SeochonVilla01_ApartmentDoors.lua": "ebdb02acd85029226e203600b7a941c4598057c91aade8551437909b230e31a2",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/Pilot_SeochonDuplex04_ApartmentDoors.lua": "ebdb02acd85029226e203600b7a941c4598057c91aade8551437909b230e31a2",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/ParkourServer.lua": "5aa0cd7ba5851d5c9ba09c5069ac7cff07040567681072011f954fd5a279fa9f",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/AvatarSetup.lua": "924fa41260f9953c27bcdac5b16f991a2d309469bb48fadd5f7be7aafc7426a5",
+    "/mnt/user-data/outputs/safety/09_Validation/protected/ParkourMotionRelay.lua": "17c50df8c09a67e4d85a0e01ea934188e626fbe70dfff0091be2827ec83737b9"
+  },
+  "checks": [
+    {
+      "case": "Protection",
+      "check": "protected/Mixamo_Run_Preview_-_Robloxian_2_0_Animate.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_CameraModeToggle.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_ParkourObservers.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_AnimTestCam.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_SeochonOptics.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_ArmsV6Toggle.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_V6dTestTools_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_LabNavigation.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_AnimationDebugClient.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_SlideCompareKey_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_VaultPoseKey_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_VaultCompareKey_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterCharacterScripts_ParkourClient.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterCharacterScripts_FirstPersonBody.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterCharacterScripts_Animate.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterPlayerScripts_LowVaultKey_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/StarterCharacterScripts_MovementAnimations.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Config.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_PosePlayer.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Sprint09.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Walk02.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Jump02.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Traversal02.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_FirstPersonV5.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_FPArmMeshes.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_JumpPoses.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_JumpPoseData.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Jump03.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_JumpFP.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Slide03.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Slide03Data.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Slide03V3.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_Slide03V3Data.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_SlideClearance.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_SpeedVault01.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_SpeedVault01Data.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_VaultFP.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_SpeedVault02.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_SpeedVault02Data.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_VaultFP2.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/AnimTestTools.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/SeochonLighting.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/JumpTest_TESTONLY.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_DebugConfig.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_BodyColors.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_BodyLabels.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_DirectionMarkers.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_JointVisualizer.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_ContactVisualizer.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_DebugRig.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_AnimationDebug_MeshPoints.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_VaultPoseData.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_VaultPoseData2.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Development_LowVaultPoseData.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVault01.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVault01Data.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVaultFP.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVault01Final.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVault01FinalData.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Parkour_LowVaultFPFinal.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Pilot_SeochonVilla01_ApartmentDoors.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/Pilot_SeochonDuplex04_ApartmentDoors.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/ParkourServer.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/AvatarSetup.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "Protection",
+      "check": "protected/ParkourMotionRelay.lua",
+      "status": "OK",
+      "detail": "Matches baseline"
+    },
+    {
+      "case": "ordinary",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/ordinary.csv'"
+    },
+    {
+      "case": "late",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/late.csv'"
+    },
+    {
+      "case": "early",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/early.csv'"
+    },
+    {
+      "case": "very-close",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/very-close.csv'"
+    },
+    {
+      "case": "left-foot",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/left-foot.csv'"
+    },
+    {
+      "case": "right-foot",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/right-foot.csv'"
+    },
+    {
+      "case": "angle-left",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/angle-left.csv'"
+    },
+    {
+      "case": "angle-right",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/angle-right.csv'"
+    },
+    {
+      "case": "high-2",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/high-2.csv'"
+    },
+    {
+      "case": "deep-3",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/deep-3.csv'"
+    },
+    {
+      "case": "rail",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/rail.csv'"
+    },
+    {
+      "case": "wall-beside",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/wall-beside.csv'"
+    },
+    {
+      "case": "short-landing",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/short-landing.csv'"
+    },
+    {
+      "case": "blocked-landing",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/blocked-landing.csv'"
+    },
+    {
+      "case": "walk-on",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/walk-on.csv'"
+    },
+    {
+      "case": "hold-sprint",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/hold-sprint.csv'"
+    },
+    {
+      "case": "release",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/release.csv'"
+    },
+    {
+      "case": "three-in-row",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/three-in-row.csv'"
+    },
+    {
+      "case": "switch-view",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/switch-view.csv'"
+    },
+    {
+      "case": "no-stamina",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/no-stamina.csv'"
+    },
+    {
+      "case": "fps-30",
+      "check": "Evidence",
+      "status": "MISSING",
+      "detail": "[Errno 2] No such file or directory: '/mnt/user-data/outputs/safety/09_Validation/runs/fps-30.csv'"
+    }
+  ],
+  "status": "INCOMPLETE",
+  "counts": {
+    "OK": 65,
+    "MISSING": 21
+  },
+  "visual": "Pending independent 1× review",
+  "approval": "No decision"
+}

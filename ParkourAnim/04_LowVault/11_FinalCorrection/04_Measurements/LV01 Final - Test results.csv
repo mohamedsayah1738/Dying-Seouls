@@ -1,0 +1,35 @@
+﻿part,test,where,candidate lowvault01-final1,before (lowvault01-anim1),result
+A distance,"2.5 to 3.3 studs, both feet, 33 runs",Studio 60 frames,"slowest 3.30 to 3.54, 1.40 to 1.55 s","slowest 3.27 to 3.50, 1.40 to 1.53 s","pass. One start at 2.98 put the forearm 0.042 inside, that was corrected and runs at 0.012 now"
+A distance,"1.8 to 2.5, both feet, 14 runs",Studio 60,"slowest 2.98 to 3.42, 1.25 to 1.40 s","1.44 to 2.78, 1.40 s","pass, goal 2.8"
+A distance,"1.4 to 1.8, both feet, 13 runs",Studio 60,"slowest 1.99 to 2.95, 1.25 to 1.27 s","0.47 to 0.56, 1.40 s","pass, one run of 1.99 at 1.43 studs sits 0.01 under the goal of 2.0"
+A distance,"1.08 to 1.4, both feet, 9 runs",Studio 60,"slowest 1.14 to 1.70, 1.25 to 1.34 s","0.00 to 0.20, 1.40 to 1.42 s","better, still clips a little: thigh 0.08, forearm 0.09, hips 0.05, chest 0.03 for a few frames"
+A distance,"closer than about 0.6, standing at the wall",Studio 60,"the earlier vault plays, 0.60 s",the same,existing rule kept
+A distance,3.5 away: jumps and vaults from the air. 3.8 away: plain jump,Studio 60,the same as before,the same,detection distance untouched
+B frame rate,"30 frames, 12 runs, both feet, 1.68 to 3.06",Studio 30,"palm +0.002 to +0.003, moves 0.002, forearm clear, toe 0.000, landing foot 0.020 at most","palm 0.052 inside, forearm 0.063 inside, landing foot 0.095",pass
+B frame rate,"20 frames, 2 runs",Studio 20,"palm +0.002, moves 0.002, toe 0.000, landing foot 0.020",not run,pass
+B frame rate,"uneven frames, 7 runs","Studio, 16 to 50 ms a frame","palm moves 0.002, forearm 0.017 inside at 1.31 away, landing foot 0.020",not run,pass
+B frame rate,"joints at 60 and 30 frames, 2 runs each, 1.13 and about 2.1 away",Studio,largest gap of any joint 0.0008,not run,pass
+B frame rate,above 60 frames,-,"not possible, Studio runs at 60",-,NOT DONE
+B frame rate,"1710 starts, 1.1 to 3.3 studs apart by 0.05, every phase of the walk, 60 frames","simulated, same script outside Studio","no hip drop, toe 0.014, landing 0.005, palm +0.003, legs 0.06",-,"pass, simulated only"
+C obstacle,1.5 high,Studio 60,"1.42 s, slowest 3.50, hips 2.42, shoes clear 0.150",-,"pass, needed one more fix: the pushing shoe used to slide 0.19 over the floor"
+C obstacle,"2 high, normal and late press",Studio 60,"1.42 and 1.25 s, slowest 3.48 and 2.66, shoes clear 0.150",-,pass
+C obstacle,"3.15 high, 1 deep",Studio 60,"1.35 s, slowest 3.18, shoes clear 0.163, forearm 0.011 inside",-,pass
+C obstacle,4 high,Studio 60,"earlier vault, 0.85 s",the same,"pass, existing fallback"
+C obstacle,0.25 and 0.5 deep,Studio 60,"1.33 s, slowest 3.29 and 3.42",-,pass
+C obstacle,"3 deep, normal and late press",Studio 60,"1.73 and 1.55 s, toe 0.000 (it was 0.091), hand lets go at 0.83 s when it is too far",toe 0.091,"pass, shoes clear 0.143 to 0.144 against the goal of 0.150"
+C obstacle,wall right behind the barrier,Studio 60,"no vault, he jumps",the same,"pass, existing rule"
+C obstacle,too little floor behind,Studio 60,"earlier vault, 0.85 s",the same,"pass, existing rule"
+C obstacle,"wall directly beside, left and right (2.1 from his middle)",Studio 60,"vaults, slowest 3.48. The hand he has let go of swings out to 2.6 and goes 0.5 into that wall for a moment",2.6 as well (simulated),"NOT CLEAN, same as before. Not one of the four defects, not changed"
+D approach,"15, 25 and 40 degrees, both ways",Studio 60,"slowest 3.48, legs 0.06, landing foot 0.012 at 15, 0.022 at 25, 0.036 and 0.027 at 40 left and right",landing foot 0.057 to 0.059 at 40,"pass, one frame of 0.036 at 40 degrees. 15 and 25 the other way were only run before the last landing fix (0.042 and 0.072 then)"
+D transition,keeps walking,Studio 60,"landing foot 0.020, no falling frame",-,pass
+D transition,"stops right after landing, lets go in the crossing",Studio 60,"landing foot 0.000 and 0.002, then steps into the stand",-,pass
+D transition,"sprint after landing, sprint held from the crossing",Studio 60,"runs on, landing foot 0.000 and 0.034",-,"pass, one frame of 0.034 when Shift is already down"
+D transition,"jump right after landing, jump pressed during the landing",Studio 60,"jumps. A press during the landing is ignored, as before",-,pass
+D transition,three in a row,Studio 60,"3 of 3, slowest 3.36 to 3.50",-,pass
+D transition,"view switched in the crossing, both ways",Studio 60,"vault goes on, nothing left on screen",-,pass
+D transition,"looking down, normal and late press",Studio 60,always a limb in the picture,the same,pass
+D transition,stamina 0.20 and 0.00,Studio 60,"vaults normally, costs nothing",-,pass
+D transition,"dies in the crossing, comes back",Studio 60,"next two vaults normal, nothing left over",-,pass
+First person,longest time without a hand or leg in the picture,Studio 60,"0.05 s left, 0.07 s right, 0.05 s late, 0.25 s at 25 degrees","0.05, 0.07, 0.08 and 0.27 s",same as before
+Script check,only the low vault branch changed,file compare,"3 new scripts, 4 changed, 105 identical",-,pass
+Save check,place opened again from disk,Studio,"labels on by default, N switches, A and B vault, first and third person, no script errors",-,pass

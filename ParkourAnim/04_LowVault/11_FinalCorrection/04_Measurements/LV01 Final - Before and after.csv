@@ -1,0 +1,24 @@
+﻿what,case,A before (lowvault01-anim1),B corrected (lowvault01-final1),goal,result
+"Late press, slowest moment (studs/s)",1.8 to 2.4 away,1.44 to 1.93,2.98 to 3.39,2.8 or more,met
+,1.4 to 1.8 away,0.47 to 0.56,1.99 to 2.95,2.0 where feasible,"met, 1.99 at 1.43 away"
+,1.08 to 1.4 away,0.00 to 0.20 (stands still),1.14 to 1.70,safest behavior,"keeps moving, still clips a little"
+"Late press, planted toe moves",any distance,"0.751 in the earlier CSV. Not seen again: 0.006 in 24 new runs, up to 0.17 simulated over every step phase","0.000 in 70 runs, 0.014 simulated",0.03,met
+"Late press, chest inside the barrier",1.4 to 1.8 / closer,0.024 / 0.129,"0.051 / 0.039, a few frames",none visible,"NOT zero, and 0.027 more than before at 1.43 to 1.45"
+"Late press, thigh inside the barrier",1.4 to 1.8 / closer,0.043 / 0.204,"0.033 / 0.080, a few frames",none visible,NOT zero
+"Late press, shin inside the barrier",closer than 1.4,0.116,0.000,none visible,met
+"Palm lowest against the top, worst",60 / 30 frames,0.013 inside / 0.052 inside,0.002 above / 0.002 above,0.02,met
+"Palm moves while loaded, worst",60 / 30,0.022 / 0.039,0.004 / 0.002,0.03,met
+"Forearm inside, worst, pressed 1.4 or more away",60 / 30,0.044 / 0.063,0.012 / 0.000,0.02,met
+"Forearm inside, worst, pressed closer than 1.4",60,"0.000, he stood still",0.086,0.02,"NOT met, new in B"
+"Landing foot moves, worst",60 / 30,0.041 / 0.095,0.020 / 0.020,0.03,met
+"Landing foot height, worst",60 / 30,-0.017 to +0.026 / -0.060 to +0.085,+0.003 to +0.004 / the same,,
+"Vault time, 30 against 60 frames",,1.438 and 1.433,1.438 to 1.442 and 1.438,one frame,met
+"Hips drop before the push-off, one frame","left / right, 60",0.127 / 0.125 (0.041 at 30 frames),0.000 / 0.000,none,met
+"Trailing foot in the other leg, deepest",left / right,0.32 / 0.34,0.04 / 0.055,none visible,0.05 for one or two frames is left
+Frames over 0.05 deep,left / right,17 (0.750 to 1.017 s) / 16 (0.771 to 1.017 s),0 / 1 (0.933 s),0,
+"Shoes clear the top, 3 high 1.4 deep",leading / trailing,0.134 / 0.131,0.149 / 0.165,0.15,met
+"Normal press, vault time",left 2.92 and 2.88 / right 2.94 and 2.92,1.450 / 1.450,1.433 / 1.450,within 0.03,met
+"Normal press, highest hips",,3.879,3.916,within 0.05,"met, 0.037 higher"
+"Normal press, slowest moment",,3.48,3.48,within 0.15,met
+"3 deep barrier, planted toe moves",,0.091,0.000,0.03,met
+"Joints, largest gap",60 and 30,not measured,0.0008,none visible,met

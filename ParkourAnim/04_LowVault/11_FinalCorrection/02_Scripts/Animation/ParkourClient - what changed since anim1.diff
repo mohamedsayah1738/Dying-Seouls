@@ -1,0 +1,101 @@
+--- anim1/ParkourClient
++++ final1/ParkourClient
+@@ -28,6 +28,9 @@
+ -- Low Vault 01: the vault at walking speed. LowVaultVersion "old" on ReplicatedStorage.Parkour brings the earlier one back
+ local LowVault = require(ReplicatedStorage.Parkour:WaitForChild("LowVault01"))
+ local lowVaultFP = require(ReplicatedStorage.Parkour:WaitForChild("LowVaultFP")).new(character, humanoid, root, movementAnimations.lowVault, movementAnimations.links)
++-- Low Vault 01 with the final corrections. LowVaultVersion "01" brings back the version before them
++local LowVaultFinal = require(ReplicatedStorage.Parkour:WaitForChild("LowVault01Final"))
++local lowVaultFPFinal = require(ReplicatedStorage.Parkour:WaitForChild("LowVaultFPFinal")).new(character, humanoid, root, movementAnimations.lowVaultFinal, movementAnimations.links)
+ 
+ humanoid.UseJumpPower = false
+ humanoid.JumpHeight = Config.JumpHeight
+@@ -380,6 +383,28 @@
+ 	end
+ end)
+ 
++-- Low Vault 01 final: the body is put on its way before each physics step. Without this it would fall a little
++-- during the step, further on a slow computer, and hands and feet would sink in by as much
++local lift = nil
++local function holdUp()
++	if not lift or lift.Parent ~= root then
++		lift = Instance.new("VectorForce")
++		lift.Name = "LowVaultHold"
++		lift.Attachment0 = Instance.new("Attachment", root)
++		lift.RelativeTo = Enum.ActuatorRelativeTo.World
++		lift.ApplyAtCenterOfMass = true
++		lift.Enabled = false
++		lift.Parent = root
++	end
++	lift.Force = UP * root.AssemblyMass * workspace.Gravity
++	lift.Enabled = true
++end
++RunService.PostSimulation:Connect(function()
++	if lift and lift.Enabled then
++		lift.Enabled = false
++	end
++end)
++
+ local function endMove(exitVel)
+ 	held = nil
+ 	ghost(false)
+@@ -418,7 +443,11 @@
+ 						pullProgress = 0.45 + math.min(t, pt[2])
+ 					end
+ 				end
+-				if pt[4] and t >= pt[2] then
++				if pt[8] and t >= pt[2] then
++					-- low vault final: it goes the whole step at its own pace and is let go when the step is over
++					pt[8].over = t - pt[2]
++					held = faceCF(pt[1] + pt[5] * pt[8].over, dir)
++				elseif pt[4] and t >= pt[2] then
+ 					-- the last bit of the vault path and the first bit of the run share this frame: together they
+ 					-- cover one frame of ground, not two (physics still moves the body by its speed after this)
+ 					held = faceCF(pt[1] + pt[5] * (t - pt[2] - dt), dir)
+@@ -445,6 +474,15 @@
+ 				end
+ 				root.CFrame = held
+ 				root.AssemblyLinearVelocity = Vector3.zero
++				if pt[8] then
++					holdUp()
++				end
++			end
++			if pt[8] then
++				RunService.PostSimulation:Wait()
++				if token ~= moveToken then
++					return
++				end
+ 			end
+ 			from = pt[1]
+ 		end
+@@ -659,6 +697,7 @@
+ -- Low Vault 01. Only at walking speed, on the ground, with room for the arms and the last step.
+ -- The way, the height and the pace come from the barrier and from the foot that is on the ground.
+ local function doLowVault(ledge, land)
++	local LowVault = ReplicatedStorage.Parkour:GetAttribute("LowVaultVersion") == "01" and LowVault or LowVaultFinal
+ 	local rh = rootHeight()
+ 	local from = root.Position
+ 	local floor = cast(from, -UP * (rh + 2))
+@@ -741,10 +780,13 @@
+ 		end
+ 		return plan.pos(t)
+ 	end
+-	playPath({ { plan.finish, plan.time, Vector3.zero, true, plan.exit, nil, step } }, dir, function()
++	playPath({ { plan.finish, plan.time, Vector3.zero, true, plan.exit, nil, step, plan.final and plan or nil } }, dir, function()
+ 		vaultProgress = nil
+ 		plan.age = nil
+ 		endMove(plan.exit)
++		if plan.final then
++			humanoid:ChangeState(Enum.HumanoidStateType.Running) -- his foot is down already, no moment of falling
++		end
+ 		speed = math.min(speed, LowVault.PACE)
+ 	end)
+ 	return true
+@@ -1741,6 +1783,7 @@
+ 	vaultFP:destroy()
+ 	vaultFP2:destroy()
+ 	lowVaultFP:destroy()
++	lowVaultFPFinal:destroy()
+ 	ContextActionService:UnbindAction("ParkourSprint")
+ 	ContextActionService:UnbindAction("ParkourCrouch")
+ end)
