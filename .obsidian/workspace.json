@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dying Seouls/Character Animation — Rig Labeling and Debug Standard.md",
+                "file": "Dying Seouls/Skills/dying-seouls-animation/proof.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Character Animation — Rig Labeling and Debug Standard"
+              "title": "proof"
             }
           }
         ]
@@ -177,6 +177,15 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/Low Vault 01 - Claude review exercise.md",
+    "Dying Seouls/Map Fill Plan.md",
+    "Dying Seouls/PharmacyStone.jpg",
+    "Dying Seouls/Window Grip 02 - Lab.md",
+    "Dying Seouls/West climb review - Studio 160.md",
+    "Dying Seouls/Vaulting — Reference and pose brief.md",
+    "Dying Seouls/Vault and climb momentum review.md",
+    "Dying Seouls/Parkour Obstacle Plan.md",
+    "Dying Seouls/Character Animation — Rig Labeling and Debug Standard.md",
     "Dying Seouls/Character Customization.md",
     "Dying Seouls/Claude animation research - findings and tests.md",
     "Dying Seouls/Cabinet01StudioReview.jpg",
@@ -192,10 +201,8 @@
     "Dying Seouls/Jump and Landing - Breakdown.md",
     "Dying Seouls/References/Images/Camera/Camera inside face.png",
     "Dying Seouls/References/Images/Camera/Camera inside hair.png",
-    "Dying Seouls/References/Images/Concept art/Seochon shops concept.png",
     "ParkourAnim/05_SafetyVault/05_TestPlace/DyingSeouls_MovementLab_SafetyVault02_Animated.rbxl.lock",
     "Dying Seouls/References/Videos/DL1 running with weapon 2026-11-27_13-11-31.mp4",
-    "Dying Seouls/Map Fill Plan.md",
     "Dying Seouls/Map.md",
     "ParkourAnim/04_LowVault/06_Scripts/Clearances mirrored and other barriers.txt",
     "ParkourAnim/04_LowVault/06_Scripts/var.py",
@@ -211,18 +218,11 @@
     "Dying Seouls/Menus and Settings.md",
     "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Dying Seouls/Speed Vault 01 — Reference, Poses and Testing.md",
-    "Dying Seouls/West climb review - Studio 160.md",
     "Dying Seouls/References/Feedback Screenshots.md",
     "Dying Seouls/References/Reference Images.md",
     "Dying Seouls/References/Reference Videos.md",
     "Dying Seouls/UI and HUD.md",
     "Dying Seouls/Systems To Build.md",
-    "Dying Seouls/Seochon Real References.md",
-    "Dying Seouls/V5 camera enters walls - high priority.md",
-    "Dying Seouls/Blender Workflow.md",
-    "Dying Seouls/Pilot support repairs - 2026-12-16.md",
-    "Dying Seouls/Parkour support audit - 2026-12-16.md",
-    "Dying Seouls/Pilot - Tongin Market loop.md",
     "Untitled.canvas",
     "Untitled 1.canvas",
     "Dying Seouls.canvas"
