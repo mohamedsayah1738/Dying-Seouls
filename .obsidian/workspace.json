@@ -11,17 +11,12 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Dying Seouls/Skills/dying-seouls-animation/proof.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "Dying Seouls/References/Images/Concept art/Seochon street concept.png"
               },
-              "icon": "lucide-file",
-              "title": "proof"
+              "icon": "lucide-image",
+              "title": "Seochon street concept"
             }
           }
         ]
@@ -177,6 +172,15 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/References/Images/Concept art/Shop and market interiors concept.png",
+    "Dying Seouls/References/Images/Concept art/Villa interiors concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon street concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon street and shops concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon shops concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon aerial concept.png",
+    "Dying Seouls/References/Images/Concept art/District map numbered.png",
+    "Dying Seouls/References/Images/Concept art/District map first version.png",
+    "Dying Seouls/Skills/dying-seouls-animation/proof.md",
     "Dying Seouls/Low Vault 01 - Claude review exercise.md",
     "Dying Seouls/Map Fill Plan.md",
     "Dying Seouls/PharmacyStone.jpg",
@@ -193,14 +197,7 @@
     "Dying Seouls/References/Last Sunrise - Dev Blog 2 - parkour.mp4",
     "Dying Seouls/References/Garage texture reference.mp4",
     "Dying Seouls/References/Forehand reference key poses.jpg",
-    "Dying Seouls/References/Images/DL1 UI/DL1 stamina bar.png",
-    "Dying Seouls/References/Images/DL1 UI/DL1 quests screen.png",
-    "Dying Seouls/References/Images/DL1 UI/DL1 inventory screen.png",
-    "Dying Seouls/References/Images/DL1 UI/DL1 level hexagon and health.png",
-    "Dying Seouls/References/Images/Concept art/District map first version.png",
     "Dying Seouls/Jump and Landing - Breakdown.md",
-    "Dying Seouls/References/Images/Camera/Camera inside face.png",
-    "Dying Seouls/References/Images/Camera/Camera inside hair.png",
     "ParkourAnim/05_SafetyVault/05_TestPlace/DyingSeouls_MovementLab_SafetyVault02_Animated.rbxl.lock",
     "Dying Seouls/References/Videos/DL1 running with weapon 2026-11-27_13-11-31.mp4",
     "Dying Seouls/Map.md",
@@ -221,8 +218,6 @@
     "Dying Seouls/References/Feedback Screenshots.md",
     "Dying Seouls/References/Reference Images.md",
     "Dying Seouls/References/Reference Videos.md",
-    "Dying Seouls/UI and HUD.md",
-    "Dying Seouls/Systems To Build.md",
     "Untitled.canvas",
     "Untitled 1.canvas",
     "Dying Seouls.canvas"
