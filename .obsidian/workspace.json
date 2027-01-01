@@ -11,17 +11,12 @@
             "id": "c3034cf0d6af6c2e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Dying Seouls/Map Handoff - 2026-12-15.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "Dying Seouls/References/Seochon/01_Street_Architecture.png"
               },
-              "icon": "lucide-file",
-              "title": "Map Handoff - 2026-12-15"
+              "icon": "lucide-image",
+              "title": "01_Street_Architecture"
             }
           }
         ]
@@ -177,6 +172,18 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/References/Seochon/02_Storefronts.png",
+    "Dying Seouls/References/Seochon/03_Street_and_Alleys.png",
+    "Dying Seouls/References/Images/Concept art/Villa interiors concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon street concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon street and shops concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon aerial concept.png",
+    "Dying Seouls/References/Images/Concept art/Seochon shops concept.png",
+    "Dying Seouls/References/Images/Concept art/Hanok interiors concept.png",
+    "Dying Seouls/References/Images/Concept art/District map first version.png",
+    "Dying Seouls/References/Images/Camera/Camera inside face.png",
+    "Dying Seouls/References/Images/Concept art/District map numbered.png",
+    "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Dying Seouls/Map.md",
     "Dying Seouls/Low Vault 01 — Reference, Poses and Testing.md",
     "Dying Seouls/Dying Seouls Animation Skill.md",
@@ -185,14 +192,7 @@
     "Dying Seouls/Animation Research - 25 TikToks.md",
     "Dying Seouls/Animation Research - Reference prompt kit.md",
     "Dying Seouls/Skills/dying-seouls-animation/proof.md",
-    "Dying Seouls/References/SunSkyBlend01.png",
-    "Dying Seouls/References/SunSky01.png",
-    "Dying Seouls/References/Sunset185-street.jpg",
     "Dying Seouls/References/Last Sunrise - Dev Blog 2 - parkour.mp4",
-    "Dying Seouls/References/Forehand reference key poses.jpg",
-    "Dying Seouls/References/fix_car_in_building.png",
-    "Dying Seouls/References/fix_car_in_tree.png",
-    "Dying Seouls/References/FleetVehicles01.png",
     "Dying Seouls/References/Videos/Last Sunrise third person 2026-12-17_17-34-56.mp4",
     "ParkourAnim/05_SafetyVault/10_AuthoredPrototype01/SV02 Prototype01 - Rear three-quarter.mp4",
     "ParkourAnim/05_SafetyVault/10_AuthoredPrototype01/SV02 Prototype01 - Side view.mp4",
@@ -202,9 +202,6 @@
     "Dying Seouls/References/Videos/Last Sunrise first person 2026-12-21_00-20-21.mp4",
     "Dying Seouls/References/Videos/Last Sunrise first person 2026-12-21_00-20-45.mp4",
     "Dying Seouls/References/Videos/Last Sunrise first person 2026-12-21_01-36-10.mp4",
-    "Dying Seouls/References/Images/Concept art/Seochon shops concept.png",
-    "Dying Seouls/References/Images/Concept art/Seochon street and shops concept.png",
-    "Dying Seouls/References/Images/Concept art/Seochon street concept.png",
     "Dying Seouls/Low Vault 01 - Claude review exercise.md",
     "Dying Seouls/Map Fill Plan.md",
     "Dying Seouls/Window Grip 02 - Lab.md",
@@ -221,8 +218,6 @@
     "Dying Seouls/Parkour Animation — Master Development Tracker.md",
     "Dying Seouls/Speed Vault 02 — Final Correction Pass.md",
     "Parkour/Mechanics.md",
-    "Dying Seouls/Menus and Settings.md",
-    "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Untitled.canvas",
     "Untitled 1.canvas",
     "Dying Seouls.canvas"
