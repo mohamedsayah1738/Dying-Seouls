@@ -13,10 +13,10 @@
             "state": {
               "type": "image",
               "state": {
-                "file": "Dying Seouls/References/Seochon/01_Street_Architecture.png"
+                "file": "Dying Seouls/References/Images/Concept art/District map first version.png"
               },
               "icon": "lucide-image",
-              "title": "01_Street_Architecture"
+              "title": "District map first version"
             }
           }
         ]
@@ -172,6 +172,7 @@
   },
   "active": "c3034cf0d6af6c2e",
   "lastOpenFiles": [
+    "Dying Seouls/References/Seochon/01_Street_Architecture.png",
     "Dying Seouls/References/Seochon/02_Storefronts.png",
     "Dying Seouls/References/Seochon/03_Street_and_Alleys.png",
     "Dying Seouls/References/Images/Concept art/Villa interiors concept.png",
@@ -182,7 +183,6 @@
     "Dying Seouls/References/Images/Concept art/Hanok interiors concept.png",
     "Dying Seouls/References/Images/Concept art/District map first version.png",
     "Dying Seouls/References/Images/Camera/Camera inside face.png",
-    "Dying Seouls/References/Images/Concept art/District map numbered.png",
     "Dying Seouls/Map Handoff - 2026-12-15.md",
     "Dying Seouls/Map.md",
     "Dying Seouls/Low Vault 01 — Reference, Poses and Testing.md",
